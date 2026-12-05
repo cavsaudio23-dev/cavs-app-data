@@ -1,0 +1,93 @@
+{
+ "warrantyUrl": "https://baohanh.nhathoang.vn/",
+ "activation": [
+  "Quét mã QR trên tem bảo hành dán trên sản phẩm.",
+  "Hoặc nhắn tin: BH [mã bảo hành] gửi 8066."
+ ],
+ "terms": [
+  [
+   "Vang số, vang cơ, mixer và thiết bị khác",
+   "1 năm"
+  ],
+  [
+   "Main công suất QX4.16, QX2.28",
+   "2 năm"
+  ],
+  [
+   "Tất cả loa full",
+   "2 năm"
+  ],
+  [
+   "Loa line array",
+   "1 năm"
+  ]
+ ],
+ "support": "Sự cố được hỗ trợ trực tuyến ngay; kỹ thuật thường đến nơi sau khoảng 1 ngày tùy địa điểm.",
+ "channels": [
+  {
+   "name": "Website CAVS",
+   "sub": "cavsaudio.vn",
+   "url": "https://cavsaudio.vn",
+   "icon": "web"
+  },
+  {
+   "name": "Facebook",
+   "sub": "CAVS Audio Việt Nam",
+   "url": "https://www.facebook.com/cavsaudio.vietnam",
+   "icon": "facebook"
+  },
+  {
+   "name": "TikTok",
+   "sub": "@amthanhcavs.audio",
+   "url": "https://www.tiktok.com/@amthanhcavs.audio",
+   "icon": "tiktok"
+  },
+  {
+   "name": "YouTube",
+   "sub": "Nhật Hoàng Audio – nhà phân phối",
+   "url": "https://www.youtube.com/@nhathoang-audio77w",
+   "icon": "youtube"
+  },
+  {
+   "name": "Zalo OA",
+   "sub": "Nhật Hoàng Audio – nhà phân phối",
+   "url": "https://zalo.me/291015914574739970",
+   "icon": "zalo"
+  }
+ ],
+ "seriesChannel": "https://www.facebook.com/cavsaudio.vietnam",
+ "contact": {
+  "company": "Công ty TNHH Âm thanh Nhật Hoàng – nhà phân phối độc quyền CAVS Professional Audio tại Việt Nam",
+  "offices": [
+   {
+    "name": "Văn phòng & bảo hành Hà Nội",
+    "address": "39 Tây Kết, phường Hồng Hà, TP. Hà Nội",
+    "phone": "0967.6886.05"
+   },
+   {
+    "name": "Showroom Ocean Park 2",
+    "address": "Cọ Xanh 15 – 155 Vinhomes Ocean Park 2, Văn Giang, Hưng Yên",
+    "phone": "0967.6886.05"
+   },
+   {
+    "name": "Văn phòng, showroom & bảo hành TP.HCM",
+    "address": "23 Tự Quyết, P. Tân Sơn Nhì, TP. Hồ Chí Minh",
+    "phone": "0973.965.165"
+   }
+  ],
+  "hotlines": [
+   {
+    "label": "Miền Bắc",
+    "phone": "0967.6886.05"
+   },
+   {
+    "label": "Miền Nam",
+    "phone": "0973.965.165"
+   }
+  ],
+  "email": "cavsaudio.vn@gmail.com",
+  "hours": "Thứ 2 – Thứ 7: 8h30 – 12h00 · 13h30 – 17h00 (nghỉ Chủ nhật, lễ, Tết)",
+  "dealerSignup": "https://cavsaudio.vn/dang-ky-dai-ly-cavs/",
+  "privacyUrl": "https://nhathoang.vn/dieu-khoan-dich-vu-va-chinh-sach-bao-mat/"
+ }
+}

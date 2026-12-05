@@ -1,0 +1,122 @@
+{
+ "new": [11354, 11273, 11271, 11269, 11267, 11265],
+ "note": "Sửa riêng trong app (web chưa sửa). Khi web đã có dòng/loại thì web được ưu tiên.",
+ "hide": [
+  9661,
+  9663,
+  9673,
+  9694,
+  10641,
+  9547
+ ],
+ "replace": [
+  [
+   "\\bC600\\b",
+   "C300 Pro"
+  ],
+  [
+   "\\bPS(15|18|215|218)(\\s*(PRO|Pro))?\\b",
+   "PL$1"
+  ]
+ ],
+ "lines": {
+  "10967": [
+   "hifi"
+  ],
+  "11269": [
+   "event"
+  ],
+  "10069": [
+   "karaoke"
+  ],
+  "10193": [
+   "event"
+  ],
+  "10134": [
+   "karaoke"
+  ],
+  "10056": [
+   "karaoke"
+  ],
+  "10154": [
+   "hifi"
+  ],
+  "10139": [
+   "hifi"
+  ],
+  "11077": [
+   "event"
+  ],
+  "10419": [
+   "event"
+  ],
+  "10214": [
+   "event"
+  ],
+  "10228": [
+   "karaoke"
+  ],
+  "11162": [
+   "karaoke"
+  ],
+  "11164": [
+   "karaoke"
+  ],
+  "8353": [
+   "event"
+  ],
+  "8137": [
+   "karaoke"
+  ],
+  "8135": [
+   "hifi"
+  ],
+  "8115": [
+   "karaoke"
+  ],
+  "6398": [
+   "event"
+  ]
+ },
+ "cats": {
+  "10301": [
+   "Cục Đẩy Karaoke"
+  ],
+  "10970": [
+   "Loa di động Karaoke"
+  ],
+  "10543": [
+   "Hệ thống loa + sub line array"
+  ],
+  "10245": [
+   "Loa Subwoofer"
+  ],
+  "10405": [
+   "Micro Karaoke không dây"
+  ],
+  "10214": [
+   "Loa Subwoofer"
+  ],
+  "9042": [
+   "Sản phẩm Khác"
+  ],
+  "9777": [
+   "Hệ thống loa + sub line array"
+  ],
+  "10957": [
+   "Loa di động Karaoke"
+  ],
+  "10993": [
+   "Loa di động Karaoke"
+  ],
+  "8303": [
+   "Hệ thống loa + sub line array"
+  ],
+  "9008": [
+   "Hệ thống loa + sub line array"
+  ],
+  "9708": [
+   "Loa di động Karaoke"
+  ]
+ }
+}

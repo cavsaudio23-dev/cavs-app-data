@@ -1,0 +1,402 @@
+[
+ {
+  "ep": 1,
+  "date": "2026-11-15",
+  "title": "Echo và Reverb: vì sao giọng lúc khô lúc vang",
+  "done": true,
+  "about": "Vang số",
+  "url": ""
+ },
+ {
+  "ep": 2,
+  "date": "2026-11-21",
+  "title": "Vì sao micro bị hú?",
+  "done": true,
+  "about": "Vang số, micro",
+  "url": ""
+ },
+ {
+  "ep": 3,
+  "date": "2026-11-24",
+  "title": "Loa cháy vì main yếu hay main mạnh?",
+  "done": true,
+  "about": "Main công suất QX, DZ",
+  "url": ""
+ },
+ {
+  "ep": 4,
+  "date": "2026-11-27",
+  "title": "Main công suất bao nhiêu W là vừa loa?",
+  "done": true,
+  "about": "Main công suất, loa Y12 Pro, FP12",
+  "url": ""
+ },
+ {
+  "ep": 5,
+  "date": "2026-11-30",
+  "title": "Mắc thêm loa vào main: trở kháng 4 Ω, 8 Ω",
+  "done": true,
+  "about": "Main công suất, loa",
+  "url": ""
+ },
+ {
+  "ep": 6,
+  "date": "2026-11-28",
+  "title": "Tiếng \"bụp\" khi bật dàn làm hỏng loa",
+  "done": true,
+  "about": "Quản lý nguồn C300 Pro",
+  "url": ""
+ },
+ {
+  "ep": 7,
+  "date": "2026-11-30",
+  "title": "Bên trong vang số có gì?",
+  "done": true,
+  "about": "Vang số X400–Z1000, K4000, K5000",
+  "url": ""
+ },
+ {
+  "ep": 8,
+  "date": "2026-12-02",
+  "title": "Sub ù, bass đục: lỗi ở góc phòng",
+  "done": true,
+  "about": "Loa sub, vang số",
+  "url": ""
+ },
+ {
+  "ep": 9,
+  "date": "2026-12-04",
+  "title": "Vì sao sub không nên phát tiếng hát?",
+  "done": false,
+  "about": "Crossover số FX480",
+  "url": ""
+ },
+ {
+  "ep": 10,
+  "date": "2026-12-06",
+  "title": "Loa array đánh xa hơn loa thường thế nào?",
+  "done": false,
+  "about": "Array HK12, sub HX218",
+  "url": ""
+ },
+ {
+  "ep": 11,
+  "date": "2026-12-08",
+  "title": "Loa karaoke gia đình đặt cao bao nhiêu, nghiêng mấy độ?",
+  "done": false,
+  "about": "Loa Y12 Pro, FP12",
+  "url": ""
+ },
+ {
+  "ep": 12,
+  "date": "2026-12-10",
+  "title": "Micro không dây bị rè, mất tiếng: lỗi ở đâu?",
+  "done": false,
+  "about": "Micro T8 Pro",
+  "url": ""
+ },
+ {
+  "ep": 13,
+  "date": "2026-12-12",
+  "title": "dB là gì? Vì sao +3 dB là gấp đôi công suất",
+  "done": false,
+  "about": "Main công suất",
+  "url": ""
+ },
+ {
+  "ep": 14,
+  "date": "2026-12-14",
+  "title": "Gấp đôi công suất mà không to gấp đôi?",
+  "done": false,
+  "about": "Main công suất",
+  "url": ""
+ },
+ {
+  "ep": 15,
+  "date": "2026-12-16",
+  "title": "Bass, mid, treble nằm ở đâu trên giọng hát?",
+  "done": false,
+  "about": "Vang số",
+  "url": ""
+ },
+ {
+  "ep": 16,
+  "date": "2026-12-18",
+  "title": "Chỉnh EQ: nên cắt hay nên tăng?",
+  "done": false,
+  "about": "Vang số",
+  "url": ""
+ },
+ {
+  "ep": 17,
+  "date": "2026-12-20",
+  "title": "Compressor: vì sao giọng đều, không lúc to lúc nhỏ",
+  "done": false,
+  "about": "Vang số",
+  "url": ""
+ },
+ {
+  "ep": 18,
+  "date": "2026-12-22",
+  "title": "Limiter: lớp bảo vệ loa cuối cùng",
+  "done": false,
+  "about": "Vang số, crossover số",
+  "url": ""
+ },
+ {
+  "ep": 19,
+  "date": "2026-12-24",
+  "title": "Đấu ngược cực loa: vì sao mất bass",
+  "done": false,
+  "about": "Loa, dây loa",
+  "url": ""
+ },
+ {
+  "ep": 20,
+  "date": "2026-12-26",
+  "title": "Bên trong củ loa bass",
+  "done": false,
+  "about": "Loa CAVS",
+  "url": ""
+ },
+ {
+  "ep": 21,
+  "date": "2026-12-28",
+  "title": "Vì sao củ treble dễ cháy nhất?",
+  "done": false,
+  "about": "Loa, main công suất",
+  "url": ""
+ },
+ {
+  "ep": 22,
+  "date": "2026-12-30",
+  "title": "Thùng loa kín và thùng có lỗ thông hơi",
+  "done": false,
+  "about": "Loa FP12, Y12 Pro",
+  "url": ""
+ },
+ {
+  "ep": 23,
+  "date": "2027-01-01",
+  "title": "Độ nhạy loa: loa nào cần ít công suất hơn?",
+  "done": false,
+  "about": "Loa",
+  "url": ""
+ },
+ {
+  "ep": 24,
+  "date": "2027-01-03",
+  "title": "Công suất RMS, công suất đỉnh và \"công suất ảo\"",
+  "done": false,
+  "about": "Main công suất",
+  "url": ""
+ },
+ {
+  "ep": 25,
+  "date": "2027-01-05",
+  "title": "Main nặng và main nhẹ khác nhau thế nào?",
+  "done": false,
+  "about": "Main công suất",
+  "url": ""
+ },
+ {
+  "ep": 26,
+  "date": "2027-01-07",
+  "title": "Nguồn xuyến và nguồn xung trong main",
+  "done": false,
+  "about": "Main công suất",
+  "url": ""
+ },
+ {
+  "ep": 27,
+  "date": "2027-01-09",
+  "title": "Dây loa tiết diện bao nhiêu là đủ?",
+  "done": false,
+  "about": "Loa, main công suất",
+  "url": ""
+ },
+ {
+  "ep": 28,
+  "date": "2027-01-11",
+  "title": "Dây canon vì sao chống nhiễu tốt?",
+  "done": false,
+  "about": "Micro, vang số",
+  "url": ""
+ },
+ {
+  "ep": 29,
+  "date": "2027-01-13",
+  "title": "Tiếng ù 50 Hz trong dàn: vòng lặp tiếp đất",
+  "done": false,
+  "about": "Quản lý nguồn, vang số",
+  "url": ""
+ },
+ {
+  "ep": 30,
+  "date": "2027-01-15",
+  "title": "Chỉnh mức tín hiệu từ micro tới loa",
+  "done": false,
+  "about": "Vang số, main công suất",
+  "url": ""
+ },
+ {
+  "ep": 31,
+  "date": "2027-01-17",
+  "title": "Micro dynamic và condenser: hát karaoke nên dùng loại nào?",
+  "done": false,
+  "about": "Micro",
+  "url": ""
+ },
+ {
+  "ep": 32,
+  "date": "2027-01-19",
+  "title": "Cầm micro đúng cách: khoảng cách và hiệu ứng gần",
+  "done": false,
+  "about": "Micro",
+  "url": ""
+ },
+ {
+  "ep": 33,
+  "date": "2027-01-21",
+  "title": "Cách âm và tiêu âm khác nhau thế nào?",
+  "done": false,
+  "about": "Phòng karaoke",
+  "url": ""
+ },
+ {
+  "ep": 34,
+  "date": "2027-01-23",
+  "title": "Rèm, thảm, sofa thay đổi tiếng phòng ra sao?",
+  "done": false,
+  "about": "Phòng karaoke gia đình",
+  "url": ""
+ },
+ {
+  "ep": 35,
+  "date": "2027-01-25",
+  "title": "Phòng trống nghe \"ồ ồ\": thời gian vang của phòng",
+  "done": false,
+  "about": "Phòng karaoke",
+  "url": ""
+ },
+ {
+  "ep": 36,
+  "date": "2027-01-27",
+  "title": "Đặt 2 loa nghe nhạc: tam giác đều",
+  "done": false,
+  "about": "Amply AF38, TP208",
+  "url": ""
+ },
+ {
+  "ep": 37,
+  "date": "2027-01-29",
+  "title": "Sub đặt ở đâu trong phòng karaoke?",
+  "done": false,
+  "about": "Loa sub",
+  "url": ""
+ },
+ {
+  "ep": 38,
+  "date": "2027-01-31",
+  "title": "Sân khấu lớn vì sao cần loa delay?",
+  "done": false,
+  "about": "Dàn sự kiện, crossover số",
+  "url": ""
+ },
+ {
+  "ep": 39,
+  "date": "2027-02-02",
+  "title": "Loa monitor sân khấu đặt thế nào để không hú?",
+  "done": false,
+  "about": "Dàn sự kiện, micro T8 Pro",
+  "url": ""
+ },
+ {
+  "ep": 40,
+  "date": "2027-02-04",
+  "title": "Vì sao bass đi xuyên tường, treble thì không?",
+  "done": false,
+  "about": "Phòng karaoke",
+  "url": ""
+ },
+ {
+  "ep": 41,
+  "date": "2027-02-06",
+  "title": "Main công suất cần thoáng khí thế nào?",
+  "done": false,
+  "about": "Main công suất",
+  "url": ""
+ },
+ {
+  "ep": 42,
+  "date": "2027-02-08",
+  "title": "Điện yếu, chập chờn ảnh hưởng dàn âm thanh ra sao?",
+  "done": false,
+  "about": "Quản lý nguồn C300 Pro",
+  "url": ""
+ },
+ {
+  "ep": 43,
+  "date": "2027-02-10",
+  "title": "Sét lan truyền và sự cố điện",
+  "done": false,
+  "about": "Quản lý nguồn",
+  "url": ""
+ },
+ {
+  "ep": 44,
+  "date": "2027-02-12",
+  "title": "Âm thanh số: tần số lấy mẫu là gì?",
+  "done": false,
+  "about": "Vang số",
+  "url": ""
+ },
+ {
+  "ep": 45,
+  "date": "2027-02-14",
+  "title": "Độ trễ trong xử lý số",
+  "done": false,
+  "about": "Vang số",
+  "url": ""
+ },
+ {
+  "ep": 46,
+  "date": "2027-02-16",
+  "title": "Preset trên vang số: lưu và gọi cấu hình",
+  "done": false,
+  "about": "Vang số",
+  "url": ""
+ },
+ {
+  "ep": 47,
+  "date": "2027-02-18",
+  "title": "Karaoke gia đình và KTV kinh doanh khác nhau thế nào?",
+  "done": false,
+  "about": "Dàn karaoke CAVS",
+  "url": ""
+ },
+ {
+  "ep": 48,
+  "date": "2027-02-20",
+  "title": "Dàn sự kiện ngoài trời: bao nhiêu loa cho bao nhiêu người?",
+  "done": false,
+  "about": "Array HK12, sub HX218, main DZ",
+  "url": ""
+ },
+ {
+  "ep": 49,
+  "date": "2027-02-22",
+  "title": "Bar, club: vì sao cần nhiều sub và giới hạn chặt?",
+  "done": false,
+  "about": "Dàn sự kiện, crossover số",
+  "url": ""
+ },
+ {
+  "ep": 50,
+  "date": "2027-02-24",
+  "title": "Hành trình giọng hát từ micro tới tai người nghe",
+  "done": false,
+  "about": "Dàn karaoke CAVS",
+  "url": ""
+ }
+]

@@ -1,0 +1,135 @@
+{
+  "intro": "Phần lớn lỗi tại nhà là do dây cắm, núm chỉnh, pin micro hoặc cách cầm micro. Tự kiểm tra theo hướng dẫn trong 5–10 phút. Thử 2 lần vẫn chưa hết thì gửi yêu cầu hỗ trợ.",
+  "safety": [
+    "Tắt hết thiết bị trước khi cắm hoặc rút dây loa, dây tín hiệu.",
+    "Bật theo thứ tự: nguồn nhạc → vang số → main công suất / sub điện. Tắt theo thứ tự ngược lại (bộ quản lý nguồn tự làm việc này).",
+    "Không tự mở vỏ máy: nguy hiểm điện và có thể mất bảo hành.",
+    "Chỉ chỉnh các núm trên mặt máy (mic, nhạc, echo). Cài đặt sâu trong vang số đã được thợ cân chỉnh, không tự thay đổi.",
+    "Có mùi khét, khói hoặc tiếng nổ: rút điện ngay, không bật lại."
+  ],
+  "groups": [
+    {
+      "id": "power",
+      "title": "Nguồn điện",
+      "icon": "power",
+      "items": [
+        {"q": "Máy không lên đèn", "cause": "Phích cắm lỏng, ổ chia hỏng, công tắc sau máy đang tắt, quản lý nguồn chưa bật kênh", "fix": "Thử ổ cắm bằng thiết bị khác, cắm thẳng vào ổ tường, bật công tắc sau máy, bật quản lý nguồn"},
+        {"q": "Bật lên thì nhảy aptomat", "cause": "Bật nhiều máy cùng lúc, dùng chung ổ với điều hòa / bình nóng lạnh, dây loa chạm sợi", "fix": "Bật lần lượt từng máy, dùng ổ riêng, kiểm tra 2 sợi dây loa không chạm nhau"},
+        {"q": "Máy tự tắt khi đang hát", "cause": "Điện yếu, chập chờn; ổ chia nối nhiều tầng", "fix": "Dùng ổn áp / lọc nguồn, bỏ ổ chia nối dài"},
+        {"q": "Mùi khét, khói, tiếng nổ", "cause": "Hỏng bên trong", "fix": "Rút điện ngay, không bật lại, gửi yêu cầu hỗ trợ", "urgent": true}
+      ]
+    },
+    {
+      "id": "speaker",
+      "title": "Loa không ra tiếng, tiếng nhỏ",
+      "icon": "speaker",
+      "items": [
+        {"q": "Cả hệ thống không có tiếng", "cause": "Vang chọn sai nguồn vào, núm nhạc về 0, main chưa bật hoặc đang mute", "fix": "Chọn lại nguồn (Bluetooth / Optical / AV) trên vang, tăng nhạc từ từ, xem đèn nguồn của main"},
+        {"q": "Mất tiếng một bên loa", "cause": "Dây loa lỏng ở cọc loa hoặc main, giắc tín hiệu vang → main lỏng, núm kênh main bên đó vặn nhỏ", "fix": "Cắm lại chắc chắn. Đảo dây 2 kênh: tiếng mất theo dây là lỗi phía vang/dây; mất ở cùng một loa là lỗi loa hoặc dây loa"},
+        {"q": "Vặn to vẫn nhỏ", "cause": "Nguồn phát (TV, điện thoại) để volume thấp, núm main không ở vị trí thợ đặt", "fix": "Để nguồn phát 80–100%, đưa núm main về vạch thợ đánh dấu"},
+        {"q": "Tiếng méo, vỡ khi to", "cause": "Vặn quá lớn, đèn Clip / Limit trên main sáng liên tục", "fix": "Giảm nhạc và mic đến khi đèn đỏ chỉ thỉnh thoảng nháy"},
+        {"q": "Méo, rè cả khi vặn nhỏ", "cause": "Có thể hỏng loa", "fix": "Không vặn to, gửi yêu cầu hỗ trợ", "urgent": true}
+      ]
+    },
+    {
+      "id": "mic",
+      "title": "Micro không dây",
+      "icon": "mic",
+      "items": [
+        {"q": "Mic không có tiếng", "cause": "Hết pin, lắp ngược cực, chưa bật công tắc mic, núm mic trên vang / đầu thu về 0", "fix": "Thay pin mới, bật mic, nói thử và xem đèn tín hiệu trên đầu thu"},
+        {"q": "Chập chờn, mất tiếng khi đi xa", "cause": "Pin yếu, đầu thu để trong tủ kín, ăng-ten bị che, nhiều sóng Wi-Fi, trùng tần số với nhà bên", "fix": "Đặt đầu thu chỗ thoáng, dựng ăng-ten hình chữ V, dò lại kênh (Scan / Sync) theo sách hướng dẫn"},
+        {"q": "Hai mic to nhỏ khác nhau", "cause": "Mức từng mic chưa đều", "fix": "Chỉnh núm riêng của từng mic"},
+        {"q": "Tiếng đục, ồm", "cause": "Hát quá sát, tay che lưới mic", "fix": "Cầm thân mic, cách miệng 3–5 cm"},
+        {"q": "Pin nhanh hết", "cause": "Pin kém, quên tắt mic", "fix": "Dùng pin tốt, tắt mic sau khi hát; mic sạc thì sạc đầy trước buổi hát"},
+        {"q": "Mic bị rơi, sau đó rè hoặc không lên", "cause": "Hỏng bên trong mic", "fix": "Gửi yêu cầu hỗ trợ", "urgent": true}
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "Hú, rít khi hát",
+      "icon": "feedback",
+      "note": "Khi bắt đầu nghe rít, hạ núm mic ngay. Để hú kéo dài có thể làm cháy loa treble.",
+      "items": [
+        {"q": "Hú khi đi lại gần loa", "cause": "Micro chĩa vào loa", "fix": "Đứng phía sau hoặc bên cạnh loa, không chĩa đầu mic vào loa"},
+        {"q": "Hú khi tăng mic to", "cause": "Mic để quá lớn, echo / reverb quá nhiều", "fix": "Giảm núm mic và echo; muốn to hơn thì tăng nhạc thay vì tăng mic"},
+        {"q": "Hú khi cầm mic", "cause": "Tay che lưới mic", "fix": "Cầm thân mic, không bịt đầu lưới"},
+        {"q": "Hú ở phòng nhỏ, tường kính, trần thấp", "cause": "Phòng dội âm mạnh", "fix": "Kéo rèm, giảm mic; nhờ đại lý cử thợ chỉnh chống hú"},
+        {"q": "Hú sau khi dời loa hoặc có người chỉnh vang", "cause": "Hệ thống bị lệch so với lúc thợ cân chỉnh", "fix": "Trả loa về vị trí cũ, chọn lại preset thợ đã đặt; vẫn hú thì gửi yêu cầu hỗ trợ"}
+      ]
+    },
+    {
+      "id": "noise",
+      "title": "Rè, ù, lẹt xẹt",
+      "icon": "noise",
+      "items": [
+        {"q": "Ù hoặc vo vo liên tục, kể cả khi không phát nhạc", "cause": "TV / đầu karaoke và dàn âm thanh cắm khác ổ điện; dây truyền hình cáp gây nhiễu", "fix": "Cắm toàn bộ hệ thống chung một ổ; thử rút dây truyền hình cáp khỏi TV; dùng cáp quang (Optical) từ TV sang vang"},
+        {"q": "Lẹt xẹt khi chạm vào dây", "cause": "Dây hoặc giắc lỏng, bị oxy hóa", "fix": "Rút ra cắm lại thật chắc; thay dây mới"},
+        {"q": "Rè lạch tạch khi có điện thoại đặt gần", "cause": "Sóng điện thoại", "fix": "Để điện thoại xa vang, main và dây tín hiệu"},
+        {"q": "Tiếng xì nền lớn", "cause": "Núm main mở tối đa trong khi vang để nhỏ", "fix": "Đưa các núm về vị trí thợ đã đặt"},
+        {"q": "Tiếng bụp lớn khi bật / tắt", "cause": "Sai thứ tự bật tắt", "fix": "Bật main sau cùng, tắt main đầu tiên"},
+        {"q": "Loa rè cả khi vặn nhỏ", "cause": "Có thể hỏng màng loa", "fix": "Không vặn to, gửi yêu cầu hỗ trợ", "urgent": true}
+      ]
+    },
+    {
+      "id": "processor",
+      "title": "Vang số",
+      "icon": "processor",
+      "note": "Chỉ chỉnh các núm trên mặt vang. Không tự cài phần mềm vang trên máy tính nếu không phải thợ.",
+      "items": [
+        {"q": "Echo quá nhiều hoặc quá ít", "cause": "Núm Echo / Reverb chưa hợp", "fix": "Chỉnh núm Echo; quá nhiều echo dễ hú và nghe ồm"},
+        {"q": "Giọng chua, chói", "cause": "Treble mic cao, hát quá sát", "fix": "Giảm treble mic nếu có núm, cầm mic cách 3–5 cm"},
+        {"q": "Giọng đục, ồm", "cause": "Bass mic cao, cầm sát mic", "fix": "Giảm bass mic, cầm mic xa hơn một chút"},
+        {"q": "Tiếng khác hẳn mọi khi", "cause": "Bị chuyển sang preset khác hoặc vang bị reset", "fix": "Chọn lại preset thợ đã đặt; không được thì liên hệ đại lý để thợ đọc lại cấu hình vang"},
+        {"q": "Màn hình treo, nút bấm không ăn", "cause": "Vang bị treo", "fix": "Tắt vang, chờ 30 giây rồi bật lại"}
+      ]
+    },
+    {
+      "id": "amp",
+      "title": "Main công suất",
+      "icon": "amp",
+      "items": [
+        {"q": "Đèn Protect (bảo vệ) sáng, không ra tiếng", "cause": "Chập dây loa, quá nóng, quá tải", "fix": "Tắt main, kiểm tra 2 sợi dây loa không chạm nhau, chờ 5–10 phút cho nguội rồi bật lại. Vẫn sáng thì gửi yêu cầu hỗ trợ"},
+        {"q": "Đang hát thì mất tiếng vài giây rồi có lại", "cause": "Main tự bảo vệ do nóng hoặc vặn quá to", "fix": "Giảm volume, để main chỗ thoáng"},
+        {"q": "Main rất nóng", "cause": "Đặt trong tủ kín, sát máy khác, đồ đè lên trên", "fix": "Chừa khoảng trống thoáng hai bên và phía sau, không để đồ lên nóc máy"},
+        {"q": "Đèn Clip / Limit đỏ liên tục", "cause": "Vặn quá to", "fix": "Giảm nhạc và mic"},
+        {"q": "Quạt kêu to", "cause": "Bụi bám ở khe gió", "fix": "Lau sạch khe gió bên ngoài; không tự mở máy"}
+      ]
+    },
+    {
+      "id": "sub",
+      "title": "Loa sub",
+      "icon": "sub",
+      "items": [
+        {"q": "Sub không kêu", "cause": "Sub điện chưa bật nguồn hoặc đang chờ (standby), dây tín hiệu lỏng, núm sub trên vang hoặc trên sub về 0", "fix": "Bật công tắc, xem đèn sub, cắm lại dây, tăng núm sub từ từ"},
+        {"q": "Bass ù, bùng nhùng", "cause": "Núm sub để quá to, sub đặt sát góc phòng", "fix": "Giảm núm sub, kéo sub ra khỏi góc 20–50 cm"},
+        {"q": "Bass yếu ở chỗ ngồi dù sub vẫn kêu", "cause": "Sub và loa chính lệch pha", "fix": "Nếu sub có công tắc Phase 0/180, thử đổi và nghe ở chỗ ngồi; không cải thiện thì nhờ đại lý cử thợ căn chỉnh"},
+        {"q": "Tiếng lạch cạch khi bass mạnh", "cause": "Đồ vật xung quanh rung, chân sub kê không chắc", "fix": "Dời đồ ra xa, kê sub chắc chắn; nếu tiếng rè phát ra từ chính sub thì gửi yêu cầu hỗ trợ"}
+      ]
+    },
+    {
+      "id": "source",
+      "title": "Bluetooth, TV, nguồn nhạc",
+      "icon": "bluetooth",
+      "items": [
+        {"q": "Điện thoại không tìm thấy Bluetooth", "cause": "Vang chưa chuyển sang chế độ Bluetooth, đang kết nối với máy khác", "fix": "Chọn nguồn BT trên vang, ngắt kết nối máy khác, xóa thiết bị cũ trên điện thoại rồi ghép lại"},
+        {"q": "Bluetooth chập chờn", "cause": "Đứng xa, cách tường", "fix": "Đến gần vang hơn, bỏ vật cản"},
+        {"q": "TV nối cáp quang nhưng không có tiếng", "cause": "TV chưa xuất âm thanh ra Optical, hoặc đang xuất Dolby", "fix": "Vào cài đặt âm thanh của TV: đầu ra = Optical / loa ngoài, định dạng = PCM"},
+        {"q": "Tiếng chậm hơn hình", "cause": "Bluetooth có độ trễ", "fix": "Dùng cáp quang hoặc dây AV thay cho Bluetooth"},
+        {"q": "Nhạc nhỏ hơn mic dù đã vặn nhạc", "cause": "Đầu phát (TV, đầu karaoke, YouTube) để volume thấp", "fix": "Để volume đầu phát 80–100%, chỉnh to nhỏ trên vang"},
+        {"q": "USB không phát", "cause": "Định dạng USB hoặc file không hỗ trợ", "fix": "Định dạng USB FAT32, dùng file MP3"}
+      ]
+    },
+    {
+      "id": "portable",
+      "title": "Loa di động PL",
+      "icon": "portable",
+      "note": "Bảo quản: sạc đầy trước khi cất; nếu không dùng, mỗi tháng sạc một lần. Tránh mưa và nắng gắt.",
+      "items": [
+        {"q": "Không lên nguồn", "cause": "Hết pin", "fix": "Sạc đầy bằng bộ sạc đi kèm máy rồi bật lại"},
+        {"q": "Sạc không vào", "cause": "Ổ cắm hoặc dây sạc lỗi, dùng sạc không đúng loại", "fix": "Thử ổ cắm khác, chỉ dùng bộ sạc theo máy; vẫn không vào thì gửi yêu cầu hỗ trợ"},
+        {"q": "Pin nhanh hết", "cause": "Hát to liên tục, đèn LED luôn bật, pin đã dùng lâu", "fix": "Giảm âm lượng, tắt LED khi không cần; pin chai thì gửi yêu cầu hỗ trợ"},
+        {"q": "Micro không nhận", "cause": "Mic chưa bật, hết pin, mất ghép nối", "fix": "Thay hoặc sạc pin mic, ghép lại theo sách hướng dẫn"}
+      ]
+    }
+  ]
+}

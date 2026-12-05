@@ -1,0 +1,989 @@
+{
+ "synced": "2026-12-05",
+ "source": "https://cavsaudio.vn/dai-ly/",
+ "groups": [
+  {
+   "area": "Bình Thuận",
+   "dealers": [
+    {
+     "name": "DOANH NGHIỆP ĐIỆN MÁY HÙNG SƠN",
+     "tier": "",
+     "addresses": [
+      "77 – 79 – 81 Nguyễn Ngọc Kỳ, Phường Phước Hội, Thị xã Lagi, Tỉnh Bình Thuận"
+     ],
+     "phones": [
+      "0933.713.971"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Thái Nguyên",
+   "dealers": [
+    {
+     "name": "Minh Audio",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Thái Bình",
+   "dealers": [
+    {
+     "name": "Hoàng Việt",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Thanh Hóa",
+   "dealers": [
+    {
+     "name": "Mạnh Vân",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Lào Cai",
+   "dealers": [
+    {
+     "name": "Quỳnh Audio",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Điện Biên",
+   "dealers": [
+    {
+     "name": "Hoàng Thùy",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Tuyên Quang",
+   "dealers": [
+    {
+     "name": "TD Audio",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Trung Hiền",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Yên Bái",
+   "dealers": [
+    {
+     "name": "Chịnh Âm Thanh",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Bắc Giang",
+   "dealers": [
+    {
+     "name": "Hà Hiền",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Hòa Bình",
+   "dealers": [
+    {
+     "name": "Mạnh Vân",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Bắc Ninh",
+   "dealers": [
+    {
+     "name": "Tấn Xiêm",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Tú Audio",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Bộ Linh",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Hải Dương",
+   "dealers": [
+    {
+     "name": "Thiên Anh",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Vĩnh Phúc",
+   "dealers": [
+    {
+     "name": "Chung Ngân",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Hà Nam",
+   "dealers": [
+    {
+     "name": "Đức Lượng Audio",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Trung Kiên Audio",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Điện Máy Đức Thắng",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Điện Tử Đoàn Thanh",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Hà Nội",
+   "dealers": [
+    {
+     "name": "Tuyết Huy",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Âm Thanh Việt",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Âm Thanh Vàng",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "HD Radio",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Âm Thanh Nhạc Việt",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Hoàng Gia",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Ninh Bình",
+   "dealers": [
+    {
+     "name": "Hoàng Việt",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Hưng Yên",
+   "dealers": [
+    {
+     "name": "Thiên Anh",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Nam Định",
+   "dealers": [
+    {
+     "name": "Hoàng Việt",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Phú Thọ",
+   "dealers": [
+    {
+     "name": "TD Audio",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Trung Hiền",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Quảng Ninh",
+   "dealers": [
+    {
+     "name": "Việt Hồng",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Đông Lý",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Samnec",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Hải Huy",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Hải Phòng",
+   "dealers": [
+    {
+     "name": "Việt Hồng",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Đông Lý",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Samnec",
+     "tier": "Đại Lý Chính Thức",
+     "addresses": [],
+     "phones": []
+    },
+    {
+     "name": "Hải Huy",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Cà Mau",
+   "dealers": [
+    {
+     "name": "TÂN TIẾN AUDIO",
+     "tier": "",
+     "addresses": [
+      "Số 419, QL1A, Ấp Thị Trấn A, Xã Hòa Bình"
+     ],
+     "phones": [
+      "098.860.0018"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY ÚT ĐỒNG TIẾN",
+     "tier": "",
+     "addresses": [
+      "Ấp Nội Ô, Xã Phước Long"
+     ],
+     "phones": [
+      "085.244.6688"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY NGUYÊN MẬU TỶ",
+     "tier": "",
+     "addresses": [
+      "Số 6 Lê Lai, KP3, Phường An Xuyên"
+     ],
+     "phones": [
+      "094.888.0772"
+     ]
+    },
+    {
+     "name": "ÂM THANH CÀ MAU",
+     "tier": "",
+     "addresses": [
+      "Số 126, Đường Lê Lợi, Phường Tân Thành"
+     ],
+     "phones": [
+      "091.213.3229"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Tây Ninh",
+   "dealers": [
+    {
+     "name": "ĐIỆN MÁY THẢO",
+     "tier": "",
+     "addresses": [
+      "QL22, Phường Gia Lộc"
+     ],
+     "phones": [
+      "091.378.7372"
+     ]
+    },
+    {
+     "name": "NGUYỄN KHOA AUDIO",
+     "tier": "",
+     "addresses": [
+      "Hẻm 75, CMT8, Phường Tân Ninh"
+     ],
+     "phones": [
+      "035.786.8338"
+     ]
+    },
+    {
+     "name": "MINH TÂN AUDIO",
+     "tier": "",
+     "addresses": [
+      "Số 07, Ấp Tân Đông, Xã Tân Tập"
+     ],
+     "phones": [
+      "036.997.8594"
+     ]
+    },
+    {
+     "name": "HOÀNG KIM – LONG AN",
+     "tier": "",
+     "addresses": [
+      "Số 318, Quốc lộ 62, Phường Long An"
+     ],
+     "phones": [
+      "091.393.1203"
+     ]
+    },
+    {
+     "name": "ÂM THANH SÀI GÒN 2",
+     "tier": "",
+     "addresses": [
+      "Âp Bình Tiền 1, xã Đức Hòa"
+     ],
+     "phones": [
+      "091.932.2438"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Đồng Tháp",
+   "dealers": [
+    {
+     "name": "ĐIỆN MÁY MỸ ĐỨC SA ĐÉC",
+     "tier": "",
+     "addresses": [
+      "Số 2 Ngô Thời Nhiệm, , Phường Sa Đéc"
+     ],
+     "phones": [
+      "093.929.4666"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY TÂM DŨNG",
+     "tier": "",
+     "addresses": [
+      "QL30, Phường Mỹ Trà"
+     ],
+     "phones": [
+      "093.3333.239"
+     ]
+    },
+    {
+     "name": "NGUYỄN CHƯƠNG AUDIO",
+     "tier": "",
+     "addresses": [
+      "Ấp 2, Xã Mỹ Hiệp, Tỉnh Đồng Tháp"
+     ],
+     "phones": [
+      "090.745.3199"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY QUẢNG LỢI",
+     "tier": "",
+     "addresses": [
+      "79-81 Lý Thường Kiệt, Phường Cao Lãnh"
+     ],
+     "phones": [
+      "091.378.7274"
+     ]
+    },
+    {
+     "name": "TUẤN DŨNG AUDIO",
+     "tier": "",
+     "addresses": [
+      "Số 1 Lê Văn Phẩm, Phường Thới Sơn"
+     ],
+     "phones": [
+      "093.868.8381"
+     ]
+    },
+    {
+     "name": "ÂM THANH THANH VĂN",
+     "tier": "",
+     "addresses": [
+      "Số 204, Hẻm 15, Ấp Tân Tỉnh A, Phường Mỹ Phong"
+     ],
+     "phones": [
+      "093.762.7707"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Nghệ An",
+   "dealers": [
+    {
+     "name": "Trần Tiến",
+     "tier": "Nhà Phân Phối",
+     "addresses": [],
+     "phones": []
+    }
+   ]
+  },
+  {
+   "area": "Vĩnh Long",
+   "dealers": [
+    {
+     "name": "ĐIỆN MÁY DŨNG SĨ",
+     "tier": "",
+     "addresses": [
+      "Số 18, Đoàn Thị Điểm, , Phường Long Châu"
+     ],
+     "phones": [
+      "091.376.3713"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY NGỌC ĐIỆP",
+     "tier": "",
+     "addresses": [
+      "Xã Bình Đại"
+     ],
+     "phones": [
+      "091.375.7212"
+     ]
+    },
+    {
+     "name": "ÂM THANH MINH QUÂN",
+     "tier": "",
+     "addresses": [
+      "Số 17A30 Đường Đồng Văn Cống, Phường Sơn Đông"
+     ],
+     "phones": [
+      "076.690.7557"
+     ]
+    },
+    {
+     "name": "AUDIO SANH BẾN TRE",
+     "tier": "",
+     "addresses": [
+      "Số 55 Phan Ngọc Tòng, Phường An Hội"
+     ],
+     "phones": [
+      "090.909.2031"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY NGHĨA THÀNH",
+     "tier": "",
+     "addresses": [
+      "Số 14, QL60, Xã Mỏ Cày"
+     ],
+     "phones": [
+      "034.623.1087"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY THANH VIỆT",
+     "tier": "",
+     "addresses": [
+      "Xã Hòa Minh"
+     ],
+     "phones": [
+      "094.500.9457"
+     ]
+    },
+    {
+     "name": "ÂM THANH HOÀNG VŨ",
+     "tier": "",
+     "addresses": [
+      "Số 84 Võ Nguyên Giáp, Phường Nguyệt Hóa"
+     ],
+     "phones": [
+      "090.748.2838"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY MINH ĐEN",
+     "tier": "",
+     "addresses": [
+      "Ấp Tân Khánh, Xã Long Thành"
+     ],
+     "phones": [
+      "097.906.6676"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY NGHỀ",
+     "tier": "",
+     "addresses": [
+      "Số 290, QL 30/4, Xã Cầu Ngang"
+     ],
+     "phones": [
+      "091.932.8995"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Cần Thơ",
+   "dealers": [
+    {
+     "name": "ĐIỆN MÁY NAM CẦN THƠ",
+     "tier": "",
+     "addresses": [
+      "KV Phụng Thạnh 1, Phường Thuận Hưng"
+     ],
+     "phones": [
+      "098.635.5898"
+     ]
+    },
+    {
+     "name": "PHỤNG CẦN THƠ",
+     "tier": "",
+     "addresses": [
+      "Số 46 Trần Phú, Phường Ninh Kiều"
+     ],
+     "phones": [
+      "097.917.7184"
+     ]
+    },
+    {
+     "name": "CÔNG TY SI-HA CẦN THƠ",
+     "tier": "",
+     "addresses": [
+      "62 Võ Nguyên Giáp, KV 1, Phường Cái Răng"
+     ],
+     "phones": [
+      "093.900.8697"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY QUỐC HƯNG",
+     "tier": "",
+     "addresses": [
+      "Số 80, Đường 30/4, KV6, Phường Long Mỹ"
+     ],
+     "phones": [
+      "091.836.8396"
+     ]
+    },
+    {
+     "name": "TRẦN KHƯƠNG ARTS",
+     "tier": "",
+     "addresses": [
+      "59 Phú Lợi, Phường Phú Lợi"
+     ],
+     "phones": [
+      "091.873.3784"
+     ]
+    },
+    {
+     "name": "ĐIỆN TỬ CHƯƠNG",
+     "tier": "",
+     "addresses": [
+      "Ấp An Hòa, Xã Thới An Hội"
+     ],
+     "phones": [
+      "093.920.7581"
+     ]
+    },
+    {
+     "name": "ÂM THANH QUỐC SỬ",
+     "tier": "",
+     "addresses": [
+      "Số 94 Nguyễn Văn Linh, Phường Phú Lợi"
+     ],
+     "phones": [
+      "094.814.3143"
+     ]
+    },
+    {
+     "name": "TRUNG TÂM ĐIỆN MÁY ÁNH QUANG",
+     "tier": "",
+     "addresses": [
+      "Số 7 – 9 Tôn Đức Thắng, Phường Sóc Trăng"
+     ],
+     "phones": [
+      "093.762.2555"
+     ]
+    },
+    {
+     "name": "CÔNG TY TNHH TRUNG TÂM ĐIỆN MÁY THIỆN NỞ",
+     "tier": "",
+     "addresses": [
+      "Số 27-29 đường Hai Bà Trưng, Phường Phú Lợi"
+     ],
+     "phones": [
+      "0939206806"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "Tp Hồ Chí Minh",
+   "dealers": [
+    {
+     "name": "ÂM THANH ÁNH SÁNG ĐIỆN MÁY NHƯ PHI",
+     "tier": "",
+     "addresses": [
+      "493 đường 30/4, Phường Rạch Giá, TP.HCM (Vũng Tàu cũ)"
+     ],
+     "phones": [
+      "0985 221 445"
+     ]
+    },
+    {
+     "name": "CÔNG TY TNHH THƯƠNG MẠI & DỊCH VỤ THƯ KIM ANH",
+     "tier": "",
+     "addresses": [
+      "79 Hoàng Hoa Thám, Gia Định, Hồ Chí Minh"
+     ],
+     "phones": [
+      "0965 021 833"
+     ]
+    },
+    {
+     "name": "CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ HƯNG THỊNH TUYÊN",
+     "tier": "",
+     "addresses": [
+      "202/41 Lý Thường Kiệt – Phường 14 – Quận 10 – Thành phố Hồ Chí Minh"
+     ],
+     "phones": [
+      "0907.878.000"
+     ]
+    },
+    {
+     "name": "MINH PHÁT AUDIO",
+     "tier": "",
+     "addresses": [
+      "Số 720 Đại Lộ Bình Dương, P. Lê Lợi"
+     ],
+     "phones": [
+      "0383247279"
+     ]
+    },
+    {
+     "name": "ĐIỆN TỬ THẾ HIẾU",
+     "tier": "",
+     "addresses": [
+      "B4/24F Võ Văn Vân, Ấp 2, Xã Tân Vĩnh Lộc"
+     ],
+     "phones": [
+      "0939.439.449"
+     ]
+    },
+    {
+     "name": "ĐIỆN TỬ TRUNG HẬU",
+     "tier": "",
+     "addresses": [
+      "Số 372 Dương Thị Mười, Phường Tân Thới Hiệp"
+     ],
+     "phones": [
+      "0908.558.991"
+     ]
+    },
+    {
+     "name": "ĐIỆN TỬ 9999",
+     "tier": "",
+     "addresses": [
+      "Số 46 Nguyễn Thị Kiểu, , Phường Tân Thới Hiệp"
+     ],
+     "phones": [
+      "0918.181.530"
+     ]
+    },
+    {
+     "name": "ĐIỆN TỬ HÙNG MAI",
+     "tier": "",
+     "addresses": [
+      "139 Đường Song Hành, , Phường Đông Hưng Thuận"
+     ],
+     "phones": [
+      "0931.830.088"
+     ]
+    },
+    {
+     "name": "CẦN AUDIO",
+     "tier": "",
+     "addresses": [
+      "83 Nguyễn Văn Lượng, , Phường Gò Vấp"
+     ],
+     "phones": [
+      "0979.883.778"
+     ]
+    },
+    {
+     "name": "HD Radio",
+     "tier": "",
+     "addresses": [
+      "137 Nguyễn Oanh, Phường Gò Vấp",
+      "Số 94–96 Trần Quý, Phường Diên Hồng",
+      "Số 55 Nguyễn Thị Thập, Phường Tân Mỹ",
+      "979C Đ. Kha Vạn Cân, , Phường Linh Xuân",
+      "90H Nguyễn Ảnh Thủ, Phường Tân Thới Hiệp"
+     ],
+     "phones": [
+      "0964 003 668"
+     ]
+    },
+    {
+     "name": "PHÚC TRƯỜNG AUDIO",
+     "tier": "",
+     "addresses": [
+      "76 Nguyễn Văn Săng, Phường Tân Sơn Nhì"
+     ],
+     "phones": [
+      "0908.769.067"
+     ]
+    },
+    {
+     "name": "HOÀNG TUẤN AUDIO",
+     "tier": "",
+     "addresses": [
+      "Số 938 Tô Ký, Phường Trung Mỹ Tây"
+     ],
+     "phones": [
+      "0977.260.008"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY HOÀNG KIM",
+     "tier": "",
+     "addresses": [
+      "Số 1250 – 1252 QL1A, Phường Tân Tạo"
+     ],
+     "phones": [
+      "0984.508.107"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY NAM TRUNG",
+     "tier": "",
+     "addresses": [
+      "QL22, Xã Hóc Môn"
+     ],
+     "phones": [
+      "0979366225"
+     ]
+    },
+    {
+     "name": "ĐIỆN TỬ TRUNG THIẾT",
+     "tier": "",
+     "addresses": [
+      "2198 Đường Vĩnh Lộc, Xã Tân Vĩnh Lộc"
+     ],
+     "phones": [
+      "0984.252.329"
+     ]
+    },
+    {
+     "name": "HOÀNG MAI AUDIO",
+     "tier": "",
+     "addresses": [
+      "171 Bùi Hữu Nghĩa, Phường Gia Định, TP. HCM"
+     ],
+     "phones": [
+      "0909.088.993"
+     ]
+    },
+    {
+     "name": "ĐIỆN TỬ PHƯỚC DŨNG",
+     "tier": "",
+     "addresses": [
+      "Số 200 Phan Văn Hớn, Phường Đông Hưng Thuận"
+     ],
+     "phones": [
+      "0357.657.687"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY HƯNG THỊNH",
+     "tier": "",
+     "addresses": [
+      "Số 285 Phan Văn Hớn, Phường Đông Hưng Thuận"
+     ],
+     "phones": [
+      "0902712189"
+     ]
+    },
+    {
+     "name": "KIM PHAT AUDIO",
+     "tier": "",
+     "addresses": [
+      "78/12 Đường số 7, Phường Bình Hưng Hòa"
+     ],
+     "phones": [
+      "0974563028"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY CHỢ BÀ ĐIỂM",
+     "tier": "",
+     "addresses": [
+      "17/5, Phan Văn Hớn, Ấp Trung Lân, Xã Bà Điểm"
+     ],
+     "phones": [
+      "028.37126469"
+     ]
+    },
+    {
+     "name": "ANH TUẤN AUDIO",
+     "tier": "",
+     "addresses": [
+      "658 Tân Kỳ, Tân Qúy, Phường Bình Hưng Hòa"
+     ],
+     "phones": [
+      "0908 778 409"
+     ]
+    }
+   ]
+  },
+  {
+   "area": "An Giang",
+   "dealers": [
+    {
+     "name": "ĐIỆN MÁY THIÊN HÒA",
+     "tier": "",
+     "addresses": [
+      "Số 186 Trần Phú, xã Phú Hoà"
+     ],
+     "phones": [
+      "096.855.5673"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY TẤN TÀI",
+     "tier": "",
+     "addresses": [
+      "Số 3 Lương Văn Cù, Phường Long Xuyên"
+     ],
+     "phones": [
+      "091.267.8032"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY 105 HÒN ĐẤT",
+     "tier": "",
+     "addresses": [
+      "Số 0874, Tổ 10, QL80, xã Hòn Đất, AnGiang"
+     ],
+     "phones": [
+      "091.888.3495"
+     ]
+    },
+    {
+     "name": "HOÀNG KIÊN AUDIO",
+     "tier": "",
+     "addresses": [
+      "Số 184 Chu Văn An, P. Rạch Giá"
+     ],
+     "phones": [
+      "091.900.5045"
+     ]
+    },
+    {
+     "name": "ĐIỆN MÁY HỒNG NGỌC",
+     "tier": "",
+     "addresses": [
+      "Số 797 Nguyễn Trung Trực, P. Rạch Giá"
+     ],
+     "phones": [
+      "091.888.3495"
+     ]
+    }
+   ]
+  }
+ ]
+}

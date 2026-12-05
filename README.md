@@ -1,0 +1,22 @@
+# Kho nội dung app CAVS
+
+Các app CAVS Connect, CAVS Tool đọc các file trong kho này mỗi lần mở (khi có mạng).
+Sửa file ở đây → khách mở lại app là thấy nội dung mới, **không cần cài lại app**.
+
+| File | Nội dung |
+|---|---|
+| `info.json` | Bảo hành (thời hạn, link tra cứu), hotline, email, địa chỉ, mạng xã hội |
+| `dealers.json` | Danh sách đại lý theo khu vực |
+| `faq.json` | Lỗi thường gặp (tab Hỗ trợ) |
+| `overrides.json` | `new`: danh sách Sản phẩm mới (mã sản phẩm trên web, đúng thứ tự) · `hide`: sản phẩm ẩn khỏi app |
+| `software.json` | Phần mềm vang số cho máy tính |
+| `series.json` | Series video kỹ thuật "Hiểu âm thanh" |
+
+## Cách sửa trên GitHub
+
+1. Mở file → bấm biểu tượng bút chì (Edit).
+2. Chỉ sửa chữ nằm giữa dấu ngoặc kép `"..."`. Giữ nguyên dấu `,` `[ ]` `{ }`.
+3. Bấm **Commit changes**.
+
+Nếu file bị sửa sai cấu trúc, app sẽ bỏ qua bản lỗi và giữ nội dung cũ, nên không làm hỏng app.
+Mã sản phẩm (cho `new`, `hide`) là số ID của bài sản phẩm trên cavsaudio.vn.
