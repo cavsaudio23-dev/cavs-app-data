@@ -1,0 +1,20 @@
+name: Tải ảnh công trình từ Drive (một lần, để duyệt)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow >/dev/null && python tools/fetch_albums.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anh-cong-trinh
+          path: _albums
+          retention-days: 3
