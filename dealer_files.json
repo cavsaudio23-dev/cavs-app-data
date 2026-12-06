@@ -1,0 +1,68 @@
+{
+ "synced": "2026-12-06",
+ "folder": "https://drive.google.com/drive/folders/1unr86biH2EqNrrQMjPionf8B0ds1Xaif",
+ "groups": [
+  {
+   "title": "Preset vang số",
+   "preset": true,
+   "folders": [
+    {
+     "title": "AF38",
+     "url": "https://drive.google.com/drive/folders/1G7i8xeq935gl_GbslfxSlcp-j5YanA-S",
+     "files": []
+    },
+    {
+     "title": "FX480 Pro",
+     "url": "https://drive.google.com/drive/folders/1CBmeKsT6fhmyMN2WzmQvz4cQQE6c2w_S",
+     "files": []
+    },
+    {
+     "title": "X500",
+     "url": "https://drive.google.com/drive/folders/1uzOfCvO5hCi95Kyu_mlDwQIPYjrVmid8",
+     "files": []
+    },
+    {
+     "title": "X600",
+     "url": "https://drive.google.com/drive/folders/1E6qPW36baiZv7p9TEld9q4sDst7EUG0h",
+     "files": []
+    },
+    {
+     "title": "X900",
+     "url": "https://drive.google.com/drive/folders/145Ftx-elwkTYrhNrlqh07McEgDhiE27b",
+     "files": []
+    },
+    {
+     "title": "Z1000",
+     "url": "https://drive.google.com/drive/folders/1vhMuoLSvqPrDWwK-f0_K58-a-j50o2pv",
+     "files": []
+    }
+   ]
+  },
+  {
+   "title": "Tài liệu sản phẩm",
+   "preset": false,
+   "folders": [
+    {
+     "title": "Catalogue",
+     "url": "https://drive.google.com/drive/folders/1NLvSXRwnkW_jDRcJb2VIpzFvEni77TML",
+     "files": []
+    },
+    {
+     "title": "CQ – Chứng nhận chất lượng",
+     "url": "https://drive.google.com/drive/folders/1wTbe1Np3Hs8yvFFTz4iKCEaLQmDob1A4",
+     "files": []
+    },
+    {
+     "title": "Hướng dẫn sử dụng",
+     "url": "https://drive.google.com/drive/folders/1DXFg2MCAlYPTaliJN0bhj5xpylGo83_z",
+     "files": []
+    },
+    {
+     "title": "Thông số kỹ thuật (datasheet)",
+     "url": "https://drive.google.com/drive/folders/1nNNtNW10hBRyRmSZNPX8jbHFqZXCYdJ-",
+     "files": []
+    }
+   ]
+  }
+ ]
+}
