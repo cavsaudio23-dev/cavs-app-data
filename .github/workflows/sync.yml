@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/**', '.github/workflows/sync.yml']
+    paths: ['tools/**', '.github/workflows/sync.yml', 'albums.json']
   schedule:
     - cron: '41 21 * * *'   # 4:41 sáng giờ Việt Nam mỗi ngày
 

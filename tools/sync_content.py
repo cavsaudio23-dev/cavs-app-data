@@ -78,6 +78,48 @@ def clean(html):
     return re.sub(r'\n\s*\n+', '\n', out).strip()
 
 
+RAW = 'https://raw.githubusercontent.com/cavsaudio23-dev/cavs-app-data/main/'
+
+
+def is_icon(url):
+    """Biểu tượng cảm xúc 16px (Facebook) trong bài: không dùng làm ảnh đại diện."""
+    return 'emoji.php' in url or '/images/emoji/' in url
+
+
+def album_posts():
+    """Album ảnh công trình trong kho (albums.json + photos/cong-trinh/...), nối sau các bài trên web."""
+    try:
+        doc = json.loads((ROOT / 'albums.json').read_text(encoding='utf-8'))
+    except Exception as e:
+        print('albums.json lỗi, bỏ qua:', e)
+        return []
+    out = []
+    for a in doc.get('albums', []):
+        base = f"{RAW}photos/cong-trinh/{a['slug']}/"
+        photos = [ph for ph in a.get('photos', []) if (ROOT / 'photos' / 'cong-trinh' / a['slug'] / ph['f']).exists()]
+        if not photos:
+            continue
+        imgs = [base + ph['f'] for ph in photos]
+        parts = [f"<p>Ảnh thực tế công trình: {a['title']}.</p>"]
+        for ph, u in zip(photos, imgs):
+            if ph.get('c'):
+                parts.append(f"<p><strong>{ph['c']}</strong></p>")
+            parts.append(f'<p><img src="{u}" alt="{a["title"]}"/></p>')
+        out.append({'id': f"album-{a['slug']}", 'date': '', 'link': '', 'title': a['title'],
+                    'excerpt': f"{len(imgs)} ảnh thực tế", 'cats': a.get('cats', []),
+                    'thumb': imgs[0], 'images': imgs, 'html': '\n'.join(parts)})
+    return out
+
+
+def finish_projects(web_posts):
+    """Bài web (bỏ ảnh biểu tượng) + album ảnh công trình."""
+    posts = []
+    for p in web_posts:
+        imgs = [u for u in p.get('images', []) if not is_icon(u)]
+        posts.append({**p, 'images': imgs, 'thumb': imgs[0] if imgs else ''})
+    return posts + album_posts()
+
+
 def sync_projects():
     posts = []
     for page in range(1, 6):
@@ -99,7 +141,7 @@ def sync_projects():
         plain = BeautifulSoup(html, 'lxml').get_text(' ')
         if 'cavs' not in (title + ' ' + plain).lower():
             continue  # app CAVS chỉ hiện công trình có dùng CAVS
-        imgs = re.findall(r'<img[^>]+src="([^"]+)"', html)
+        imgs = [u for u in re.findall(r'<img[^>]+src="([^"]+)"', html) if not is_icon(u)]
         out.append({
             'id': p['id'],
             'date': p['date'][:10],
@@ -213,6 +255,7 @@ def main():
     stamp = time.strftime('%Y-%m-%d')
     proj = sync_projects()
     if proj is not None:
+        proj = finish_projects(proj)
         (ROOT / 'projects.json').write_text(json.dumps({'synced': stamp, 'source': f'{PROJ_SITE}/danhmuc/cong-trinh/', 'posts': proj}, ensure_ascii=False, indent=1))
         print('công trình:', len(proj))
     files = sync_dealer_files()

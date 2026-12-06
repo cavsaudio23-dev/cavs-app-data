@@ -1,0 +1,444 @@
+{
+ "note": "Ảnh công trình thực tế (từ Drive \"Ảnh Dự án tiêu biểu\"), hiện trong CAVS Connect › Công trình thực tế cùng các bài trên nhathoang.vn. Thêm ảnh: chép file vào photos/cong-trinh/<thư mục> rồi thêm tên file vào đây.",
+ "albums": [
+  {
+   "slug": "hoi-truong-benh-vien-lao-khoa",
+   "title": "Hội trường Bệnh viện Lão khoa – Hà Nội",
+   "cats": [
+    "Hội trường, sân khấu"
+   ],
+   "photos": [
+    {
+     "f": "01.jpg"
+    },
+    {
+     "f": "02.jpg"
+    },
+    {
+     "f": "03.jpg"
+    },
+    {
+     "f": "04.jpg"
+    },
+    {
+     "f": "05.jpg"
+    },
+    {
+     "f": "06.jpg"
+    },
+    {
+     "f": "07.jpg"
+    },
+    {
+     "f": "08.jpg"
+    },
+    {
+     "f": "09.jpg"
+    },
+    {
+     "f": "10.jpg"
+    },
+    {
+     "f": "11.jpg"
+    },
+    {
+     "f": "12.jpg"
+    },
+    {
+     "f": "13.jpg"
+    },
+    {
+     "f": "14.jpg"
+    },
+    {
+     "f": "15.jpg"
+    },
+    {
+     "f": "16.jpg"
+    },
+    {
+     "f": "17.jpg"
+    },
+    {
+     "f": "18.jpg"
+    },
+    {
+     "f": "19.jpg"
+    },
+    {
+     "f": "20.jpg"
+    },
+    {
+     "f": "21.jpg"
+    },
+    {
+     "f": "22.jpg"
+    },
+    {
+     "f": "23.jpg"
+    },
+    {
+     "f": "24.jpg"
+    },
+    {
+     "f": "25.jpg"
+    },
+    {
+     "f": "26.jpg"
+    },
+    {
+     "f": "27.jpg"
+    },
+    {
+     "f": "28.jpg"
+    },
+    {
+     "f": "29.jpg"
+    },
+    {
+     "f": "30.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "hoi-truong-khach-san-hoang-gia-ha-long",
+   "title": "Hội trường tiệc cưới Khách sạn Hoàng Gia – Hạ Long",
+   "cats": [
+    "Hội trường, sân khấu"
+   ],
+   "photos": [
+    {
+     "f": "01.jpg"
+    },
+    {
+     "f": "02.jpg"
+    },
+    {
+     "f": "03.jpg"
+    },
+    {
+     "f": "04.jpg"
+    },
+    {
+     "f": "05.jpg"
+    },
+    {
+     "f": "06.jpg"
+    },
+    {
+     "f": "07.jpg"
+    },
+    {
+     "f": "08.jpg"
+    },
+    {
+     "f": "09.jpg"
+    },
+    {
+     "f": "10.jpg"
+    },
+    {
+     "f": "11.jpg"
+    },
+    {
+     "f": "12.jpg"
+    },
+    {
+     "f": "13.jpg"
+    },
+    {
+     "f": "14.jpg"
+    },
+    {
+     "f": "15.jpg"
+    },
+    {
+     "f": "16.jpg"
+    },
+    {
+     "f": "17.jpg"
+    },
+    {
+     "f": "18.jpg"
+    },
+    {
+     "f": "19.jpg"
+    },
+    {
+     "f": "20.jpg"
+    },
+    {
+     "f": "21.jpg"
+    },
+    {
+     "f": "22.jpg"
+    },
+    {
+     "f": "23.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "truong-hoc-quang-an",
+   "title": "Trường học Quảng An – Hà Nội",
+   "cats": [
+    "Hội trường, sân khấu"
+   ],
+   "photos": [
+    {
+     "f": "01.jpg"
+    },
+    {
+     "f": "02.jpg"
+    },
+    {
+     "f": "03.jpg"
+    },
+    {
+     "f": "04.jpg"
+    },
+    {
+     "f": "05.jpg"
+    },
+    {
+     "f": "06.jpg"
+    },
+    {
+     "f": "07.jpg"
+    },
+    {
+     "f": "08.jpg"
+    },
+    {
+     "f": "09.jpg"
+    },
+    {
+     "f": "10.jpg"
+    },
+    {
+     "f": "11.jpg"
+    },
+    {
+     "f": "12.jpg"
+    },
+    {
+     "f": "13.jpg"
+    },
+    {
+     "f": "14.jpg"
+    },
+    {
+     "f": "15.jpg"
+    },
+    {
+     "f": "16.jpg"
+    },
+    {
+     "f": "17.jpg"
+    },
+    {
+     "f": "18.jpg"
+    },
+    {
+     "f": "19.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "truong-hoc-thanh-oai",
+   "title": "Trường học Thanh Oai – Hà Nội",
+   "cats": [
+    "Hội trường, sân khấu"
+   ],
+   "photos": [
+    {
+     "f": "01.jpg"
+    },
+    {
+     "f": "02.jpg"
+    },
+    {
+     "f": "03.jpg"
+    },
+    {
+     "f": "04.jpg"
+    },
+    {
+     "f": "05.jpg"
+    },
+    {
+     "f": "06.jpg"
+    },
+    {
+     "f": "07.jpg"
+    },
+    {
+     "f": "08.jpg"
+    },
+    {
+     "f": "09.jpg"
+    },
+    {
+     "f": "10.jpg"
+    },
+    {
+     "f": "11.jpg"
+    },
+    {
+     "f": "12.jpg"
+    },
+    {
+     "f": "13.jpg"
+    },
+    {
+     "f": "14.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "karaoke-gold-an-giang",
+   "title": "Karaoke Gold – An Giang",
+   "cats": [
+    "Karaoke"
+   ],
+   "photos": [
+    {
+     "f": "01.jpg"
+    },
+    {
+     "f": "02.jpg"
+    },
+    {
+     "f": "03.jpg"
+    },
+    {
+     "f": "04.jpg"
+    },
+    {
+     "f": "05.jpg"
+    },
+    {
+     "f": "06.jpg"
+    },
+    {
+     "f": "07.jpg"
+    },
+    {
+     "f": "08.jpg"
+    },
+    {
+     "f": "09.jpg"
+    },
+    {
+     "f": "10.jpg"
+    },
+    {
+     "f": "11.jpg"
+    },
+    {
+     "f": "12.jpg"
+    },
+    {
+     "f": "13.jpg"
+    },
+    {
+     "f": "14.jpg"
+    },
+    {
+     "f": "15.jpg"
+    },
+    {
+     "f": "16.jpg"
+    },
+    {
+     "f": "17.jpg"
+    },
+    {
+     "f": "18.jpg"
+    },
+    {
+     "f": "19.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "karaoke-las-vegas-da-nang",
+   "title": "Karaoke Las Vegas – Đà Nẵng",
+   "cats": [
+    "Karaoke"
+   ],
+   "photos": [
+    {
+     "f": "01.jpg"
+    },
+    {
+     "f": "02.jpg"
+    },
+    {
+     "f": "03.jpg"
+    },
+    {
+     "f": "04.jpg"
+    },
+    {
+     "f": "05.jpg"
+    },
+    {
+     "f": "06.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "caffein-roastery-lounge",
+   "title": "Caffein Roastery Lounge",
+   "cats": [
+    "Cafe, nhà hàng"
+   ],
+   "photos": [
+    {
+     "f": "01.jpg"
+    },
+    {
+     "f": "02.jpg"
+    },
+    {
+     "f": "03.jpg"
+    },
+    {
+     "f": "04.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "biet-thu-gia-dinh",
+   "title": "Biệt thự, phòng giải trí gia đình",
+   "cats": [
+    "Biệt thự"
+   ],
+   "photos": [
+    {
+     "f": "01.jpg",
+     "c": "Biệt thự Cần Thơ"
+    },
+    {
+     "f": "02.jpg",
+     "c": "Biệt thự Phú Mỹ Hưng"
+    },
+    {
+     "f": "03.jpg",
+     "c": "Hầm rượu – Thủ Đức"
+    },
+    {
+     "f": "04.jpg",
+     "c": "Phòng giải trí – Biệt thự Quận 12"
+    },
+    {
+     "f": "05.jpg"
+    },
+    {
+     "f": "06.jpg"
+    }
+   ]
+  }
+ ]
+}
