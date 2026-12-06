@@ -13,6 +13,7 @@ Sửa file ở đây → khách mở lại app là thấy nội dung mới, **kh
 | `series.json` | Series video kỹ thuật "Hiểu âm thanh" |
 | `dealer_keys.json` | Mã đại lý (chỉ có muối + băm, **không có mã gốc**). Thu hồi: `"active": false`. Đổi tên hiển thị: sửa `"name"`. Thêm mã mới: nhờ kỹ thuật chạy `tools/dealer_codes.py` trong repo app |
 | `dealer_kit.json` | Khu vực đại lý: nơi nhận đơn (`order`), SMS bảo hành (`warranty`), phụ kiện / chi phí gợi ý, tài liệu (`docs`), caption mẫu (`captions`, dùng {ten} {gia} {link} {shop} {sdt}) |
+| `presets.json` | Preset CAVS có sẵn cho vang (X600, X900, X500, FX480, AF38), hiện trong CAVS Tool → Preset. Mỗi mục: `model`, `name`, `group`, `note`, `raw` (chép nguyên từ file preset chia sẻ trong app). Kho công khai: ai cũng xem được số liệu preset |
 | `room_guide.json` | Gợi ý cấu hình theo nhu cầu + diện tích. `picks`: điền model CAVS khuyên dùng (vd `["QX4.16"]`) để chỉ hiện đúng model đó |
 
 ## Cách sửa trên GitHub
