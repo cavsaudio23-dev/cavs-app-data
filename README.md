@@ -42,3 +42,16 @@ Mỗi ngày (4:41 sáng) máy GitHub tự đọc thư mục này:
 
 Tên file = tên preset. Đặt `Nhóm - Tên.json` (vd `Karaoke - Gia đình 25m2.json`) để xếp nhóm.
 Preset để nhầm thư mục model sẽ bị bỏ qua. **Không sửa tay `presets.json`**: file này được tạo lại từ Drive mỗi ngày.
+
+## Bản web (thư mục `web/`)
+Chạy bằng GitHub Pages (Settings › Pages › Deploy from a branch › `main` / `(root)`), địa chỉ `https://cavsaudio23-dev.github.io/cavs-app-data/web/`.
+
+| Trang | Nội dung |
+|---|---|
+| `web/` | Trang chọn app |
+| `web/connect/` | CAVS Connect bản web: đọc trực tiếp các file JSON ở thư mục gốc repo này |
+| `web/tool/` | CAVS Tool bản web: đo bằng micro trình duyệt, chống hú, phát tín hiệu, công cụ tính (thêm `?demo` để xem thử không cần micro) |
+| `web/sim/` | Mô phỏng 3D bản web: cùng công thức với app |
+| `web/privacy.html` | Chính sách bảo mật dùng cho CH Play |
+
+Sản phẩm web: chạy `python3 tools/build_web_products.py ../cavs-audio-tools/assets/data/web_products.json` sau khi cập nhật sản phẩm trong app.

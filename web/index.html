@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ứng dụng CAVS</title>
+<meta name="description" content="CAVS Connect, CAVS Tool và CAVS Mô phỏng 3D – bản web dùng ngay trên trình duyệt.">
+<meta name="theme-color" content="#13294b">
+<link rel="icon" href="assets/connect-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#13294b;--ink:#121a26;--mut:#556173;--bg:#f3f5f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:36px max(5vw,18px) 72px}
+header img{height:44px}
+header h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:22px 0 8px}
+header p{margin:0;opacity:.85;max-width:620px}
+main{max-width:1040px;margin:-48px auto 0;padding:0 max(4vw,14px) 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.app{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:20px;padding:20px;text-decoration:none;color:inherit;box-shadow:0 10px 30px #13294b1f;border:1px solid #e1e6ee;transition:transform .15s}
+a.app:hover{transform:translateY(-3px)}
+a.app img{width:72px;height:72px;border-radius:18px}
+a.app b{font-size:20px}
+a.app span{color:var(--mut);font-size:15px}
+a.app em{margin-top:auto;font-style:normal;font-weight:600;color:var(--navy)}
+footer{max-width:1040px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--mut);font-size:14px}
+footer a{color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/cavs-logo-white.png" alt="CAVS Professional Audio">
+  <h1>Ứng dụng CAVS</h1>
+  <p>Dùng ngay trên trình duyệt điện thoại hoặc máy tính, không cần cài đặt. Bản Android đầy đủ sẽ có trên CH Play.</p>
+</header>
+<main>
+  <a class="app" href="connect/"><img src="assets/connect-icon.png" alt=""><b>CAVS Connect</b><span>Sản phẩm, giá niêm yết, đại lý toàn quốc, bảo hành, lỗi thường gặp, gửi yêu cầu hỗ trợ, video Hiểu âm thanh.</span><em>Mở CAVS Connect →</em></a>
+  <a class="app" href="tool/"><img src="assets/tool-icon.png" alt=""><b>CAVS Tool</b><span>Đo RTA và FFT, mức âm dBA, chống hú, phát tín hiệu thử, công cụ tính delay, trở kháng, công suất, dây loa.</span><em>Mở CAVS Tool →</em></a>
+  <a class="app" href="sim/"><img src="assets/sim-icon.png" alt=""><b>CAVS Mô phỏng 3D</b><span>Thử bố trí loa và sub, xem bản đồ mức âm trên vùng khán giả, gợi ý delay, bố trí sub endfire, cardioid.</span><em>Mở Mô phỏng 3D →</em></a>
+</main>
+<footer>CAVS Professional Audio · Hotline 0967.6886.05 (Bắc) · 0973.965.165 (Nam) · <a href="https://cavsaudio.vn">cavsaudio.vn</a> · <a href="privacy.html">Chính sách bảo mật</a></footer>
+</body>
+</html>

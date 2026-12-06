@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAVS Mô phỏng 3D</title>
+<meta name="description" content="Mô phỏng mức âm (SPL) theo vùng khán giả, thử bố trí loa và sub CAVS trước khi lắp đặt.">
+<meta name="theme-color" content="#e9eaec">
+<link rel="icon" href="../assets/sim-icon.png">
+<link rel="apple-touch-icon" href="../assets/sim-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e8ea,#141517);--card:light-dark(#f3f4f5,#1d1e21);--card2:light-dark(#fff,#26272b);--ink:light-dark(#141518,#eeeff1);--mut:light-dark(#5a5e66,#a3a7ae);
+ --line:light-dark(#d6d8dc,#33353a);--btn:light-dark(#141518,#f1f2f4);--btnink:light-dark(#fff,#141518);--org:#ff5a1f;--sh:light-dark(0 1px 0 #fff inset,0 0 0 #0000),light-dark(0 6px 18px #0000001a,0 8px 24px #0006)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 "Be Vietnam Pro",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header.top{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+header.top img{height:28px}
+.logo-d{display:none}@media (prefers-color-scheme:dark){.logo-l{display:none}.logo-d{display:inline}}
+header.top h1{font-size:17px;margin:0;flex:1;font-weight:600}
+.web{font-size:12px;border:1px solid var(--org);color:var(--org);border-radius:20px;padding:2px 9px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 14px 40px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--sh);margin-bottom:14px}
+.viewbox{position:relative;height:clamp(300px,58vh,620px);border-radius:16px;overflow:hidden;background:var(--card2)}
+.viewbox canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+.vtools{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;pointer-events:none}
+.vtools>*{pointer-events:auto}
+.seg{display:inline-flex;background:var(--card);border-radius:12px;padding:3px;gap:3px;box-shadow:var(--sh)}
+.seg button{border:0;background:none;border-radius:9px;padding:6px 11px;min-height:36px;cursor:pointer;font-size:14px;color:var(--mut)}
+.seg button.on{background:var(--btn);color:var(--btnink);font-weight:600}
+.legend{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}
+.legend i{flex:1;height:10px;border-radius:6px;background:linear-gradient(90deg,#1e288c,#146ee6,#00bec8,#3cc850,#fadc28,#e6281e)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.st{background:var(--card2);border-radius:12px;padding:8px 10px}
+.st .l{font-size:12px;color:var(--mut)}.st .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.verdict{margin-top:10px;font-size:14.5px}
+h2{font-size:17px;margin:2px 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;background:var(--btn);color:var(--btnink);font-weight:600;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.ghost{background:var(--card2);color:var(--ink);box-shadow:var(--sh)}
+.btn.org{background:var(--org);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+label{display:block;font-size:12.5px;color:var(--mut);margin:6px 0 3px}
+.f{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px}
+.sp{background:var(--card2);border-radius:14px;padding:10px 12px;margin-bottom:8px;border:2px solid transparent}
+.sp.sel{border-color:var(--org)}
+.sp .hd{display:flex;align-items:center;gap:8px;cursor:pointer}
+.sp .hd b{flex:1;font-size:14.5px}
+.sp .x{border:0;background:none;color:var(--mut);font-size:20px;min-width:40px;min-height:40px;cursor:pointer}
+.sp .bd{display:none}.sp.sel .bd{display:block}
+.chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px}
+.note{font-size:13.5px;color:var(--mut)}
+.badge{display:inline-block;font-size:11.5px;border-radius:6px;padding:1px 6px;background:var(--org);color:#fff;margin-left:6px}
+</style>
+</head>
+<body>
+<header class="top">
+  <img class="logo-l" src="../assets/cavs-logo-black.png" alt="CAVS"><img class="logo-d" src="../assets/cavs-logo-white.png" alt="CAVS">
+  <h1>Mô phỏng 3D</h1><span class="web">Bản web</span>
+</header>
+
+<div class="wrap">
+<div>
+  <div class="card" style="padding:10px">
+    <div class="viewbox" id="vb">
+      <canvas id="c2d"></canvas>
+      <div class="vtools">
+        <div class="seg" id="viewSeg"><button data-v="3d" class="on">3D</button><button data-v="2d">Mặt bằng</button></div>
+        <select class="f" id="band" style="width:auto;min-height:40px;padding:6px 10px" aria-label="Dải tần">
+          <option value="-1">Tổng dBA</option><option value="0">63 Hz</option><option value="1">125 Hz</option><option value="2">250 Hz</option><option value="3">500 Hz</option><option value="4">1 kHz</option><option value="5">2 kHz</option><option value="6">4 kHz</option><option value="7">8 kHz</option>
+        </select>
+      </div>
+      <div class="legend"><span id="lgLo">–</span><i></i><span id="lgHi">–</span></div>
+    </div>
+    <div class="stats">
+      <div class="st"><div class="l">Cao nhất</div><div class="v" id="sMax">–</div></div>
+      <div class="st"><div class="l">Thấp nhất</div><div class="v" id="sMin">–</div></div>
+      <div class="st"><div class="l">Trung bình</div><div class="v" id="sAvg">–</div></div>
+      <div class="st"><div class="l">Đều ±3 dB</div><div class="v" id="sUni">–</div></div>
+      <div class="st"><div class="l">RT60 phòng</div><div class="v" id="sRt">–</div></div>
+    </div>
+    <p class="verdict" id="verdict"></p>
+    <p class="note">Mô hình đơn giản hóa (nguồn điểm, góc phủ datasheet, cộng pha giữa các loa, trường vang Sabine), chưa kiểm chứng bằng đo thực tế: dùng để so sánh phương án bố trí. Kéo để xoay, cuộn hoặc chụm 2 ngón để phóng to.</p>
+  </div>
+</div>
+
+<div>
+  <div class="card">
+    <h2>Mẫu dựng sẵn</h2>
+    <div class="row" id="presets"></div>
+  </div>
+  <div class="card">
+    <h2>Phòng</h2>
+    <div class="g3">
+      <div><label for="rL">Dài (m)</label><input class="f" id="rL" type="number" step="0.5" min="2" max="80" inputmode="decimal"></div>
+      <div><label for="rW">Rộng (m)</label><input class="f" id="rW" type="number" step="0.5" min="2" max="60" inputmode="decimal"></div>
+      <div><label for="rH">Cao (m)</label><input class="f" id="rH" type="number" step="0.5" min="2" max="30" inputmode="decimal"></div>
+      <div><label for="rA">Khán giả từ (m)</label><input class="f" id="rA" type="number" step="0.5" min="0.5" inputmode="decimal"></div>
+      <div><label for="rE">Cao tai (m)</label><input class="f" id="rE" type="number" step="0.1" min="0.8" max="2" inputmode="decimal"></div>
+      <div><label for="rF">Bề mặt</label><select class="f" id="rF"></select></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Loa</h2><button class="btn ghost" id="delayBtn" title="Căn delay tới giữa vùng khán giả">Gợi ý delay</button></div>
+    <div class="row" style="margin:10px 0"><select class="f" id="addModel" style="flex:1"></select><button class="btn" id="addBtn">+ Thêm</button></div>
+    <div id="spList"></div>
+  </div>
+  <div class="card">
+    <h2>Bố trí sub</h2>
+    <div class="g3">
+      <div style="grid-column:span 2"><label for="saK">Kiểu</label><select class="f" id="saK"></select></div>
+      <div><label for="saN">Số sub</label><input class="f" id="saN" type="number" min="1" max="12" value="4" inputmode="numeric"></div>
+      <div style="grid-column:span 2"><label for="saM">Model</label><select class="f" id="saM"></select></div>
+      <div><label for="saS">Cách nhau (m)</label><input class="f" id="saS" type="number" step="0.1" value="1" inputmode="decimal"></div>
+    </div>
+    <p class="note" id="saNote"></p>
+    <button class="btn org" id="saBtn">Thay toàn bộ sub bằng bố trí này</button>
+  </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=1)=>Number.isFinite(v)?v.toFixed(d).replace('.',','):'–';
+const store={get(k,d){try{const v=localStorage.getItem('cavs-sim-'+k);return v==null?d:JSON.parse(v)}catch(_){return d}},set(k,v){try{localStorage.setItem('cavs-sim-'+k,JSON.stringify(v))}catch(_){}}};
+
+/* ===== Mô hình (cùng công thức với app Android, lib/sim/acoustics.dart) ===== */
+const MODELS=[
+ ['FP10','CAVS FP10 (full 10")','full',126,80,70,70],['FP12','CAVS FP12 (full 12")','full',126,70,70,60],['VP12','CAVS VP12 (full 12")','full',127,80,70,60],
+ ['Y12PRO','CAVS Y12 Pro (full 12")','full',128,80,70,55],['Z12','CAVS Z12 (full 12")','full',129,85,50,55],['HP15','CAVS HP15 (full 15")','full',130,80,70,50],
+ ['HP215','CAVS HP215 (full 2×15")','full',136,100,50,45],['FK10','CAVS FK10 (loa nằm 10")','full',114,150,120,70],['ZL12','CAVS ZL12 (line array, 1 hộp)','line',133,120,10,60],
+ ['HK12','CAVS HK12 (line array, 1 hộp)','line',131,110,10,60],['ZS115','CAVS ZS115 Master (sub 15")','sub',128,360,360,40],['HX118','CAVS HX118 (sub 18")','sub',136,360,360,35],
+ ['ZX118','CAVS ZX118 Master (sub 18")','sub',136,360,360,35],['HX218','CAVS HX218 (sub 2×18")','sub',138,360,360,33],['ZLK218','CAVS ZLK218 (sub 2×18")','sub',138,360,360,33],['THS12','CAVS THS12 Pro (sub 12")','sub',125,360,360,45]
+].map(([id,name,kind,maxSpl,h,v,lowHz])=>({id,name,kind,maxSpl,h,v,lowHz}));
+const M=id=>MODELS.find(m=>m.id===id)||MODELS[1];
+const FIN=[['Ngoài trời (không phản xạ)',1],['Có tiêu âm tốt (rèm, thảm, tấm tiêu âm)',.35],['Hội trường bình thường',.2],['Tường cứng, ít đồ (vang nhiều)',.08]];
+const BAND=[63,125,250,500,1000,2000,4000,8000],AW=[-26.2,-16.1,-8.6,-3.2,0,1.2,1,-1.1],AIR=[.00012,.00044,.00131,.00273,.00466,.00989,.02967,.10529],C=343;
+const log10=Math.log10;
+function bandGain(m,b){const f=BAND[b];
+  if(m.kind==='sub'){const hi=f<=100?0:-24*Math.log2(f/100),lo=f>=m.lowHz?0:-24*Math.log2(m.lowHz/f);return Math.max(-60,hi+lo)}
+  const lo=f>=m.lowHz?0:-12*Math.log2(m.lowHz/f),hp=f>=100?0:-24*Math.log2(100/f);return Math.max(-60,lo+hp)}
+function activeBands(m){let n=0;for(let b=0;b<8;b++)if(bandGain(m,b)>-6)n++;return Math.max(1,n)}
+const widen=f=>f>=1000?1:f>=500?1.4:f>=250?2.2:f>=125?3.5:6;
+function dirDb(m,f,ah,av){if(m.kind==='sub')return 0;const w=widen(f),hh=Math.min(340,m.h*w)/2,hv=Math.min(340,m.v*w)/2,q=(ah/hh)**2+(av/hv)**2;return -Math.min(26,6*q)}
+function dirQ(m,f){if(m.kind==='sub')return 1;const w=widen(f);return Math.max(1,41253/(Math.min(360,m.h*w)*Math.min(180,m.v*w)))}
+const srcDb=(s,b)=>M(s.m).maxSpl-6+(s.trim||0)-10*log10(activeBands(M(s.m)))+bandGain(M(s.m),b);
+function offAxis(s,dx,dy,dz){const yaw=(s.yaw||0)*Math.PI/180,p=(s.pitch||0)*Math.PI/180;
+  const x1=dx*Math.cos(yaw)+dy*Math.sin(yaw),y1=-dx*Math.sin(yaw)+dy*Math.cos(yaw);
+  const x2=x1*Math.cos(p)+dz*Math.sin(p),z2=-x1*Math.sin(p)+dz*Math.cos(p);
+  return [Math.atan2(y1,x2)*180/Math.PI,Math.atan2(z2,Math.hypot(x2,y1))*180/Math.PI]}
+function bandEnergy(sp,b,px,py,pz,pre){let acc=0;
+  for(const o of [-1/3,0,1/3]){const f=BAND[b]*2**o,k=2*Math.PI*f;let re=0,im=0;
+    for(let i=0;i<sp.length;i++){const s=sp[i],dx=px-s.x,dy=py-s.y,dz=pz-s.z,r=Math.max(.3,Math.hypot(dx,dy,dz));
+      const [ah,av]=offAxis(s,dx,dy,dz);const db=pre[i][b]+dirDb(M(s.m),f,ah,av)-20*log10(r)-AIR[b]*r;
+      let a=10**(db/20);if(s.inv)a=-a;const t=r/C+(s.delay||0)/1000;re+=a*Math.cos(k*t);im-=a*Math.sin(k*t)}
+    acc+=re*re+im*im}
+  return acc/3}
+function revE(sp,room,b){const a=FIN[room.fin][1];if(a>=1)return 0;const S=2*(room.L*room.W+room.L*room.H+room.W*room.H),Rc=S*a/(1-a);let e=0;
+  for(const s of sp){const lw=srcDb(s,b)+11-10*log10(dirQ(M(s.m),BAND[b]));e+=10**((lw+10*log10(4/Rc))/10)}return e}
+function rt60(room){const a=FIN[room.fin][1];if(a>=1)return 0;const V=room.L*room.W*room.H,S=2*(room.L*room.W+room.L*room.H+room.W*room.H);return .161*V/(S*a)}
+function grid(room,sp,band,target=2400){
+  const x0=room.aud,x1=room.L-.5,y0=.5,y1=room.W-.5,w=Math.max(.5,x1-x0),h=Math.max(.5,y1-y0);
+  const step=Math.max(.2,Math.sqrt(w*h/target)),nx=Math.max(2,Math.floor(w/step)+1),ny=Math.max(2,Math.floor(h/step)+1);
+  const bands=band<0?[0,1,2,3,4,5,6,7]:[band];const rev={};for(const b of bands)rev[b]=revE(sp,room,b);
+  const pre=sp.map(s=>BAND.map((_,b)=>srcDb(s,b)));const db=new Float32Array(nx*ny);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let e=0;
+    for(const b of bands){const be=(sp.length?bandEnergy(sp,b,x0+i*step,y0+j*step,room.ear,pre):0)+rev[b];e+=band<0?be*10**(AW[b]/10):be}
+    db[j*nx+i]=e<=1e-12?-120:10*log10(e)}
+  return {nx,ny,x0,y0,step,db}}
+function stats(g){const v=[...g.db].sort((a,b)=>a-b);if(!v.length)return null;const med=v[v.length>>1];let e=0,w=0;for(const d of v){e+=10**(d/10);if(Math.abs(d-med)<=3)w++}
+  return {max:v[v.length-1],min:v[0],avg:10*log10(e/v.length),uni:w/v.length}}
+function heat(t){t=Math.max(0,Math.min(1,t));const S=[[0,[30,40,140]],[.2,[20,110,230]],[.4,[0,190,200]],[.6,[60,200,80]],[.8,[250,220,40]],[1,[230,40,30]]];
+  for(let i=1;i<S.length;i++)if(t<=S[i][0]){const a=S[i-1],b=S[i],u=(t-a[0])/(b[0]-a[0]);return a[1].map((p,k)=>Math.round(p+(b[1][k]-p)*u))}return S[5][1]}
+const ms=m=>+(m/C*1000).toFixed(2);
+function subArray(kind,room,mid,n,sp){n=Math.min(12,Math.max(1,n));const front=0.8,z=mid==='THS12'||mid==='ZS115'?.3:.35,cy=room.W/2;
+  const sub=(x,y,o={})=>({m:mid,x:Math.max(.2,Math.min(room.L,x)),y:Math.max(.2,Math.min(room.W-.2,y)),z,yaw:o.yaw||0,pitch:0,trim:0,delay:o.delay||0,inv:!!o.inv});
+  if(kind==='lr'){const l=Math.ceil(n/2),r=n-l;return [...Array(l)].map((_,k)=>sub(front,.8+k*sp)).concat([...Array(r)].map((_,k)=>sub(front,room.W-.8-k*sp)))}
+  if(kind==='center')return [...Array(n)].map((_,k)=>sub(front,cy+(k-(n-1)/2)*sp));
+  if(kind==='endfire'){const rear=Math.max(.3,front-(n-1)*sp);return [...Array(n)].map((_,k)=>sub(rear+k*sp,cy,{delay:ms(k*sp)}))}
+  if(kind==='cardioid'){const pairs=Math.max(1,Math.ceil(n/2)),xf=Math.max(front,.3+sp),out=[];
+    for(let k=0;k<pairs;k++){const y=cy+(k-(pairs-1)/2)*.75;out.push(sub(xf,y),sub(xf-sp,y,{delay:ms(sp),inv:true,yaw:180}))}return out}
+  const ys=[...Array(n)].map((_,k)=>cy+(k-(n-1)/2)*sp),r=Math.max(2,(n-1)*sp),d=ys.map(y=>Math.hypot(r,y-cy)),dm=Math.min(...d);
+  return ys.map((y,k)=>sub(front,y,{delay:ms(d[k]-dm)}))}
+const SA={lr:['Sub 2 bên','Mỗi bên sân khấu một cụm. Dễ lắp, nhưng giữa phòng có dải bass lúc to lúc nhỏ.'],center:['Sub giữa (mono)','Một hàng sub giữa sân khấu. Bass đều theo chiều ngang hơn 2 bên.'],
+  endfire:['Endfire','Sub xếp thẳng hàng từ sân khấu ra khán giả, sub phía trước delay theo khoảng cách. Bass dồn về khán giả, giảm mạnh phía sau.'],
+  cardioid:['Cardioid','Từng cặp sub: con trước quay ra khán giả, con sau quay ngược, đảo cực và delay. Giảm bass dội lên sân khấu.'],
+  arc:['Arc delay','Một hàng sub thẳng, delay tăng dần ra 2 đầu như xếp vòng cung. Phủ rộng và đều theo chiều ngang.']};
+const PRESETS=[
+ ['Hội trường 20×12 m',{L:20,W:12,H:6,aud:3,ear:1.2,fin:2},[['HP15',.8,2,3.2,8,-8],['HP15',.8,10,3.2,-8,-8],['HX118',.8,2,.35],['HX118',.8,10,.35]]],
+ ['Phòng karaoke 6×4 m',{L:6,W:4,H:3,aud:1.5,ear:1.1,fin:1},[['FP12',.3,.7,1.8,15,-10],['FP12',.3,3.3,1.8,-15,-10],['ZS115',.4,2,.3]]],
+ ['Sân khấu ngoài trời 40×24 m',{L:40,W:24,H:12,aud:4,ear:1.7,fin:0},[['HP215',1,3,4.5,10,-6],['HP215',1,21,4.5,-10,-6],['HX218',1,4,.4],['HX218',1,20,.4]]]];
+const mk=([m,x,y,z,yaw=0,pitch=0])=>({m,x,y,z,yaw,pitch,trim:0,delay:0,inv:false});
+
+/* ===== trạng thái ===== */
+let st=store.get('state',null);
+if(!st){const p=PRESETS[0];st={room:{...p[1]},sp:p[2].map(mk),sel:0,band:-1,view:'3d'}}
+let G=null,lo=0,hi=1;
+const save=()=>store.set('state',st);
+
+/* ===== giao diện ===== */
+$('#rF').innerHTML=FIN.map((f,i)=>`<option value="${i}">${esc(f[0])}</option>`).join('');
+$('#addModel').innerHTML=MODELS.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');
+$('#saM').innerHTML=MODELS.filter(m=>m.kind==='sub').map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');
+$('#saK').innerHTML=Object.entries(SA).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('#presets').innerHTML=PRESETS.map((p,i)=>`<button class="btn ghost" data-p="${i}">${esc(p[0])}</button>`).join('');
+function roomUI(){const r=st.room;$('#rL').value=r.L;$('#rW').value=r.W;$('#rH').value=r.H;$('#rA').value=r.aud;$('#rE').value=r.ear;$('#rF').value=r.fin}
+function spUI(){
+  $('#spList').innerHTML=st.sp.map((s,i)=>{const m=M(s.m);const f=(k,l,step,extra='')=>`<div><label for="s${i}${k}">${l}</label><input class="f" id="s${i}${k}" data-i="${i}" data-k="${k}" type="number" step="${step}" value="${s[k]}" inputmode="decimal" ${extra}></div>`;
+    return `<div class="sp ${i===st.sel?'sel':''}"><div class="hd" data-sel="${i}"><b>${i+1}. ${esc(m.name)}${s.inv?'<span class="badge">đảo cực</span>':''}${s.delay?`<span class="badge" style="background:var(--btn);color:var(--btnink)">${fmt(s.delay,1)} ms</span>`:''}</b><button class="x" data-del="${i}" aria-label="Xóa loa">×</button></div>
+    <div class="bd"><div class="g3">${f('x','Cách tường sân khấu (m)',.1)}${f('y','Ngang phòng (m)',.1)}${f('z','Cao (m)',.1)}${m.kind==='sub'?'':f('yaw','Quay ngang (°)',1)+f('pitch','Chúc (°, âm = xuống)',1)}${f('trim','Giảm mức (dB)',.5,'max="0"')}${f('delay','Delay (ms)',.1,'min="0"')}</div>
+    <label class="chk"><input type="checkbox" data-i="${i}" data-k="inv" ${s.inv?'checked':''}> Đảo cực</label>
+    <p class="note">SPL tối đa ${m.maxSpl} dB @1 m${m.kind==='sub'?' · phát dưới 100 Hz':` · góc phủ ${m.h}° × ${m.v}°`}</p></div></div>`}).join('')||'<p class="note">Chưa có loa. Chọn model rồi bấm Thêm.</p>';
+}
+function verdictText(s){if(!s)return'';const sp=s.max-s.min;let t=`Chênh lệch trên vùng khán giả ${fmt(sp,1)} dB. `;
+  t+=sp<=6?'Phủ đều tốt.':sp<=10?'Phủ tạm được; thử chỉnh góc chúc hoặc thêm loa phụ cho hàng cuối.':'Phủ chưa đều: có chỗ quá to, chỗ quá nhỏ. Xem lại góc quay, độ cao hoặc thêm loa delay.';
+  if(st.band<0&&s.avg>100)t+=' Mức trung bình trên 100 dBA là rất lớn cho khán giả.';return t}
+
+let tmr=0;
+function recompute(){clearTimeout(tmr);tmr=setTimeout(()=>{
+  const t0=performance.now();G=grid(st.room,st.sp,st.band,st.sp.length>8?1400:2400);
+  const s=stats(G.db.length?G:null);
+  if(s){hi=Math.ceil(s.max);lo=Math.min(hi-6,Math.floor(Math.max(s.min,s.max-30)))}
+  const u=st.band<0?' dBA':' dB';
+  $('#sMax').textContent=s?fmt(s.max,0):'–';$('#sMin').textContent=s?fmt(s.min,0):'–';$('#sAvg').textContent=s?fmt(s.avg,0):'–';$('#sUni').textContent=s?Math.round(s.uni*100)+'%':'–';
+  const rt=rt60(st.room);$('#sRt').textContent=rt?fmt(rt,2)+' s':'—';
+  $('#lgLo').textContent=lo+u;$('#lgHi').textContent=hi+u;$('#verdict').textContent=st.sp.length?verdictText(s):'Thêm loa để xem mức âm.';
+  draw();save();
+},60)}
+
+/* ===== vẽ 2D ===== */
+function heatCanvas(){const c=document.createElement('canvas');if(!G)return c;c.width=G.nx;c.height=G.ny;const g=c.getContext('2d'),im=g.createImageData(G.nx,G.ny);
+  for(let j=0;j<G.ny;j++)for(let i=0;i<G.nx;i++){const [r,gg,b]=heat((G.db[j*G.nx+i]-lo)/(hi-lo||1)),k=(j*G.nx+i)*4;im.data[k]=r;im.data[k+1]=gg;im.data[k+2]=b;im.data[k+3]=255}
+  g.putImageData(im,0,0);return c}
+function draw2d(){const cv=$('#c2d'),r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);
+  const R=st.room,pad=48,top=74,sc=Math.min((r.width-2*pad)/R.W,(r.height-top-60)/R.L),ox=(r.width-R.W*sc)/2,oy=top;
+  g.clearRect(0,0,r.width,r.height);const ink=getComputedStyle(document.body).color;
+  g.fillStyle='#8884';g.fillRect(ox,oy,R.W*sc,R.L*sc);
+  if(G){const hc=heatCanvas();g.imageSmoothingEnabled=true;g.save();g.translate(ox,oy);g.transform(0,1,1,0,0,0); // đổi trục: x→dọc, y→ngang
+    g.drawImage(hc,(G.x0-G.step/2)*sc,(G.y0-G.step/2)*sc,G.nx*G.step*sc,G.ny*G.step*sc);g.restore()}
+  g.strokeStyle=ink;g.lineWidth=1.5;g.strokeRect(ox,oy,R.W*sc,R.L*sc);
+  g.fillStyle=ink;g.font='12px "Be Vietnam Pro",sans-serif';g.fillText('Sân khấu',ox+4,oy-8);g.fillText(`${fmt(R.W,1)} m`,ox+R.W*sc/2-14,oy+R.L*sc+18);
+  st.sp.forEach((s,i)=>{const X=ox+s.y*sc,Y=oy+s.x*sc,m=M(s.m);g.save();g.translate(X,Y);g.rotate(-(s.yaw||0)*Math.PI/180);
+    g.fillStyle=i===st.sel?'#ff5a1f':ink;if(m.kind==='sub'){g.fillRect(-7,-7,14,14)}else{g.beginPath();g.moveTo(-8,-6);g.lineTo(8,-6);g.lineTo(5,8);g.lineTo(-5,8);g.closePath();g.fill()}
+    g.restore();g.fillStyle=ink;g.fillText(String(i+1),X+9,Y-8)})}
+
+/* ===== vẽ 3D ===== */
+let R3=null;
+function init3d(){if(!window.THREE)return null;const vb=$('#vb');const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));vb.insertBefore(ren.domElement,vb.firstChild);
+  const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(45,1,.1,500);scene.add(new THREE.AmbientLight(0xffffff,.75));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(10,20,8);scene.add(dl);
+  const grp=new THREE.Group();scene.add(grp);const orb={th:-.9,ph:.85,dist:30};
+  let drag=null,pinch=0;const el=ren.domElement;
+  el.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!drag||pinch)return;orb.th-=(e.clientX-drag.x)*.008;orb.ph=Math.max(.15,Math.min(1.5,orb.ph-(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY};place()});
+  el.addEventListener('pointerup',()=>drag=null);
+  el.addEventListener('wheel',e=>{e.preventDefault();orb.dist=Math.max(3,Math.min(200,orb.dist*(1+Math.sign(e.deltaY)*.1)));place()},{passive:false});
+  el.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch){orb.dist=Math.max(3,Math.min(200,orb.dist*pinch/d));place()}pinch=d;e.preventDefault()}},{passive:false});
+  el.addEventListener('touchend',()=>pinch=0);
+  function place(){const R=st.room,c=new THREE.Vector3(R.W/2,R.H*.3,R.L/2);cam.position.set(c.x+orb.dist*Math.cos(orb.ph)*Math.sin(orb.th),c.y+orb.dist*Math.sin(orb.ph),c.z+orb.dist*Math.cos(orb.ph)*Math.cos(orb.th));cam.lookAt(c);render()}
+  function size(){const r=vb.getBoundingClientRect();ren.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();render()}
+  function render(){ren.render(scene,cam)}
+  new ResizeObserver(()=>{size();if(st.view==='2d')draw2d()}).observe(vb);
+  return {ren,scene,cam,grp,orb,place,size,render};
+}
+function draw3d(){if(!R3)return;const {grp}=R3;while(grp.children.length){const o=grp.children.pop();o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}}
+  const R=st.room,dark=matchMedia('(prefers-color-scheme: dark)').matches,lineC=dark?0xdddddd:0x222222;
+  const box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(R.W,R.H,R.L)),new THREE.LineBasicMaterial({color:lineC,transparent:true,opacity:.55}));box.position.set(R.W/2,R.H/2,R.L/2);grp.add(box);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(R.W,R.L),new THREE.MeshBasicMaterial({color:dark?0x2a2b2f:0xd9dadd}));floor.rotation.x=-Math.PI/2;floor.position.set(R.W/2,0,R.L/2);grp.add(floor);
+  const stage=new THREE.Mesh(new THREE.BoxGeometry(R.W,.05,Math.max(.5,R.aud-.3)),new THREE.MeshLambertMaterial({color:dark?0x3a3b40:0xbfc1c6}));stage.position.set(R.W/2,.03,Math.max(.5,R.aud-.3)/2);grp.add(stage);
+  if(G){const hc=heatCanvas();const tex=new THREE.CanvasTexture(hc);tex.magFilter=THREE.LinearFilter;tex.minFilter=THREE.LinearFilter;
+    const pw=G.ny*G.step,pl=G.nx*G.step,pg=new THREE.PlaneGeometry(pw,pl);
+    // canvas: cột i = x (dài) , hàng j = y (ngang) → xoay UV để x chạy theo trục Z
+    const uv=pg.attributes.uv;for(let k=0;k<uv.count;k++){const u=uv.getX(k),v=uv.getY(k);uv.setXY(k,1-v,1-u)}
+    const hm=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:.92,side:THREE.DoubleSide}));hm.rotation.x=-Math.PI/2;hm.position.set(G.y0-G.step/2+pw/2,R.ear,G.x0-G.step/2+pl/2);grp.add(hm)}
+  st.sp.forEach((s,i)=>{const m=M(s.m),sub=m.kind==='sub',line=m.kind==='line';const w=sub?.6:line?.6:.38,h=sub?.55:line?.35:.6,d=sub?.65:.4;
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:i===st.sel?0xff5a1f:(dark?0x9a9ca3:0x1b1c20)}));
+    mesh.position.set(s.y,Math.max(h/2,s.z),s.x);mesh.rotation.order='YXZ';mesh.rotation.y=-(s.yaw||0)*Math.PI/180;mesh.rotation.x=(s.pitch||0)*Math.PI/180;grp.add(mesh);
+    if(!sub){const cone=new THREE.Mesh(new THREE.ConeGeometry(Math.tan(m.h*Math.PI/360)*1.2,1.2,24,1,true),new THREE.MeshBasicMaterial({color:0xff5a1f,transparent:true,opacity:i===st.sel?.18:.07,side:THREE.DoubleSide,depthWrite:false}));
+      cone.rotation.x=-Math.PI/2;cone.position.z=.6+d/2;const holder=new THREE.Group();holder.add(cone);holder.position.copy(mesh.position);holder.rotation.copy(mesh.rotation);holder.scale.set(1,m.v/m.h,1);grp.add(holder)}});
+  R3.orb.dist=Math.max(R.L,R.W)*1.5;R3.place();R3.size()}
+function draw(){const is3=st.view==='3d'&&R3;$('#c2d').style.display=is3?'none':'block';if(R3)R3.ren.domElement.style.display=is3?'block':'none';is3?draw3d():draw2d()}
+
+/* ===== sự kiện ===== */
+const num=v=>parseFloat(String(v).replace(',','.'));
+['rL','rW','rH','rA','rE','rF'].forEach(id=>$('#'+id).addEventListener('input',()=>{const r=st.room,v=num($('#'+id).value);if(!Number.isFinite(v))return;
+  ({rL:()=>r.L=Math.max(2,Math.min(80,v)),rW:()=>r.W=Math.max(2,Math.min(60,v)),rH:()=>r.H=Math.max(2,Math.min(30,v)),rA:()=>r.aud=Math.max(.5,Math.min(r.L-1,v)),rE:()=>r.ear=v,rF:()=>r.fin=v|0})[id]();recompute()}));
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRESETS[+b.dataset.p];st.room={...p[1]};st.sp=p[2].map(mk);st.sel=0;roomUI();spUI();recompute()});
+$('#addBtn').onclick=()=>{const m=M($('#addModel').value),R=st.room;st.sp.push(m.kind==='sub'?{m:m.id,x:.8,y:R.W/2,z:.35,yaw:0,pitch:0,trim:0,delay:0,inv:false}:{m:m.id,x:.8,y:R.W/2,z:Math.min(R.H-.5,2.5),yaw:0,pitch:-5,trim:0,delay:0,inv:false});st.sel=st.sp.length-1;spUI();recompute()};
+$('#spList').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){st.sp.splice(+d.dataset.del,1);st.sel=Math.min(st.sel,st.sp.length-1);spUI();recompute();return}
+  const h=e.target.closest('[data-sel]');if(h){st.sel=+h.dataset.sel;spUI();draw()}});
+$('#spList').addEventListener('input',e=>{const t=e.target;if(!t.dataset.k)return;const s=st.sp[+t.dataset.i];
+  if(t.type==='checkbox')s.inv=t.checked;else{const v=num(t.value);if(!Number.isFinite(v))return;const R=st.room;
+    s[t.dataset.k]={x:Math.max(.1,Math.min(R.L,v)),y:Math.max(.1,Math.min(R.W,v)),z:Math.max(.1,Math.min(R.H,v)),yaw:Math.max(-180,Math.min(180,v)),pitch:Math.max(-60,Math.min(60,v)),trim:Math.min(0,Math.max(-30,v)),delay:Math.max(0,Math.min(200,v))}[t.dataset.k]}
+  recompute()});
+$('#spList').addEventListener('change',()=>spUI());
+$('#delayBtn').onclick=()=>{const R=st.room,px=(R.aud+R.L)/2,py=R.W/2,pz=R.ear;const t=st.sp.map(s=>Math.hypot(px-s.x,py-s.y,pz-s.z)/C*1000),tm=Math.max(...t);
+  st.sp.forEach((s,i)=>{if(!(M(s.m).kind==='sub'&&s.inv))s.delay=+(tm-t[i]).toFixed(1)});spUI();recompute()};
+const saNote=()=>$('#saNote').textContent=SA[$('#saK').value][1];$('#saK').onchange=()=>{saNote();$('#saS').value={endfire:1,cardioid:.8,arc:1}[$('#saK').value]??.7};
+$('#saBtn').onclick=()=>{const subs=subArray($('#saK').value,st.room,$('#saM').value,Math.round(num($('#saN').value))||4,num($('#saS').value)||1);st.sp=st.sp.filter(s=>M(s.m).kind!=='sub').concat(subs);st.sel=st.sp.length-1;spUI();recompute()};
+$('#band').onchange=()=>{st.band=+$('#band').value;recompute()};
+$('#viewSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.view=b.dataset.v;$('#viewSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw();save()});
+
+R3=init3d();
+if(!R3){st.view='2d'}
+$('#viewSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===st.view));
+$('#band').value=st.band;roomUI();spUI();saNote();recompute();
+}
+</script>
+</body>
+</html>
