@@ -26,3 +26,16 @@ Nếu file bị sửa sai cấu trúc, app sẽ bỏ qua bản lỗi và giữ n
 Mã sản phẩm (cho `new`, `hide`) là số ID của bài sản phẩm trên cavsaudio.vn.
 
 **Không bao giờ** đưa mã đại lý gốc, giá đại lý hay dữ liệu khách hàng vào kho này (kho công khai).
+
+## Preset vang số – một nguồn chung
+
+Preset để trong Google Drive › **CAVS – Kho đại lý › 1. Preset vang số › <Model>** (X600, X900, X500, Z1000, FX480 Pro, AF38).
+Mỗi ngày (4:41 sáng) máy GitHub tự đọc thư mục này:
+
+| Loại file | CAVS Tool (thư viện preset) | CAVS Connect (đại lý tải về) |
+|---|---|---|
+| `.json` xuất từ CAVS Tool (Chia sẻ preset) | Có – nạp qua kiểm tra an toàn | Có |
+| File preset của phần mềm máy tính | Không | Có |
+
+Tên file = tên preset. Đặt `Nhóm - Tên.json` (vd `Karaoke - Gia đình 25m2.json`) để xếp nhóm.
+Preset để nhầm thư mục model sẽ bị bỏ qua. **Không sửa tay `presets.json`**: file này được tạo lại từ Drive mỗi ngày.

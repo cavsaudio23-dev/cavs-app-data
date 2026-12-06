@@ -3,6 +3,8 @@
 - projects.json     : bài "Công trình" trên nhathoang.vn có nhắc tới CAVS (ảnh, nội dung đã làm gọn)
 - dealer_files.json : danh sách preset vang số + tài liệu trong thư mục Drive "CAVS – Kho đại lý"
                       (thư mục phải chia sẻ "Bất kỳ ai có đường liên kết – Người xem")
+- presets.json      : thư viện preset của CAVS Tool, lấy từ CÙNG thư mục Drive "1. Preset vang số/<Model>/":
+                      file .json xuất từ CAVS Tool (Chia sẻ preset). Một nguồn duy nhất cho cả 2 app.
 
 Lỗi mạng → giữ nguyên file cũ, không ghi file rỗng.
 """
@@ -161,6 +163,52 @@ def sync_dealer_files():
     return groups
 
 
+MODEL_IDS = ('x600', 'x900', 'x500', 'z1000', 'fx480', 'af38')
+
+
+def model_id(folder_title):
+    m = re.match(r'\s*([A-Za-z]+\d+)', folder_title)
+    mid = m.group(1).lower() if m else ''
+    return mid if mid in MODEL_IDS else None
+
+
+def build_presets(groups):
+    """Đọc từng file .json trong thư mục preset → mục thư viện CAVS Tool. File sai thì bỏ qua, ghi rõ lý do."""
+    items = []
+    for g in groups:
+        if not g['preset']:
+            continue
+        for f in g['folders']:
+            mid = model_id(f['title'])
+            for file in f['files']:
+                if not file['name'].lower().endswith('.json'):
+                    continue  # file preset của phần mềm máy tính: chỉ cho tải, không đưa vào CAVS Tool
+                if mid is None:
+                    print('bỏ qua (thư mục không phải model vang):', f['title'], file['name'])
+                    continue
+                st, data = get(file['download'])
+                if st != 200 or len(data) > 300_000:
+                    print('bỏ qua (không tải được / quá lớn):', file['name'])
+                    continue
+                try:
+                    j = json.loads(data.decode('utf-8-sig'))
+                except Exception:
+                    print('bỏ qua (không phải JSON):', file['name'])
+                    continue
+                if not isinstance(j, dict) or j.get('cavs') != 'vang-preset' or not isinstance(j.get('raw'), dict) or not j['raw']:
+                    print('bỏ qua (không phải preset CAVS Tool):', file['name'])
+                    continue
+                if j.get('model') != mid:
+                    print(f"bỏ qua (preset của {j.get('model')} để nhầm thư mục {f['title']}):", file['name'])
+                    continue
+                name = re.sub(r'\.json$', '', file['name'], flags=re.I).strip()  # đổi tên file = đổi tên preset
+                group, _, title = name.partition(' - ') if ' - ' in name else ('', '', name)
+                items.append({'cavs': 'vang-preset', 'model': mid, 'name': title.strip() or name, 'group': group.strip(),
+                              'note': str(j.get('note') or ''), 'at': j.get('at') or '2026-01-01T00:00:00.000',
+                              'raw': j['raw'], 'source': file['view']})
+    return items
+
+
 def main():
     stamp = time.strftime('%Y-%m-%d')
     proj = sync_projects()
@@ -171,6 +219,9 @@ def main():
     if files is not None:
         (ROOT / 'dealer_files.json').write_text(json.dumps({'synced': stamp, 'folder': f'https://drive.google.com/drive/folders/{KHO_ROOT}', 'groups': files}, ensure_ascii=False, indent=1))
         print('kho đại lý:', sum(len(f['files']) for g in files for f in g['folders']), 'file')
+        presets = build_presets(files)
+        (ROOT / 'presets.json').write_text(json.dumps({'version': 1, 'synced': stamp, 'source': 'Drive: CAVS – Kho đại lý / 1. Preset vang số', 'items': presets}, ensure_ascii=False, indent=1))
+        print('preset CAVS Tool:', len(presets))
     if proj is None and files is None:
         sys.exit(1)
 
