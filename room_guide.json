@@ -1,0 +1,729 @@
+{
+ "intro": "Gợi ý tham khảo theo kinh nghiệm phổ biến, chưa thay cho khảo sát thực tế. Phòng đặc biệt (trần cao, nhiều kính, hình dạng lạ) nên hỏi kỹ thuật CAVS hoặc kiểm tra bằng Mô phỏng 3D.",
+ "rules": [
+  "Công suất main nên lớn hơn công suất RMS của loa khoảng 1,5–2 lần để có dư headroom, không đẩy main kịch ngưỡng.",
+  "Loa full đặt cao ngang hoặc hơi trên tai người ngồi, chếch vào giữa phòng; sub đặt sát sàn, tránh góc kẹt nếu bass bị ù.",
+  "Luôn bật thiết bị theo thứ tự: nguồn → vang/mixer → main; tắt ngược lại.",
+  "Sau lắp đặt nên đo và cân chỉnh lại bằng CAVS Tool (RTA, chống hú)."
+ ],
+ "needs": [
+  {
+   "id": "home",
+   "label": "Karaoke gia đình",
+   "icon": "home",
+   "tiers": [
+    {
+     "maxArea": 20,
+     "title": "Phòng nhỏ đến 20 m²",
+     "items": [
+      {
+       "role": "Loa full",
+       "spec": "Bass 25–30 (10–12 inch), 1 cặp",
+       "qty": 2,
+       "groups": [
+        "Loa Karaoke pro"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Vang số",
+       "spec": "Xử lý tiếng hát, chống hú",
+       "qty": 1,
+       "groups": [
+        "Vang số Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Main công suất",
+       "spec": "2 kênh, hợp công suất loa full",
+       "qty": 1,
+       "groups": [
+        "Cục Đẩy Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Micro không dây",
+       "spec": "1 bộ 2 tay",
+       "qty": 1,
+       "groups": [
+        "Micro Karaoke không dây"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Sub",
+       "spec": "Bass 30 (12 inch) nếu thích bass sâu",
+       "qty": 1,
+       "groups": [
+        "Loa Subwoofer"
+       ],
+       "picks": [],
+       "optional": true
+      }
+     ],
+     "notes": [
+      "Phòng nhỏ có thể thay vang + main bằng ampli 3 trong 1 cho gọn."
+     ]
+    },
+    {
+     "maxArea": 35,
+     "title": "Phòng 20–35 m²",
+     "items": [
+      {
+       "role": "Loa full",
+       "spec": "Bass 30 (12 inch), 1 cặp",
+       "qty": 2,
+       "groups": [
+        "Loa Karaoke pro"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Sub",
+       "spec": "Bass 30–40 (12–15 inch)",
+       "qty": 1,
+       "groups": [
+        "Loa Subwoofer"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Vang số",
+       "spec": "Có cắt tần cho sub",
+       "qty": 1,
+       "groups": [
+        "Vang số Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Main công suất",
+       "spec": "2 kênh cho loa full; sub hơi cần thêm kênh / main riêng",
+       "qty": 1,
+       "groups": [
+        "Cục Đẩy Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Micro không dây",
+       "spec": "1 bộ 2 tay",
+       "qty": 1,
+       "groups": [
+        "Micro Karaoke không dây"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Quản lý nguồn",
+       "spec": "Bật / tắt thiết bị theo thứ tự, bảo vệ loa",
+       "qty": 1,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "nguồn"
+       ],
+       "optional": true
+      }
+     ]
+    },
+    {
+     "maxArea": 60,
+     "title": "Phòng 35–60 m²",
+     "items": [
+      {
+       "role": "Loa full",
+       "spec": "Bass 30–40 (12–15 inch), 2–4 thùng",
+       "qty": 2,
+       "groups": [
+        "Loa Karaoke pro"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Sub",
+       "spec": "Bass 40 (15 inch), 1–2 thùng",
+       "qty": 1,
+       "groups": [
+        "Loa Subwoofer"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Vang số",
+       "spec": "Có cắt tần cho sub",
+       "qty": 1,
+       "groups": [
+        "Vang số Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Main công suất",
+       "spec": "4 kênh hoặc 2 main 2 kênh",
+       "qty": 1,
+       "groups": [
+        "Cục Đẩy Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Micro không dây",
+       "spec": "1–2 bộ",
+       "qty": 1,
+       "groups": [
+        "Micro Karaoke không dây"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Quản lý nguồn",
+       "spec": "Bật / tắt thiết bị theo thứ tự, bảo vệ loa",
+       "qty": 1,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "nguồn"
+       ],
+       "optional": true
+      }
+     ]
+    },
+    {
+     "title": "Trên 60 m²",
+     "items": [
+      {
+       "role": "Loa full",
+       "spec": "Bass 40 (15 inch), 4 thùng chia đều phòng",
+       "qty": 4,
+       "groups": [
+        "Loa Karaoke pro"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Sub",
+       "spec": "Bass 40–50 (15–18 inch), 2 thùng",
+       "qty": 2,
+       "groups": [
+        "Loa Subwoofer"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Vang số",
+       "spec": "Có cắt tần cho sub",
+       "qty": 1,
+       "groups": [
+        "Vang số Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Main công suất",
+       "spec": "Đủ kênh cho loa full + sub",
+       "qty": 2,
+       "groups": [
+        "Cục Đẩy Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Micro không dây",
+       "spec": "1–2 bộ",
+       "qty": 1,
+       "groups": [
+        "Micro Karaoke không dây"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Quản lý nguồn",
+       "spec": "Bật / tắt thiết bị theo thứ tự, bảo vệ loa",
+       "qty": 1,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "nguồn"
+       ],
+       "optional": true
+      }
+     ],
+     "notes": [
+      "Không gian lớn: nên kiểm tra độ phủ bằng Mô phỏng 3D hoặc nhờ kỹ thuật CAVS khảo sát."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hifi",
+   "label": "Karaoke Hi-Fi / nghe nhạc",
+   "icon": "hifi",
+   "tiers": [
+    {
+     "maxArea": 25,
+     "title": "Phòng đến 25 m²",
+     "items": [
+      {
+       "role": "Loa Hi-Fi",
+       "spec": "1 cặp loa Hi-Fi karaoke",
+       "qty": 2,
+       "groups": [
+        "Loa Karaoke Hi-fi"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Amplifier",
+       "spec": "Ampli 3 trong 1 hoặc amplifier Hi-Fi",
+       "qty": 1,
+       "groups": [
+        "Amplifier Karaoke 3 trong 1"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Sub Hi-Fi",
+       "spec": "Bass 30 (12 inch)",
+       "qty": 1,
+       "groups": [
+        "Loa Subwoofer"
+       ],
+       "picks": [],
+       "nameHas": [
+        "hifi",
+        "ths",
+        "tls",
+        "tj"
+       ],
+       "optional": true
+      },
+      {
+       "role": "Micro không dây",
+       "spec": "1 bộ 2 tay",
+       "qty": 1,
+       "groups": [
+        "Micro Karaoke không dây"
+       ],
+       "picks": []
+      }
+     ]
+    },
+    {
+     "title": "Phòng trên 25 m²",
+     "items": [
+      {
+       "role": "Loa Hi-Fi",
+       "spec": "Cặp loa Hi-Fi cỡ lớn",
+       "qty": 2,
+       "groups": [
+        "Loa Karaoke Hi-fi"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Amplifier",
+       "spec": "Ampli 3 trong 1 hoặc amplifier Hi-Fi",
+       "qty": 1,
+       "groups": [
+        "Amplifier Karaoke 3 trong 1"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Sub Hi-Fi",
+       "spec": "Bass 30 (12 inch), 1–2 thùng",
+       "qty": 1,
+       "groups": [
+        "Loa Subwoofer"
+       ],
+       "picks": [],
+       "nameHas": [
+        "hifi",
+        "ths",
+        "tls",
+        "tj"
+       ]
+      },
+      {
+       "role": "Micro không dây",
+       "spec": "1 bộ 2 tay",
+       "qty": 1,
+       "groups": [
+        "Micro Karaoke không dây"
+       ],
+       "picks": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ktv",
+   "label": "Kinh doanh KTV",
+   "icon": "ktv",
+   "tiers": [
+    {
+     "maxArea": 25,
+     "title": "Phòng KTV đến 25 m²",
+     "items": [
+      {
+       "role": "Loa full",
+       "spec": "Bass 30 (12 inch), 1 cặp",
+       "qty": 2,
+       "groups": [
+        "Loa Karaoke pro"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Sub",
+       "spec": "Bass 40 (15 inch)",
+       "qty": 1,
+       "groups": [
+        "Loa Subwoofer"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Vang số",
+       "spec": "Khóa thông số, chống hú",
+       "qty": 1,
+       "groups": [
+        "Vang số Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Main công suất",
+       "spec": "4 kênh hoặc main 2 kênh + main sub",
+       "qty": 1,
+       "groups": [
+        "Cục Đẩy Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Micro không dây",
+       "spec": "1 bộ 2 tay",
+       "qty": 1,
+       "groups": [
+        "Micro Karaoke không dây"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Quản lý nguồn",
+       "spec": "Bật / tắt thiết bị theo thứ tự, bảo vệ loa",
+       "qty": 1,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "nguồn"
+       ],
+       "optional": true
+      }
+     ],
+     "notes": [
+      "Phòng kinh doanh chạy nhiều giờ: chọn main dư công suất, khóa thông số vang để khách không chỉnh quá."
+     ]
+    },
+    {
+     "maxArea": 45,
+     "title": "Phòng KTV 25–45 m²",
+     "items": [
+      {
+       "role": "Loa full",
+       "spec": "Bass 30–40 (12–15 inch), 1 cặp",
+       "qty": 2,
+       "groups": [
+        "Loa Karaoke pro"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Sub",
+       "spec": "Bass 40–50 (15–18 inch), 1–2 thùng",
+       "qty": 1,
+       "groups": [
+        "Loa Subwoofer"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Vang số",
+       "spec": "Khóa thông số, chống hú",
+       "qty": 1,
+       "groups": [
+        "Vang số Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Main công suất",
+       "spec": "Đủ kênh cho loa full + sub",
+       "qty": 2,
+       "groups": [
+        "Cục Đẩy Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Micro không dây",
+       "spec": "1–2 bộ",
+       "qty": 1,
+       "groups": [
+        "Micro Karaoke không dây"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Quản lý nguồn",
+       "spec": "Bật / tắt thiết bị theo thứ tự, bảo vệ loa",
+       "qty": 1,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "nguồn"
+       ],
+       "optional": true
+      }
+     ]
+    },
+    {
+     "title": "Phòng VIP trên 45 m²",
+     "items": [
+      {
+       "role": "Loa full",
+       "spec": "Bass 40 (15 inch), 2–4 thùng",
+       "qty": 4,
+       "groups": [
+        "Loa Karaoke pro"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Sub",
+       "spec": "Bass 50 (18 inch), 2 thùng",
+       "qty": 2,
+       "groups": [
+        "Loa Subwoofer"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Vang số",
+       "spec": "Khóa thông số, chống hú",
+       "qty": 1,
+       "groups": [
+        "Vang số Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Main công suất",
+       "spec": "Đủ kênh cho loa full + sub",
+       "qty": 2,
+       "groups": [
+        "Cục Đẩy Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Micro không dây",
+       "spec": "2 bộ",
+       "qty": 2,
+       "groups": [
+        "Micro Karaoke không dây"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Quản lý nguồn",
+       "spec": "Bật / tắt thiết bị theo thứ tự, bảo vệ loa",
+       "qty": 1,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "nguồn"
+       ],
+       "optional": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "event",
+   "label": "Hội trường / sự kiện",
+   "icon": "event",
+   "tiers": [
+    {
+     "maxArea": 150,
+     "title": "Hội trường đến 150 m²",
+     "items": [
+      {
+       "role": "Loa full / hội trường",
+       "spec": "Bass 40 (15 inch) hoặc đôi 15, 2 thùng",
+       "qty": 2,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "hp15",
+        "hp215",
+        "lsd715"
+       ]
+      },
+      {
+       "role": "Sub",
+       "spec": "Bass 50 (18 inch), 2 thùng",
+       "qty": 2,
+       "groups": [
+        "Loa Subwoofer"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Mixer",
+       "spec": "Bàn mixer theo số đường mic / nhạc",
+       "qty": 1,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "mixer"
+       ]
+      },
+      {
+       "role": "Crossover / xử lý",
+       "spec": "Digital crossover chia loa full – sub",
+       "qty": 1,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "crossover"
+       ]
+      },
+      {
+       "role": "Main công suất",
+       "spec": "Đủ kênh cho loa full + sub",
+       "qty": 2,
+       "groups": [
+        "Cục Đẩy Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Micro không dây",
+       "spec": "Theo số người phát biểu",
+       "qty": 2,
+       "groups": [
+        "Micro Karaoke không dây"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Loa monitor",
+       "spec": "Cho sân khấu / người nói",
+       "qty": 1,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "monitor"
+       ],
+       "optional": true
+      },
+      {
+       "role": "Quản lý nguồn",
+       "spec": "Bật / tắt thiết bị theo thứ tự, bảo vệ loa",
+       "qty": 1,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "nguồn"
+       ],
+       "optional": true
+      }
+     ]
+    },
+    {
+     "title": "Trên 150 m² / ngoài trời",
+     "items": [
+      {
+       "role": "Loa line array",
+       "spec": "4–8 thùng mỗi bên tùy khoảng cách",
+       "qty": 8,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "line array"
+       ]
+      },
+      {
+       "role": "Sub",
+       "spec": "Bass 50 (18 inch) hoặc đôi 18, 2–4 thùng",
+       "qty": 4,
+       "groups": [
+        "Loa Subwoofer"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Mixer",
+       "spec": "Bàn mixer theo số kênh",
+       "qty": 1,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "mixer"
+       ]
+      },
+      {
+       "role": "Crossover / xử lý",
+       "spec": "Digital crossover / quản lý loa",
+       "qty": 1,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "crossover"
+       ]
+      },
+      {
+       "role": "Main công suất",
+       "spec": "Đủ kênh cho line array + sub",
+       "qty": 4,
+       "groups": [
+        "Cục Đẩy Karaoke"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Micro không dây",
+       "spec": "Theo chương trình",
+       "qty": 2,
+       "groups": [
+        "Micro Karaoke không dây"
+       ],
+       "picks": []
+      },
+      {
+       "role": "Quản lý nguồn",
+       "spec": "Bật / tắt thiết bị theo thứ tự, bảo vệ loa",
+       "qty": 1,
+       "groups": [],
+       "picks": [],
+       "nameHas": [
+        "nguồn"
+       ],
+       "optional": true
+      }
+     ],
+     "notes": [
+      "Line array cần tính góc treo và độ phủ: nên dùng Mô phỏng 3D hoặc nhờ kỹ thuật CAVS."
+     ]
+    }
+   ]
+  }
+ ]
+}

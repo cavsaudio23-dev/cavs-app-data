@@ -1,0 +1,719 @@
+{
+ "note": "Mã kích hoạt khu vực đại lý CAVS Connect. Chỉ có muối + băm, không có mã gốc. Thu hồi: \"active\": false. Đổi tên hiển thị: sửa \"name\" (mã vẫn dùng được).",
+ "keys": [
+  {
+   "id": "D001",
+   "name": "DOANH NGHIỆP ĐIỆN MÁY HÙNG SƠN",
+   "salt": "ba429597c5f66077",
+   "hash": "76de51a149e6d4ac3d953f76e64300b2d84502623a3de43f987d1697de8099e4"
+  },
+  {
+   "id": "D002",
+   "name": "Minh Audio",
+   "salt": "7e0d795d4a2aa76d",
+   "hash": "19c006c6b2d172ad8cbc3c2f1c034092b813d6142a1a38b6bfba42e1e7b095d8"
+  },
+  {
+   "id": "D003",
+   "name": "Hoàng Việt",
+   "salt": "0de2704815374bf5",
+   "hash": "6eccedf6950f8d8ece50a97275f1604e66843e4ae52ade95ae37978a2a6e64e6"
+  },
+  {
+   "id": "D004",
+   "name": "Mạnh Vân",
+   "salt": "7fe6a1a2c54b3faa",
+   "hash": "cd8c5229a9bb123f6ac5f6976293aa2f6337744ddb3af551dc10b79db38edf03"
+  },
+  {
+   "id": "D005",
+   "name": "Quỳnh Audio",
+   "salt": "a999b43d2eb69e26",
+   "hash": "8b392b06a75d476580c8d6f451a1c4e1d927a923861475e37d82b130d30597c4"
+  },
+  {
+   "id": "D006",
+   "name": "Hoàng Thùy",
+   "salt": "1958a7764022add2",
+   "hash": "e460799d8a1a3ea33748f63727de7fbdd535956b80d55674ca837e39d0e439dc"
+  },
+  {
+   "id": "D007",
+   "name": "TD Audio",
+   "salt": "5ed82f7a7def409e",
+   "hash": "715784d90656da49d104bbbc57526127efa1fd8fd7fe4c35a46a5558dd191760"
+  },
+  {
+   "id": "D008",
+   "name": "Trung Hiền",
+   "salt": "c764e29722b25bad",
+   "hash": "0152380e3e28235a5ea9f17aa8d8b2a9b1b274fbc70b291726ea1f4a82fd54b6"
+  },
+  {
+   "id": "D009",
+   "name": "Chịnh Âm Thanh",
+   "salt": "b1f40cd85acbc902",
+   "hash": "5debc01cb99ffdae6de6db5a098aab23839e0ed82b5a502fe5777a6f12d6f168"
+  },
+  {
+   "id": "D010",
+   "name": "Hà Hiền",
+   "salt": "d9661f344ad475dc",
+   "hash": "643dd0e13c5d1c983cae58fc3d087a9ad4cfb80b6aef9d13ff34a3fccc5519ec"
+  },
+  {
+   "id": "D011",
+   "name": "Mạnh Vân",
+   "salt": "e41d4ccba183a8dc",
+   "hash": "71e5e75a2063c4a8473fc6771558f78797c757e3f356c7bdd2c1f409be87e3f0"
+  },
+  {
+   "id": "D012",
+   "name": "Tấn Xiêm",
+   "salt": "bdae771eb714c89a",
+   "hash": "eae7825ff29f14fcc325666b21265d1c5ad61e1794d5b58b743a6edc8e9c11ea"
+  },
+  {
+   "id": "D013",
+   "name": "Tú Audio",
+   "salt": "0528096ec0b7e192",
+   "hash": "680883f888010743666e2de9cbff491836b857d517c7d9c5776b97f0ebb1e210"
+  },
+  {
+   "id": "D014",
+   "name": "Bộ Linh",
+   "salt": "f1d1b409db92eb20",
+   "hash": "7edce908fecf8bb748744d5b4ab14527cd49b1f138d571b00487d5d78dc67483"
+  },
+  {
+   "id": "D015",
+   "name": "Thiên Anh",
+   "salt": "41fd9490f36d215c",
+   "hash": "c4a806c22a68d666c926f1b8811e651fd23a7e30b9b8514973459dc60f4d41f9"
+  },
+  {
+   "id": "D016",
+   "name": "Chung Ngân",
+   "salt": "c95193b8a410bea9",
+   "hash": "4fd20097b707c69ed5717d8d92a8a7a6c905c0bd35425a4c016b0c528b6052e4"
+  },
+  {
+   "id": "D017",
+   "name": "Đức Lượng Audio",
+   "salt": "9cebfeba7e561204",
+   "hash": "f7e91847e04fb73d87c14758ed9a9cac4bf7442f47eae62a31d4c1cd8c1b87a7"
+  },
+  {
+   "id": "D018",
+   "name": "Trung Kiên Audio",
+   "salt": "66c86c1174798cd3",
+   "hash": "5c09765f98a993d33ec795f3a42c68bc790f4aff19ea4adcec5830761c924217"
+  },
+  {
+   "id": "D019",
+   "name": "Điện Máy Đức Thắng",
+   "salt": "219c34f734eb941c",
+   "hash": "571893052999716c1bd9508d0ce2ff01343f8d17325fd646874c7931ef50ab17"
+  },
+  {
+   "id": "D020",
+   "name": "Điện Tử Đoàn Thanh",
+   "salt": "c9aab65f12777a84",
+   "hash": "7f8c115d0ae22d2c13e64b8ebd906e75479ba132a87e6633cd1c320ee154dc60"
+  },
+  {
+   "id": "D021",
+   "name": "Tuyết Huy",
+   "salt": "944832cb2b99499c",
+   "hash": "8957823e506999660a999413d23d99abf4d34c3c4e68d4a891ccff86f714f5aa"
+  },
+  {
+   "id": "D022",
+   "name": "Âm Thanh Việt",
+   "salt": "e0930609bf480da4",
+   "hash": "ac508dcaa1d52923a2e3926bbb55c4253193bfc36ffb85c87398c35cccc9b502"
+  },
+  {
+   "id": "D023",
+   "name": "Âm Thanh Vàng",
+   "salt": "38d7dac387f2f492",
+   "hash": "ef8ea5d8d490be9832b030704676b18c1323b079ee3340638710fb558b62d045"
+  },
+  {
+   "id": "D024",
+   "name": "HD Radio",
+   "salt": "5ad41cc7e5184bf9",
+   "hash": "4e8999b448bbb624138c0ac92434750a0d1aeedae491234d8f0c08aaddf882bb"
+  },
+  {
+   "id": "D025",
+   "name": "Âm Thanh Nhạc Việt",
+   "salt": "646b0bd00bfa6b0c",
+   "hash": "b389d13c80a38c1b185835678c1cda6808ee34a8c8c14c85a90941dc5d090815"
+  },
+  {
+   "id": "D026",
+   "name": "Hoàng Gia",
+   "salt": "9b66a861547a6b84",
+   "hash": "e3f38f8e79c4a4b3ecc9e7b73529252d99736e1d60e4366696d185429c389934"
+  },
+  {
+   "id": "D027",
+   "name": "Hoàng Việt",
+   "salt": "95cbbde7a31a4ee3",
+   "hash": "a474ae67139c03272172a8e8fc3f7d6bc01d8276485a5aa80857cffc69d108d6"
+  },
+  {
+   "id": "D028",
+   "name": "Thiên Anh",
+   "salt": "53cf1d28327bb4d7",
+   "hash": "a99070c5f2e689db406ea1b9693bd23ba84628f7bf9100d12ed147582ac7c120"
+  },
+  {
+   "id": "D029",
+   "name": "Hoàng Việt",
+   "salt": "e3d6e3276262f91a",
+   "hash": "30f78e5f2c4f270cf1e8a943b75b7574bdeab5db65d36a72d69c0ac400593b7a"
+  },
+  {
+   "id": "D030",
+   "name": "TD Audio",
+   "salt": "0d940267dcb95b9b",
+   "hash": "c9bc3b411e3aa4c590a431b2315998fbdaa8f4323e03fd5f78d0b83e9ba2af7d"
+  },
+  {
+   "id": "D031",
+   "name": "Trung Hiền",
+   "salt": "d3f58261300c6841",
+   "hash": "fab28b50c7ec95148e09a2b367d2ffb21b828c7a0e164d336289d5b8e804bf4e"
+  },
+  {
+   "id": "D032",
+   "name": "Việt Hồng",
+   "salt": "6880016e91486885",
+   "hash": "72a38af79aaa0f7d05197efab88ab7d94e063e06e1761b1594cea297699007f2"
+  },
+  {
+   "id": "D033",
+   "name": "Đông Lý",
+   "salt": "f6421df4916450be",
+   "hash": "b4e846e2608b2911fb10680f1f12b0c1c258a7f7087f5af7b0ffd1bfd4b866ac"
+  },
+  {
+   "id": "D034",
+   "name": "Samnec",
+   "salt": "f6630ff72acfadfb",
+   "hash": "ad30e446a508bb787778704c559b02da9c5dc93dbab8bcf253585194f7e760d2"
+  },
+  {
+   "id": "D035",
+   "name": "Hải Huy",
+   "salt": "43cb1e2c16bc7f16",
+   "hash": "98e835c4bb203c7d451b408cf7244b9cbafd72bc9bb1277add6e9780f1535c1f"
+  },
+  {
+   "id": "D036",
+   "name": "Việt Hồng",
+   "salt": "ba2afb6e9606d095",
+   "hash": "5c3c863ab88f8a6fb0b4f50ff2a1e21063dffaddaa54a74dac0bcebe1b572896"
+  },
+  {
+   "id": "D037",
+   "name": "Đông Lý",
+   "salt": "2bccf0d78a72f853",
+   "hash": "612aebe812d12bcce56de1c48b3d9d0848b516adea0de7938f9fbf5b2a6fedd2"
+  },
+  {
+   "id": "D038",
+   "name": "Samnec",
+   "salt": "d54c4ac20597a313",
+   "hash": "5010ca1600f2adf967c2fa4ff81b0f95a124e040d4e5b9b1d788139eeab8dcaa"
+  },
+  {
+   "id": "D039",
+   "name": "Hải Huy",
+   "salt": "57afe3ed018590f1",
+   "hash": "dbb5b0ec7f11dd1dd97a818ead05eab2d2264f17e145ca41188b168b6b1f46ca"
+  },
+  {
+   "id": "D040",
+   "name": "TÂN TIẾN AUDIO",
+   "salt": "b976e8f4770e80dc",
+   "hash": "0762d02dd5f9670d22fee9583cb5829c523de1222760946d7d3c17b8f134bf22"
+  },
+  {
+   "id": "D041",
+   "name": "ĐIỆN MÁY ÚT ĐỒNG TIẾN",
+   "salt": "1b5799294a8287c1",
+   "hash": "e270097816c19e26f40424ceba352116b033faf4dbbbd466b1611e828767df59"
+  },
+  {
+   "id": "D042",
+   "name": "ĐIỆN MÁY NGUYÊN MẬU TỶ",
+   "salt": "d7b40d5265776784",
+   "hash": "02edf3198bd24a3723c7c2a81e0ee6c3c6fe537df297121c2c31979ed9f438fa"
+  },
+  {
+   "id": "D043",
+   "name": "ÂM THANH CÀ MAU",
+   "salt": "63afb830390e6506",
+   "hash": "0d820710be0e171a0c07d45163044713531ab4f1da1ec31dba1ac5511890e355"
+  },
+  {
+   "id": "D044",
+   "name": "ĐIỆN MÁY THẢO",
+   "salt": "462681d893cfe6ef",
+   "hash": "f44a37e850642cac9f3aa410ec52c95186ea8ed2a41bec5051e81d2c186a5896"
+  },
+  {
+   "id": "D045",
+   "name": "NGUYỄN KHOA AUDIO",
+   "salt": "52e6a4d9e2a4c8c9",
+   "hash": "f31321b6addc3d93d2ce8bafc238155a69069dff5b74755fd81704047eb73373"
+  },
+  {
+   "id": "D046",
+   "name": "MINH TÂN AUDIO",
+   "salt": "f25776e4336e4cec",
+   "hash": "5c462b2d3aa56d5b6ee401f8988218fd10fa458ba315f8516bde6ae86fbf42b6"
+  },
+  {
+   "id": "D047",
+   "name": "HOÀNG KIM – LONG AN",
+   "salt": "b53b3ccfc7f60ba1",
+   "hash": "690c03850f55e43af0cce714fbfbbbc943926a2c593fe7744f970db2f74d3a6c"
+  },
+  {
+   "id": "D048",
+   "name": "ÂM THANH SÀI GÒN 2",
+   "salt": "8abe670843cdb838",
+   "hash": "bef82b81ad919f50481693da41cb9eecca1a6e74e492af88d09eb551c4016e56"
+  },
+  {
+   "id": "D049",
+   "name": "ĐIỆN MÁY MỸ ĐỨC SA ĐÉC",
+   "salt": "1664c2c72cd51c52",
+   "hash": "1339eb8b9530ab0495c9dde202b1b97470466cfb2ac7dad76cfc97167791ef33"
+  },
+  {
+   "id": "D050",
+   "name": "ĐIỆN MÁY TÂM DŨNG",
+   "salt": "2c498bb2b6c61f8f",
+   "hash": "795244e7a7df7454ceba2cd56cc013b648a47bb2f3c8e912383a6b030c538f37"
+  },
+  {
+   "id": "D051",
+   "name": "NGUYỄN CHƯƠNG AUDIO",
+   "salt": "301bfe8a1b361211",
+   "hash": "c65edc5acfeb7955360dffb0505cb9111570532a311572feb63c352d3f6f1116"
+  },
+  {
+   "id": "D052",
+   "name": "ĐIỆN MÁY QUẢNG LỢI",
+   "salt": "5b28857178bb2b5f",
+   "hash": "6801440ac3f153afa2852151b99152405110ad32a302933fac9732467f5f634c"
+  },
+  {
+   "id": "D053",
+   "name": "TUẤN DŨNG AUDIO",
+   "salt": "0139bc168e0e0bd8",
+   "hash": "c36bb86437efcc257a5f1cf7c907a7b2d66bb95067a6e263c861c84526b662c6"
+  },
+  {
+   "id": "D054",
+   "name": "ÂM THANH THANH VĂN",
+   "salt": "2c16b50e9de5a8a1",
+   "hash": "2e211763e5a0e0b3aacb7eecb928d07e47b8454a53902879ef21fe5765f3ace0"
+  },
+  {
+   "id": "D055",
+   "name": "Trần Tiến",
+   "salt": "b9eacaa1f88f4989",
+   "hash": "4fd1c38fae3285e5040cbe401b288f47832b20312bba07516ec2ecf5b76516a9"
+  },
+  {
+   "id": "D056",
+   "name": "ĐIỆN MÁY DŨNG SĨ",
+   "salt": "b00078e0040eb6f8",
+   "hash": "0ca7d7f771ea749fd6f3c8b5146680fa51ca829045e390c6f5592880df7101f5"
+  },
+  {
+   "id": "D057",
+   "name": "ĐIỆN MÁY NGỌC ĐIỆP",
+   "salt": "196205544e4b59c4",
+   "hash": "fae91211c072ef86ac150fe4967142ac8cf57ab40fb33eb387d037bc0a9dbabf"
+  },
+  {
+   "id": "D058",
+   "name": "ÂM THANH MINH QUÂN",
+   "salt": "f3b5e77cbacb37d3",
+   "hash": "52597b137478afe4f2f12b2b4dc316ab12eff557350091d8c3767f1379b035c1"
+  },
+  {
+   "id": "D059",
+   "name": "AUDIO SANH BẾN TRE",
+   "salt": "2d32ee4ec863ec19",
+   "hash": "f68dba8ca7759df4fe833b43a97cc00cb6799ff553caa3fa67bee5eac1d8c711"
+  },
+  {
+   "id": "D060",
+   "name": "ĐIỆN MÁY NGHĨA THÀNH",
+   "salt": "6d20c84cef118081",
+   "hash": "ce9c47aa6736719b46311dd2463cae3c18c66031547dadbed2b5fd995807b73a"
+  },
+  {
+   "id": "D061",
+   "name": "ĐIỆN MÁY THANH VIỆT",
+   "salt": "8e127fa0006fec09",
+   "hash": "0b7d58480aebd38f2d8ceb26e519950cbea4695c6b73224e36db2d37f1d1e846"
+  },
+  {
+   "id": "D062",
+   "name": "ÂM THANH HOÀNG VŨ",
+   "salt": "ddac16ab6b6b40de",
+   "hash": "ef7d130ac14a6e742a9ebce1b31372da7f865629f3fa1b0170bfa979d17116e2"
+  },
+  {
+   "id": "D063",
+   "name": "ĐIỆN MÁY MINH ĐEN",
+   "salt": "15c40bbd621bbcf3",
+   "hash": "58747a8670d57306d5a62cfcc95c011a2baa1bd6eb7dacdea5b03762b1b05ee7"
+  },
+  {
+   "id": "D064",
+   "name": "ĐIỆN MÁY NGHỀ",
+   "salt": "8f1224831c3cd718",
+   "hash": "50339e075f64f922a9c357cb4edc6c6054d33f788a0a271a5a48daa203ed969d"
+  },
+  {
+   "id": "D065",
+   "name": "ĐIỆN MÁY NAM CẦN THƠ",
+   "salt": "5e7c577bf100691d",
+   "hash": "eb4d7a8d640339f63e7db27ae14f459bcbbc2a17ce9bb8c692f91b93d48a6a7b"
+  },
+  {
+   "id": "D066",
+   "name": "PHỤNG CẦN THƠ",
+   "salt": "f8430234ae64ddae",
+   "hash": "5a22b1988657a41da2e434793e9b0923fa54e4baf8b17510b7cf48fbb7e097ef"
+  },
+  {
+   "id": "D067",
+   "name": "CÔNG TY SI-HA CẦN THƠ",
+   "salt": "3d0d2c6368fafc15",
+   "hash": "71b40c1e3c0f335870ab2a1126645eeebd182060c218014d07a5f4b2289024da"
+  },
+  {
+   "id": "D068",
+   "name": "ĐIỆN MÁY QUỐC HƯNG",
+   "salt": "7d1c4bb4f1c4df18",
+   "hash": "2785419e0ed922df94555d6f95ad7d4cfd4d353d8b47c433a417b5079a4281d7"
+  },
+  {
+   "id": "D069",
+   "name": "TRẦN KHƯƠNG ARTS",
+   "salt": "d02414dab2353c82",
+   "hash": "430e6fc7a90a742662966d06b76f65f79b083af4f676ad6389310ca041990491"
+  },
+  {
+   "id": "D070",
+   "name": "ĐIỆN TỬ CHƯƠNG",
+   "salt": "7ae7546761628da3",
+   "hash": "824579adc91f47db3a81f5ca957cc99f4f424faf4cd250c2e496496319a59a97"
+  },
+  {
+   "id": "D071",
+   "name": "ÂM THANH QUỐC SỬ",
+   "salt": "8c392a043b3b24bb",
+   "hash": "5ff083c6cecca4b266b0b2164d9e7f7eae92301d9bdeb94e323771d4e5e5288c"
+  },
+  {
+   "id": "D072",
+   "name": "TRUNG TÂM ĐIỆN MÁY ÁNH QUANG",
+   "salt": "d3bfa5f58441bcbf",
+   "hash": "e7e350c4d41f61ecce9c000d1b326d056c6682e6c9e496fc197670bad7da9221"
+  },
+  {
+   "id": "D073",
+   "name": "CÔNG TY TNHH TRUNG TÂM ĐIỆN MÁY THIỆN NỞ",
+   "salt": "4cdeb8cc0d7e3286",
+   "hash": "78f2f6b162e6ca646968db5d1eeeab788b9fba7467381eaf42cd3e46262aa12c"
+  },
+  {
+   "id": "D074",
+   "name": "ÂM THANH ÁNH SÁNG ĐIỆN MÁY NHƯ PHI",
+   "salt": "eeda7ed6b94148d2",
+   "hash": "54ca2a95ed30f09788696e65db83e60810ba8d8ced39507afed84d3e37969eaa"
+  },
+  {
+   "id": "D075",
+   "name": "CÔNG TY TNHH THƯƠNG MẠI & DỊCH VỤ THƯ KIM ANH",
+   "salt": "cbeb9dfb2f30b3ba",
+   "hash": "59192919c933c84190c1de561a62fdc0283eb849dd0c2283a7eb206e35313e5f"
+  },
+  {
+   "id": "D076",
+   "name": "CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ HƯNG THỊNH TUYÊN",
+   "salt": "5b43cdbcc2242e6d",
+   "hash": "428b8b26efc08645a9519ce3b791ced6f826aed945f9bad98885c85f14a02c21"
+  },
+  {
+   "id": "D077",
+   "name": "MINH PHÁT AUDIO",
+   "salt": "cc97fd3f876211d7",
+   "hash": "f1b7fde16ff63fa67502fd55686cd0ebf563111230e483b06689103824b94c69"
+  },
+  {
+   "id": "D078",
+   "name": "ĐIỆN TỬ THẾ HIẾU",
+   "salt": "75e4e6a30d45c6b7",
+   "hash": "c853d082fc9ecf9295bea77842fe0cdb4fe6a7bf50c080cc2be23462408ef0d1"
+  },
+  {
+   "id": "D079",
+   "name": "ĐIỆN TỬ TRUNG HẬU",
+   "salt": "978b415aa1005a03",
+   "hash": "ddddf8153c1c0f97f64b46d5af708ccb34cb89261c93f94a97ebbb34cc6815ee"
+  },
+  {
+   "id": "D080",
+   "name": "ĐIỆN TỬ 9999",
+   "salt": "12bb535b2fbba1d4",
+   "hash": "64e38f613d4fdc5ea238240c95361a1ccac1c78729797f9c5bf7829792d2e516"
+  },
+  {
+   "id": "D081",
+   "name": "ĐIỆN TỬ HÙNG MAI",
+   "salt": "74ece7172a8d6615",
+   "hash": "f5ef3fd0cb9bbeedca0cc7c924775963aa95f37262060f9a6439fb2a767dcaf3"
+  },
+  {
+   "id": "D082",
+   "name": "CẦN AUDIO",
+   "salt": "a8c815b35451d82a",
+   "hash": "b81d6cac91f882706b862c81b1213e79a0b87d249a0b44668bf8fae9a5926d9d"
+  },
+  {
+   "id": "D083",
+   "name": "HD Radio",
+   "salt": "d49a0355d47b2948",
+   "hash": "b07a592f94d3119cb4efc00c9951241997946178a55ba80682c65438b954e635"
+  },
+  {
+   "id": "D084",
+   "name": "PHÚC TRƯỜNG AUDIO",
+   "salt": "5c5c40a27065e848",
+   "hash": "0f928abe1c937201a68f5471dec8fe1b356df5e51f36fd496bf2910c314c5f7e"
+  },
+  {
+   "id": "D085",
+   "name": "HOÀNG TUẤN AUDIO",
+   "salt": "d2c12442ebb54cfa",
+   "hash": "61da03b0a8cf7531140a9a29be2230b92cff421a74858acec5e7f59b2a4a5c9d"
+  },
+  {
+   "id": "D086",
+   "name": "ĐIỆN MÁY HOÀNG KIM",
+   "salt": "1816e4f1b8a2d037",
+   "hash": "e5b77d0ed46b33227c9be566b8e14acb4cb702b2dbf6c985272e092c821fe336"
+  },
+  {
+   "id": "D087",
+   "name": "ĐIỆN MÁY NAM TRUNG",
+   "salt": "073dfc3eb09cf777",
+   "hash": "bb0c450d921f820bda44aede3cd641fade2e9f9a3981dbc34683fdebf31f3aca"
+  },
+  {
+   "id": "D088",
+   "name": "ĐIỆN TỬ TRUNG THIẾT",
+   "salt": "847a27f0d95fedc9",
+   "hash": "a16719b178fcd9ee0f1eda2ffedba879b2f0fc917e3c0f50810af782eb5fca84"
+  },
+  {
+   "id": "D089",
+   "name": "HOÀNG MAI AUDIO",
+   "salt": "92eb0647efbd2b86",
+   "hash": "8068d359dd720a42070f839a4cdc7ac9411d1aad866d3cce4ec67b8c1c0b8118"
+  },
+  {
+   "id": "D090",
+   "name": "ĐIỆN TỬ PHƯỚC DŨNG",
+   "salt": "0c9f8a73c5809230",
+   "hash": "4637c0ee493db6761e7d905933f0a90cc25748278242ddb886d4882836c38c1a"
+  },
+  {
+   "id": "D091",
+   "name": "ĐIỆN MÁY HƯNG THỊNH",
+   "salt": "178f729be1b4bd0d",
+   "hash": "edd8f92bef41796a88b37c8b046c498305cecdfa2f8e1f4aa2467dc3d25f2e64"
+  },
+  {
+   "id": "D092",
+   "name": "KIM PHAT AUDIO",
+   "salt": "189523105ea8aa5e",
+   "hash": "8c1bb8588806ff38781cd4150a77ea4e2bb2cc2c6afbbcb47b7d18c8bc4723c2"
+  },
+  {
+   "id": "D093",
+   "name": "ĐIỆN MÁY CHỢ BÀ ĐIỂM",
+   "salt": "376be1058e952d3a",
+   "hash": "254386fe253574fbb14ad22bfd7e4f5ea93607eb0395a23b322a7d7f79f8d5c4"
+  },
+  {
+   "id": "D094",
+   "name": "ANH TUẤN AUDIO",
+   "salt": "932d3a8997775ab6",
+   "hash": "f47f81dabbb9a2d4f2343e7e8898c4d37c4108681c6237ce2ae2bc033a498cfc"
+  },
+  {
+   "id": "D095",
+   "name": "ĐIỆN MÁY THIÊN HÒA",
+   "salt": "b59a39293a67fbe5",
+   "hash": "cb4cf1592ef333e388c8a853c75a4dc5e51c4e98ae45811d93f648b9303c8be1"
+  },
+  {
+   "id": "D096",
+   "name": "ĐIỆN MÁY TẤN TÀI",
+   "salt": "6e762e3a1278885f",
+   "hash": "d8fbd0ea259b1a79c4e9a8ef27ed484b69225e24202fc064ad4c0130bcd7abda"
+  },
+  {
+   "id": "D097",
+   "name": "ĐIỆN MÁY 105 HÒN ĐẤT",
+   "salt": "72163846a55056ce",
+   "hash": "8f309ee69b0bfa49e42ba2c6887016b851a2f5736ccb312832a7cce2560af067"
+  },
+  {
+   "id": "D098",
+   "name": "HOÀNG KIÊN AUDIO",
+   "salt": "77ef94ca1719f699",
+   "hash": "95c9728e9bd990323ae3d98231ac62d734f358a7c3519dd0fd0d3b3955fb61b2"
+  },
+  {
+   "id": "D099",
+   "name": "ĐIỆN MÁY HỒNG NGỌC",
+   "salt": "b4443f85bd427c44",
+   "hash": "e96297e23020e3cb225fd03fe9e142148534395bcd0d00906f133ce7b207f633"
+  },
+  {
+   "id": "DP01",
+   "name": "Đại lý CAVS (DP01)",
+   "salt": "6658ff83815294be",
+   "hash": "10b8a2603a5448f5bca363eced0bf62e9b023b8c18013761ae84a607d52c0faf"
+  },
+  {
+   "id": "DP02",
+   "name": "Đại lý CAVS (DP02)",
+   "salt": "e05fcfee8043ff51",
+   "hash": "02fe20f52bb9cbaa9160fb0d16fad6cdb7f2c98e42168cd0013d6a79496b6e77"
+  },
+  {
+   "id": "DP03",
+   "name": "Đại lý CAVS (DP03)",
+   "salt": "eeff2cebc7f2999e",
+   "hash": "c74387a12c96d00e564c2bbc83221b6ecf2fba20db5eefb7e1ae4bb079d8ef86"
+  },
+  {
+   "id": "DP04",
+   "name": "Đại lý CAVS (DP04)",
+   "salt": "7f4726a0707b9658",
+   "hash": "e7e65e7f3e23431fac2fb0bf1de2c975a22104d1556d6e54b8473f1f3765b58f"
+  },
+  {
+   "id": "DP05",
+   "name": "Đại lý CAVS (DP05)",
+   "salt": "c24c72a976df95a4",
+   "hash": "96146a560e052310ce198637ef71a07452ff0faa6b942bb695404f4fd9e61ca8"
+  },
+  {
+   "id": "DP06",
+   "name": "Đại lý CAVS (DP06)",
+   "salt": "e189cae7b0b855ae",
+   "hash": "f26781dede475ab16dc53b6cbc5c70a56ff92167c772db5d6eb714de29dd1eeb"
+  },
+  {
+   "id": "DP07",
+   "name": "Đại lý CAVS (DP07)",
+   "salt": "f2a7dceaa1734d0d",
+   "hash": "c0a3732e1c768961a55b0bbf417175f5ba3a5c12528fa851a113cbcc1a9aef59"
+  },
+  {
+   "id": "DP08",
+   "name": "Đại lý CAVS (DP08)",
+   "salt": "11e2763b75855bf6",
+   "hash": "73e42f1883fdf4844d768601e382074e700417e3b14f0236e6d0df8596a6e221"
+  },
+  {
+   "id": "DP09",
+   "name": "Đại lý CAVS (DP09)",
+   "salt": "b7638dbd361c0c61",
+   "hash": "c008ab25c567f9729bb1b8d6791771546b911a753f27151dbd2523ab0b15416b"
+  },
+  {
+   "id": "DP10",
+   "name": "Đại lý CAVS (DP10)",
+   "salt": "6c91f2efbd7f07dd",
+   "hash": "a9ff725ee86941e9a6f2426e5a5b365581a98d3ea42a182e0eb0513719d48348"
+  },
+  {
+   "id": "DP11",
+   "name": "Đại lý CAVS (DP11)",
+   "salt": "2186ec422ecdc806",
+   "hash": "050bc3b43eaab0795897b825cbcb286139aa0d94e3dc8c0f08e136b6c4de7f12"
+  },
+  {
+   "id": "DP12",
+   "name": "Đại lý CAVS (DP12)",
+   "salt": "6b1e959eb771a2f9",
+   "hash": "e3702132e7b4455c6a4f0faa363877f8713fae5e6854632b3e7de5f7a67c8a11"
+  },
+  {
+   "id": "DP13",
+   "name": "Đại lý CAVS (DP13)",
+   "salt": "f4e909ae88c1983a",
+   "hash": "57518c8cdfe40dc9ce47fbae7c9ad8104cec1dab2785a260afeb28dffc47599f"
+  },
+  {
+   "id": "DP14",
+   "name": "Đại lý CAVS (DP14)",
+   "salt": "902af2c17fee2868",
+   "hash": "d145dae2b523afff0c68e72cb9b7f9d841572a92530f5166eb640f413abea7ee"
+  },
+  {
+   "id": "DP15",
+   "name": "Đại lý CAVS (DP15)",
+   "salt": "2b2ba9947e0cf170",
+   "hash": "8c133cbd192936e41e1f33c93a16d77555f5d1903eb70eee43f61ab04ceca050"
+  },
+  {
+   "id": "DP16",
+   "name": "Đại lý CAVS (DP16)",
+   "salt": "668cf2411b7b89c2",
+   "hash": "1abcb4d57e7f44637d4aa71fac50c574d524dcb0c8024035c71ec0af98864c00"
+  },
+  {
+   "id": "DP17",
+   "name": "Đại lý CAVS (DP17)",
+   "salt": "a84a8426479d6e12",
+   "hash": "506f35d287da89ace0b3e47e1418aed4693d8525b22f77d85703d387c4ca5e2b"
+  },
+  {
+   "id": "DP18",
+   "name": "Đại lý CAVS (DP18)",
+   "salt": "621aa89a209a6452",
+   "hash": "fd6fa0b950013c8f6da435e6e2c51653028561fbf0e8fa4d6c5596c80e35468a"
+  },
+  {
+   "id": "DP19",
+   "name": "Đại lý CAVS (DP19)",
+   "salt": "828e461c52c67e44",
+   "hash": "19a9523daff9c90307dac2a3e1e7e7242419d216ca64e5f1866427b721335fd5"
+  },
+  {
+   "id": "DP20",
+   "name": "Đại lý CAVS (DP20)",
+   "salt": "d4a640fc642baf91",
+   "hash": "7d0776fc08ffa85f0e38c677c99a8035d459be92f5b8107e691c177b4fe82e5d"
+  }
+ ]
+}

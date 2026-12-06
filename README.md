@@ -11,6 +11,9 @@ Sửa file ở đây → khách mở lại app là thấy nội dung mới, **kh
 | `overrides.json` | `new`: danh sách Sản phẩm mới (mã sản phẩm trên web, đúng thứ tự) · `hide`: sản phẩm ẩn khỏi app |
 | `software.json` | Phần mềm vang số cho máy tính |
 | `series.json` | Series video kỹ thuật "Hiểu âm thanh" |
+| `dealer_keys.json` | Mã đại lý (chỉ có muối + băm, **không có mã gốc**). Thu hồi: `"active": false`. Đổi tên hiển thị: sửa `"name"`. Thêm mã mới: nhờ kỹ thuật chạy `tools/dealer_codes.py` trong repo app |
+| `dealer_kit.json` | Khu vực đại lý: nơi nhận đơn (`order`), SMS bảo hành (`warranty`), phụ kiện / chi phí gợi ý, tài liệu (`docs`), caption mẫu (`captions`, dùng {ten} {gia} {link} {shop} {sdt}) |
+| `room_guide.json` | Gợi ý cấu hình theo nhu cầu + diện tích. `picks`: điền model CAVS khuyên dùng (vd `["QX4.16"]`) để chỉ hiện đúng model đó |
 
 ## Cách sửa trên GitHub
 
@@ -20,3 +23,5 @@ Sửa file ở đây → khách mở lại app là thấy nội dung mới, **kh
 
 Nếu file bị sửa sai cấu trúc, app sẽ bỏ qua bản lỗi và giữ nội dung cũ, nên không làm hỏng app.
 Mã sản phẩm (cho `new`, `hide`) là số ID của bài sản phẩm trên cavsaudio.vn.
+
+**Không bao giờ** đưa mã đại lý gốc, giá đại lý hay dữ liệu khách hàng vào kho này (kho công khai).

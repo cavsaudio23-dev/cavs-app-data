@@ -1,0 +1,61 @@
+{
+ "note": "Cấu hình khu vực đại lý CAVS Connect. Sửa được trên GitHub, app tự cập nhật.",
+ "order": {
+  "_huong_dan": "Để trống thì app gửi đơn qua Zalo OA + hotline + email trong info.json. Muốn đổi: thêm \"zalo\": \"https://zalo.me/...\", \"zaloLabel\": \"Zalo phòng KD\", \"email\": \"...\", \"phones\": [{\"label\": \"Miền Bắc\", \"phone\": \"...\"}], \"note\": \"...\""
+ },
+ "warranty": {
+  "smsTo": "8066",
+  "smsBody": "BH {code}"
+ },
+ "accessories": [
+  "Dây loa",
+  "Dây tín hiệu",
+  "Jack canon",
+  "Giá treo loa",
+  "Ổ cắm, dây nguồn"
+ ],
+ "fees": [
+  "Vận chuyển",
+  "Đi dây, thi công",
+  "Cân chỉnh âm thanh"
+ ],
+ "docs": [
+  {
+   "title": "Toàn bộ sản phẩm CAVS",
+   "sub": "cavsaudio.vn – bài viết, thông số, ảnh thật",
+   "url": "https://cavsaudio.vn"
+  },
+  {
+   "title": "Tra cứu bảo hành",
+   "sub": "baohanh.nhathoang.vn",
+   "url": "https://baohanh.nhathoang.vn/"
+  }
+ ],
+ "captions": [
+  {
+   "audience": "Gia đình",
+   "title": "Dễ dùng, hát hay",
+   "text": "🎤 {ten} – cắm là hát hay!\nKhông cần biết kỹ thuật: bật lên là cả nhà hát được, tiếng rõ, dễ nghe.\n✅ Hàng chính hãng CAVS – bảo hành an tâm\nGiá niêm yết: {gia}\n📍 {shop}\n📞 Tư vấn & lắp đặt: {sdt}\nXem chi tiết: {link}"
+  },
+  {
+   "audience": "Gia đình",
+   "title": "Bền theo năm tháng",
+   "text": "Mua 1 lần, dùng nhiều năm 💪\n{ten} – thiết kế đẹp, chạy ổn định, hát mỗi tối vẫn yên tâm.\n🛡 Chính hãng CAVS, bảo hành rõ ràng, tra cứu online\nGiá niêm yết: {gia}\n📍 {shop} – {sdt}\n{link}"
+  },
+  {
+   "audience": "Gia đình",
+   "title": "Công nghệ mới",
+   "text": "Công nghệ mới, tiếng hay hơn 🎶\nNâng cấp phòng karaoke gia đình với {ten}.\nGhé {shop} nghe thử trực tiếp – nghe tận tai rồi hãy quyết.\nGiá niêm yết: {gia}\n📞 {sdt}\n{link}"
+  },
+  {
+   "audience": "Chuyên nghiệp",
+   "title": "Setup nhanh, vận hành nhàn",
+   "text": "{ten} – setup nhanh, vận hành nhàn cho sự kiện, KTV, bar.\nĐiều khiển gọn, thông số rõ ràng, kỹ thuật dễ làm chủ.\n🔧 Linh kiện sẵn, kỹ thuật CAVS hỗ trợ nhanh\nGiá niêm yết: {gia}\n📍 {shop} – {sdt}\n{link}"
+  },
+  {
+   "audience": "Chuyên nghiệp",
+   "title": "Chạy xuyên đêm",
+   "text": "Chạy xuyên đêm, không lo lắng 🌙\n{ten} – lựa chọn cho phòng KTV, sân khấu, sự kiện cần độ ổn định.\n✅ Chính hãng CAVS, bảo hành và hỗ trợ kỹ thuật toàn quốc\nLiên hệ báo giá công trình: {shop} – {sdt}\n{link}"
+  }
+ ]
+}
