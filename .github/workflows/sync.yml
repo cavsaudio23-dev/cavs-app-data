@@ -1,0 +1,41 @@
+name: Cập nhật công trình + kho đại lý
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/**', '.github/workflows/sync.yml']
+  schedule:
+    - cron: '41 21 * * *'   # 4:41 sáng giờ Việt Nam mỗi ngày
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install beautifulsoup4 lxml >/dev/null && python tools/sync_content.py
+      - name: Kiểm tra cấu trúc trước khi đăng
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          ok = True
+          if os.path.exists('projects.json'):
+              d = json.load(open('projects.json', encoding='utf-8')); g = isinstance(d.get('posts'), list); print('projects.json', g); ok &= g
+          if os.path.exists('dealer_files.json'):
+              d = json.load(open('dealer_files.json', encoding='utf-8')); g = isinstance(d.get('groups'), list); print('dealer_files.json', g); ok &= g
+          sys.exit(0 if ok else 1)
+          PY
+      - name: Đăng
+        run: |
+          git config user.name "cavs-sync-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add projects.json dealer_files.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Cập nhật công trình + kho đại lý $(date +%F)"
+          git pull --rebase -q && git push
