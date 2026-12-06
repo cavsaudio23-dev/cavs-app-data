@@ -17,6 +17,7 @@ Sửa file ở đây → khách mở lại app là thấy nội dung mới, **kh
 | `albums.json` | Album ảnh công trình thực tế (ảnh trong `photos/cong-trinh/<thư mục>/`). Tự ghép vào `projects.json` sau các bài trên nhathoang.vn, hiện ở CAVS Connect › Công trình thực tế. Thêm ảnh: tải ảnh lên đúng thư mục rồi thêm tên file vào `photos` |
 | `tech_notes.json` | Ghi chú kỹ thuật cho thợ (CAVS Tool › Công cụ): phối ghép loa với main, Echo/Reverb tham khảo, setup từ 4 loa, line array, cháy loa, loa sôi. Mỗi mục: `title`, `sub`, `sections` (tiêu đề `h` + các dòng `items`), `quiz` (câu hỏi, `options`, đáp án đúng `a` tính từ 0) |
 | `room_guide.json` | Gợi ý cấu hình theo nhu cầu + diện tích. `picks`: điền model CAVS khuyên dùng (vd `["QX4.16"]`) để chỉ hiện đúng model đó |
+| `guides.json` + `guides/img/` | Hướng dẫn sản phẩm (CAVS Connect › Hỗ trợ, và nút "Hướng dẫn sử dụng" trong trang sản phẩm): ảnh thật từng mặt máy, điểm chạm `hs` (x, y tính theo tỉ lệ ảnh, `v` = mặt máy), thông số, cách kết nối, lỗi thường gặp. Ảnh nằm trong `guides/img/`, đường dẫn ghi trong file là `img/…` |
 
 ## Cách sửa trên GitHub
 
