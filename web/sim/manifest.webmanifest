@@ -1,0 +1,26 @@
+{
+ "name": "CAVS Mô phỏng 3D",
+ "short_name": "Mô phỏng 3D",
+ "description": "Mô phỏng mức âm, bố trí loa CAVS",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#e7e8ea",
+ "theme_color": "#e9eaec",
+ "icons": [
+  {
+   "src": "../assets/sim-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../assets/sim-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

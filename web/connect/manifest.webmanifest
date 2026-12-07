@@ -1,0 +1,26 @@
+{
+ "name": "CAVS Connect",
+ "short_name": "CAVS Connect",
+ "description": "Sản phẩm, đại lý, bảo hành, hỗ trợ CAVS",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#13294b",
+ "theme_color": "#13294b",
+ "icons": [
+  {
+   "src": "../assets/connect-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../assets/connect-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

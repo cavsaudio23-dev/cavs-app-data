@@ -1,0 +1,26 @@
+{
+ "name": "CAVS Tool",
+ "short_name": "CAVS Tool",
+ "description": "Đo và căn chỉnh âm thanh CAVS",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0f0f11",
+ "theme_color": "#0f0f11",
+ "icons": [
+  {
+   "src": "../assets/tool-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../assets/tool-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
