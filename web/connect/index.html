@@ -4,288 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAVS Connect</title>
-<meta name="description" content="Sản phẩm, đại lý, bảo hành và hỗ trợ chính hãng CAVS Professional Audio.">
+<meta name="description" content="Sản phẩm, đại lý, bảo hành, hỗ trợ và khu vực đại lý chính hãng CAVS Professional Audio.">
 <meta name="theme-color" content="#13294b">
 <link rel="icon" href="../assets/connect-icon.png">
 <link rel="apple-touch-icon" href="../assets/connect-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#13294b;--navy2:#1d3a66;--bg:#f3f5f9;--card:#fff;--ink:#121a26;--mut:#556173;--line:#e1e6ee;--org:#f26b1d;--ok:#1f8a4c}
+:root{--navy:#13294b;--navy2:#1d3a66;--bg:#f3f5f9;--card:#fff;--ink:#121a26;--mut:#556173;--line:#e1e6ee;--org:#f26b1d;--ok:#1f8a4c;--red:#c0392b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-a{color:var(--navy2)}
-button,input,select,textarea{font:inherit}
+a{color:var(--navy2)}button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:12px}
-header.top img{height:30px}
-header.top h1{font-size:17px;font-weight:600;margin:0;flex:1}
-header.top .web{font-size:12px;opacity:.8;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:2px 9px}
-main{max-width:980px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;font-size:11.5px;color:var(--mut);text-decoration:none;min-height:56px}
-nav.tabs a svg{width:23px;height:23px}
-nav.tabs a.on{color:var(--navy);font-weight:600}
-.view{display:none}.view.on{display:block}
-h2{font-size:22px;margin:6px 0 12px}
-h3{font-size:17px;margin:18px 0 8px}
+header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;display:flex;align-items:center;gap:8px;min-height:56px}
+header.top img{height:28px;margin-left:4px}
+header.top h1{font-size:17px;font-weight:600;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .back{background:none;border:0;color:#fff;min-width:44px;min-height:44px;font-size:22px;cursor:pointer;display:none}
+body.sub header.top .back{display:block}body.sub header.top img{display:none}
+header.top .act{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:7px 12px;font-size:14px;cursor:pointer;min-height:38px;text-decoration:none;display:inline-flex;align-items:center}
+main{max-width:980px;margin:0 auto;padding:14px 14px calc(110px + env(safe-area-inset-bottom))}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr) 84px repeat(3,1fr);align-items:end;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 1px 9px;font-size:11px;color:var(--mut);text-decoration:none;min-height:56px;text-align:center;line-height:1.2}
+nav.tabs a svg{width:22px;height:22px}
+nav.tabs a.on{color:var(--navy);font-weight:700}
+nav.tabs a.scan{color:var(--navy);font-weight:700}
+nav.tabs a.scan span{width:58px;height:58px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;margin-top:-26px;box-shadow:0 6px 16px #13294b55;border:4px solid #fff}
+nav.tabs a.scan svg{width:26px;height:26px}
+@media(min-width:900px){nav.tabs{max-width:980px;margin:0 auto;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}}
+h2{font-size:21px;margin:4px 0 12px;line-height:1.25}h3{font-size:16.5px;margin:18px 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
-.mut{color:var(--mut)}.small{font-size:14px}
+.mut{color:var(--mut)}.small{font-size:14px}.tiny{font-size:12.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:600;padding:11px 16px;min-height:46px;text-decoration:none;cursor:pointer;text-align:center}
+.btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.btn.org{background:var(--org)}.btn.ok{background:var(--ok)}.btn.red{background:#fff;color:var(--red);border:1.5px solid #e8b4ae}
+.btn.sm{min-height:38px;padding:7px 12px;font-size:14px;border-radius:10px}.btn.full{width:100%}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
-.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font-size:14.5px;color:var(--ink);cursor:pointer;min-height:38px}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font-size:14.5px;cursor:pointer;min-height:38px}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .search{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:16px;background:#fff;margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.prod{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;color:inherit;text-decoration:none}
 .prod .im{aspect-ratio:1;background:#fff;display:grid;place-items:center;padding:8px}
 .prod img{max-width:100%;max-height:100%;object-fit:contain}
 .prod .tx{padding:8px 10px 11px;border-top:1px solid var(--line);flex:1;display:flex;flex-direction:column;gap:4px}
 .prod .nm{font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.prod .pr{font-weight:700;color:var(--navy);font-size:14.5px;margin-top:auto}
-.prod .pr.ct{color:var(--mut);font-weight:500}
+.prod .pr{font-weight:700;color:var(--navy);font-size:14.5px;margin-top:auto}.prod .pr.ct{color:var(--mut);font-weight:500}
 .newband{background:linear-gradient(135deg,#fff4ec,#ffe6d4);border:1px solid #ffc9a3;border-radius:16px;padding:12px;margin-bottom:14px}
 .newband h3{margin:2px 2px 10px;color:var(--org)}
-.newrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
-.newrow .prod{flex:0 0 150px;scroll-snap-align:start}
-.tag{display:inline-block;background:var(--org);color:#fff;font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;align-self:flex-start}
-.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
-.sheet.on{display:block}
-.sheet .bar{position:sticky;top:0;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px}
-.sheet .bar button{background:none;border:0;color:#fff;min-width:44px;min-height:44px;font-size:22px;cursor:pointer}
-.sheet .bar b{font-size:15.5px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sheet .body{max-width:820px;margin:0 auto;padding:14px 16px 40px}
+.hrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.hrow>*{flex:0 0 150px;scroll-snap-align:start}
+.tag{display:inline-block;background:var(--org);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;align-self:flex-start}
 .gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff;border-radius:14px;padding:8px;border:1px solid var(--line)}
 .gal img{flex:0 0 100%;max-height:340px;min-height:200px;object-fit:contain;scroll-snap-align:center}
 .art{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-top:12px;overflow-wrap:anywhere}
-.art img{max-width:100%;height:auto}
-.art table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}
-.art td,.art th{border:1px solid var(--line);padding:6px 8px}
-.art h2{font-size:19px}.art h3{font-size:16.5px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:600;padding:12px 18px;min-height:46px;text-decoration:none;cursor:pointer}
-.btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
-.btn.org{background:var(--org)}
-.row{display:flex;gap:10px;flex-wrap:wrap}
+.art img{max-width:100%;height:auto}.art table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}
+.art td,.art th{border:1px solid var(--line);padding:6px 8px}.art h2{font-size:19px}.art h3{font-size:16.5px}
+.li{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;cursor:pointer;width:100%;background:none;border:0;padding:0;text-align:left}
+.li .ic{flex:none;width:44px;height:44px;border-radius:12px;background:#eaf0f8;color:var(--navy);display:grid;place-items:center;font-weight:700}
+.li .ic svg{width:22px;height:22px}
+.li .go{margin-left:auto;color:var(--mut);font-size:20px;padding-left:6px}
 .area{font-weight:700;color:var(--navy);margin:16px 2px 6px}
-.dl{display:flex;flex-direction:column;gap:3px}
-.dl .t{font-size:12.5px;color:var(--org);font-weight:600}
 details.q{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 8px;padding:0 14px}
 details.q summary{cursor:pointer;padding:12px 0;font-weight:500;list-style:none}
-details.q summary::after{content:"+";float:right;color:var(--mut)}
-details.q[open] summary::after{content:"–"}
+details.q summary::after{content:"+";float:right;color:var(--mut)}details.q[open] summary::after{content:"–"}
 details.q p{margin:0 0 12px;font-size:15px}
-label{display:block;font-size:14px;font-weight:500;margin:10px 0 4px}
+label.l{display:block;font-size:14px;font-weight:500;margin:10px 0 4px}
 .f{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;background:#fff}
-textarea.f{min-height:96px}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#101820;color:#fff;padding:10px 16px;border-radius:10px;font-size:14.5px;z-index:90;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+textarea.f{min-height:90px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#101820;color:#fff;padding:10px 16px;border-radius:10px;font-size:14.5px;z-index:90;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
+.load{padding:40px 0;text-align:center;color:var(--mut)}
+.warn{background:#fff7e0;border:1px solid #f0d58a;border-radius:12px;padding:10px 14px;font-size:14.5px;margin-bottom:12px}
+.okbox{background:#e9f7ef;border:1px solid #b6e2c6;border-radius:12px;padding:10px 14px;font-size:14.5px;margin-bottom:12px}
+.tot{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.tot b{white-space:nowrap}.tot.big{font-size:18px;font-weight:800;color:var(--navy);border:0}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) 34px;gap:6px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}.line>[data-f=name]{grid-column:1/-1}
+.xbtn{border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer;min-height:40px;min-width:34px}
+.pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:12.5px;font-weight:600;background:#eaf0f8;color:var(--navy)}
+.pill.g{background:#e9f7ef;color:var(--ok)}.pill.o{background:#fff0e5;color:#b8501b}
+.modal{position:fixed;inset:0;z-index:80;background:#0008;display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:86vh;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.modal{align-items:center}.modal .box{border-radius:18px}}
+.hs{position:relative;background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.hs img{width:100%;display:block}
+.hs .dot{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--org);color:#fff;font:700 13px/24px "Be Vietnam Pro",sans-serif;text-align:center;border:3px solid #fff;box-shadow:0 2px 8px #0005;cursor:pointer;padding:0}
+.hs .dot.on{background:var(--navy);transform:scale(1.2)}
+#scanv{width:100%;max-height:60vh;background:#000;border-radius:14px;object-fit:cover}
+.qrbox{display:grid;place-items:center;background:#fff;border-radius:14px;padding:12px}
+.qrbox img{max-width:280px;width:100%;image-rendering:pixelated}
+canvas.banner{width:100%;max-width:420px;border-radius:12px;box-shadow:0 6px 20px #0002;display:block;margin:0 auto}
 .ep{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit}
 .ep .n{flex:none;width:44px;height:44px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
 .ep .n.off{background:#c9d1dc}
 .proj{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;text-decoration:none;color:inherit}
 .proj img{width:110px;height:80px;object-fit:cover;border-radius:10px;background:#dde}
-.load{padding:40px 0;text-align:center;color:var(--mut)}
-.warn{background:#fff7e0;border:1px solid #f0d58a;border-radius:12px;padding:10px 14px;font-size:14.5px}
-@media(min-width:900px){nav.tabs{top:auto;max-width:980px;margin:0 auto;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}}
+#printArea{display:none}
+@media print{body>*{display:none!important}#printArea{display:block!important}@page{margin:12mm}}
+.paper{background:#fff;color:#111;font-size:13.5px;max-width:800px;margin:0 auto}
+.paper table{width:100%;border-collapse:collapse;margin:10px 0}.paper td,.paper th{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top}
+.paper .r{text-align:right;white-space:nowrap}
 </style>
 </head>
 <body>
 <header class="top">
+  <button class="back" id="back" aria-label="Quay lại">←</button>
   <img src="../assets/cavs-logo-white.png" alt="CAVS">
   <h1 id="ttl">Sản phẩm</h1>
-  <span class="web">Bản web</span>
+  <span id="hact"></span>
 </header>
-
-<main>
-<section class="view" id="v-san-pham">
-  <div id="newband"></div>
-  <input class="search" id="q" type="search" placeholder="Tìm sản phẩm: vang số, main, loa sub…" autocomplete="off">
-  <div class="chips" id="lines"></div>
-  <div class="grid" id="plist"><div class="load">Đang tải sản phẩm…</div></div>
-</section>
-
-<section class="view" id="v-dai-ly">
-  <h2>Đại lý CAVS</h2>
-  <input class="search" id="dq" type="search" placeholder="Tìm theo tỉnh, tên cửa hàng…" autocomplete="off">
-  <div id="dlist"><div class="load">Đang tải…</div></div>
-  <div class="card small mut">Chưa thấy đại lý gần bạn? Gọi hotline để được chỉ điểm bán gần nhất: <b>0967.6886.05</b> (Bắc) · <b>0973.965.165</b> (Nam).</div>
-</section>
-
-<section class="view" id="v-ho-tro">
-  <h2>Hỗ trợ</h2>
-  <p class="mut" id="faqIntro"></p>
-  <div class="card" id="safety"></div>
-  <div class="chips" id="fgroups"></div>
-  <div id="faq"></div>
-  <h3>Gửi yêu cầu hỗ trợ</h3>
-  <form class="card" id="sup">
-    <label for="s-buy">Nơi mua (bắt buộc)</label><input class="f" id="s-buy" required placeholder="Tên đại lý / cửa hàng, tỉnh">
-    <label for="s-model">Model</label><input class="f" id="s-model" placeholder="Ví dụ: X600, QX4.16, FP12">
-    <label for="s-serial">Số serial / mã tem bảo hành</label><input class="f" id="s-serial">
-    <label for="s-err">Mô tả lỗi</label><textarea class="f" id="s-err" required placeholder="Lỗi xảy ra khi nào, đã thử những gì"></textarea>
-    <label for="s-name">Họ tên</label><input class="f" id="s-name">
-    <label for="s-phone">Số điện thoại</label><input class="f" id="s-phone" inputmode="tel" required>
-    <p class="small mut">Bấm gửi: nội dung được chép sẵn, mở Zalo OA Nhật Hoàng Audio để bạn dán và gửi kèm ảnh, video lỗi.</p>
-    <div class="row"><button class="btn" type="submit">Chép nội dung &amp; mở Zalo</button><a class="btn alt" href="tel:0967688605">Gọi 0967.6886.05</a></div>
-  </form>
-</section>
-
-<section class="view" id="v-bao-hanh">
-  <h2>Bảo hành chính hãng</h2>
-  <div class="card"><h3 style="margin-top:4px">Xác thực và kích hoạt</h3><ol id="act"></ol>
-    <div class="row"><a class="btn" id="bhlink" href="https://baohanh.nhathoang.vn/">Tra cứu bảo hành</a></div></div>
-  <div class="card"><h3 style="margin-top:4px">Thời hạn bảo hành</h3><div id="terms"></div></div>
-  <div class="card mut small" id="supnote"></div>
-</section>
-
-<section class="view" id="v-them">
-  <h2>Thêm</h2>
-  <div class="card"><a class="ep" href="#hoc"><span class="n">▶</span><span><b>Học kỹ thuật</b><br><span class="small mut">Series 3D "Hiểu âm thanh" – 50 tập</span></span></a></div>
-  <div class="card"><a class="ep" href="#cong-trinh"><span class="n">⌂</span><span><b>Công trình thực tế</b><br><span class="small mut">Dàn CAVS đã lắp đặt</span></span></a></div>
-  <div class="card"><a class="ep" href="#lien-he"><span class="n">☎</span><span><b>Liên hệ</b><br><span class="small mut">Văn phòng, hotline, kênh CAVS</span></span></a></div>
-  <div class="card"><a class="ep" href="#ung-dung"><span class="n">⬇</span><span><b>Ứng dụng CAVS</b><br><span class="small mut">CAVS Tool, Mô phỏng 3D, phần mềm vang số</span></span></a></div>
-</section>
-
-<section class="view" id="v-hoc"><h2>Học kỹ thuật · Hiểu âm thanh</h2><p class="mut small">Mỗi tập khoảng 1 phút, giải thích một vấn đề kỹ thuật bằng hình 3D.</p><div id="series"></div></section>
-<section class="view" id="v-cong-trinh"><h2>Công trình thực tế</h2><div id="projects"><div class="load">Đang tải…</div></div></section>
-<section class="view" id="v-lien-he"><h2>Liên hệ</h2><div id="contact"></div><h3>Kênh CAVS</h3><div id="channels"></div><p class="small"><a href="../privacy.html">Chính sách bảo mật</a></p></section>
-<section class="view" id="v-ung-dung"><h2>Ứng dụng CAVS</h2>
-  <div class="card"><b>CAVS Tool</b><p class="small mut">Đo RTA, chống hú, đo pha, Auto EQ, chỉnh vang số cho thợ.</p><a class="btn" href="../tool/">Mở bản web</a></div>
-  <div class="card"><b>CAVS Mô phỏng 3D</b><p class="small mut">Thử bố trí loa, xem mức âm theo vùng khán giả.</p><a class="btn" href="../sim/">Mở bản web</a></div>
-  <div class="card small mut">Bản Android sẽ có trên CH Play. Phần mềm vang số chạy trên máy tính, tải trong khu vực đại lý hoặc hỏi kỹ thuật CAVS.</div>
-</section>
-</main>
-
+<main id="main"><div class="load">Đang tải…</div></main>
 <nav class="tabs" id="tabs">
-  <a href="#san-pham" data-v="san-pham"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Sản phẩm</a>
-  <a href="#dai-ly" data-v="dai-ly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Đại lý</a>
-  <a href="#bao-hanh" data-v="bao-hanh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Bảo hành</a>
-  <a href="#ho-tro" data-v="ho-tro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>Hỗ trợ</a>
-  <a href="#them" data-v="them"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Thêm</a>
+  <a href="#san-pham" data-t="san-pham"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Sản phẩm</a>
+  <a href="#dai-ly" data-t="dai-ly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Đại lý</a>
+  <a href="#quet" data-t="quet" class="scan"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg></span>Quét QR</a>
+  <a href="#ho-tro" data-t="ho-tro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>Hỗ trợ</a>
+  <a href="#bao-hanh" data-t="bao-hanh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Bảo hành</a>
+  <a href="#lien-he" data-t="lien-he"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/></svg>Liên hệ</a>
 </nav>
-
-<div class="sheet" id="pd"><div class="bar"><button id="pdBack" aria-label="Quay lại">←</button><b id="pdT"></b></div><div class="body" id="pdB"></div></div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
-
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=v=>v?new Intl.NumberFormat('vi-VN').format(v)+' đ':'Liên hệ';
-const LINES=[['all','Tất cả'],['karaoke','Karaoke'],['hifi','Karaoke Hi-Fi'],['event','Sự kiện'],['mobile','Di động']];
-const TITLES={'san-pham':'Sản phẩm','dai-ly':'Đại lý','ho-tro':'Hỗ trợ','bao-hanh':'Bảo hành','them':'Thêm','hoc':'Học kỹ thuật','cong-trinh':'Công trình','lien-he':'Liên hệ','ung-dung':'Ứng dụng CAVS'};
-const TAB_OF={hoc:'them','cong-trinh':'them','lien-he':'them','ung-dung':'them'};
-const D={};let line='all',fgroup=0;
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
-async function j(u){try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw 0;return await r.json()}catch(e){return null}}
-
-function card(p){return `<button class="prod" data-id="${esc(p.id)}"><div class="im"><img loading="lazy" src="${esc(p.thumb)}" alt=""></div><div class="tx">${p.new?'<span class="tag">Mới</span>':''}<span class="nm">${esc(p.name)}</span><span class="pr ${p.price?'':'ct'}">${money(p.price)}</span></div></button>`}
-function renderProducts(){
-  const P=D.products;if(!P){$('#plist').innerHTML='<div class="load">Không tải được sản phẩm. Kiểm tra mạng rồi mở lại.</div>';return}
-  const q=$('#q').value.trim().toLowerCase();
-  const band=!q&&line==='all';
-  const list=P.filter(p=>(line==='all'||p.lines.includes(line))&&(!q||(p.name+' '+p.cats.join(' ')).toLowerCase().includes(q))&&!(band&&p.new));
-  $('#plist').innerHTML=list.length?list.map(card).join(''):'<div class="load">Không có sản phẩm phù hợp.</div>';
-  const nw=P.filter(p=>p.new);
-  $('#newband').innerHTML=nw.length&&band?`<div class="newband"><h3>Sản phẩm mới</h3><div class="newrow">${nw.map(card).join('')}</div></div>`:'';
-}
-function clean(html){
-  const d=new DOMParser().parseFromString(html,'text/html');
-  d.querySelectorAll('script,style,iframe,form,noscript,link,meta').forEach(n=>n.remove());
-  d.querySelectorAll('*').forEach(n=>{for(const a of [...n.attributes]){if(/^on/i.test(a.name)||(/^(href|src)$/i.test(a.name)&&/^\s*javascript:/i.test(a.value)))n.removeAttribute(a.name)}
-    if(n.tagName==='A'){n.setAttribute('target','_blank');n.setAttribute('rel','noopener')}
-    if(n.tagName==='IMG'){n.setAttribute('loading','lazy');n.removeAttribute('srcset');n.removeAttribute('sizes')}});
-  return d.body.innerHTML;
-}
-function openProduct(id){
-  const p=(D.products||[]).find(x=>x.id===id);if(!p)return;
-  $('#pdT').textContent=p.name;
-  $('#pdB').innerHTML=`<div class="gal">${p.images.map(u=>`<img src="${esc(u)}" alt="">`).join('')}</div>
-   <h2 style="margin-top:14px">${esc(p.name)}</h2>
-   <p style="font-size:20px;font-weight:700;color:var(--navy);margin:4px 0 12px">${money(p.price)}</p>
-   <div class="row"><a class="btn" href="#dai-ly" id="toDl">Tìm đại lý</a><a class="btn alt" href="${esc(p.url)}" target="_blank" rel="noopener">Xem trên cavsaudio.vn</a></div>
-   <div class="art">${clean(p.html)}</div>`;
-  $('#pd').classList.add('on');$('#pd').scrollTop=0;
-  $('#toDl').onclick=()=>closeProduct(true);
-}
-function closeProduct(keep){$('#pd').classList.remove('on');if(!keep&&location.hash.startsWith('#p-'))history.back()}
-
-function renderDealers(){
-  const G=D.dealers?.groups;if(!G){$('#dlist').innerHTML='<div class="load">Không tải được danh sách đại lý.</div>';return}
-  const q=$('#dq').value.trim().toLowerCase();
-  const html=G.map(g=>{const ds=g.dealers.filter(d=>!q||(g.area+' '+d.name+' '+d.addresses.join(' ')).toLowerCase().includes(q));
-    if(!ds.length)return'';
-    return `<div class="area">${esc(g.area)} · ${ds.length}</div>`+ds.map(d=>`<div class="card dl">${d.tier?`<span class="t">${esc(d.tier)}</span>`:''}<b>${esc(d.name)}</b>${d.addresses.map(a=>`<span class="small">${esc(a)} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}" target="_blank" rel="noopener">Chỉ đường</a></span>`).join('')}${d.phones.map(ph=>`<span class="small">☎ <a href="tel:${esc(ph.replace(/\D/g,''))}">${esc(ph)}</a></span>`).join('')}</div>`).join('')}).join('');
-  $('#dlist').innerHTML=html||'<div class="load">Không tìm thấy đại lý phù hợp.</div>';
-}
-
-function renderFaq(){
-  const F=D.faq;if(!F)return;
-  $('#faqIntro').textContent=F.intro;
-  $('#safety').innerHTML='<b>An toàn trước khi kiểm tra</b><ul class="small">'+F.safety.map(s=>`<li>${esc(s)}</li>`).join('')+'</ul>';
-  $('#fgroups').innerHTML=F.groups.map((g,i)=>`<button class="chip ${i===fgroup?'on':''}" data-g="${i}">${esc(g.title)}</button>`).join('');
-  $('#faq').innerHTML=F.groups[fgroup].items.map(it=>`<details class="q"><summary>${esc(it.q)}</summary><p><b>Nguyên nhân thường gặp:</b> ${esc(it.cause)}</p><p><b>Cách xử lý:</b> ${esc(it.fix)}</p></details>`).join('');
-}
-
-function renderInfo(){
-  const I=D.info;if(!I)return;
-  $('#act').innerHTML=I.activation.map(a=>`<li>${esc(a)}</li>`).join('');
-  $('#bhlink').href=I.warrantyUrl;
-  $('#terms').innerHTML='<table style="width:100%;border-collapse:collapse">'+I.terms.map(t=>`<tr><td style="padding:8px 0;border-bottom:1px solid var(--line)">${esc(t[0])}</td><td style="text-align:right;font-weight:700;white-space:nowrap;border-bottom:1px solid var(--line)">${esc(t[1])}</td></tr>`).join('')+'</table>';
-  $('#supnote').textContent=I.support;
-  const c=I.contact;
-  $('#contact').innerHTML=`<p class="small mut">${esc(c.company)}</p>`+c.offices.map(o=>`<div class="card"><b>${esc(o.name)}</b><br><span class="small">${esc(o.address)}</span><br><span class="small">☎ <a href="tel:${esc(o.phone.replace(/\D/g,''))}">${esc(o.phone)}</a> · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address)}" target="_blank" rel="noopener">Bản đồ</a></span></div>`).join('')
-   +`<div class="card small">Email: <b>${esc(c.email)}</b><br>${esc(c.hours)}<br><a href="${esc(c.dealerSignup)}" target="_blank" rel="noopener">Đăng ký làm đại lý CAVS</a></div>`;
-  $('#channels').innerHTML=I.channels.map(ch=>`<div class="card"><a class="ep" href="${esc(ch.url)}" target="_blank" rel="noopener"><span class="n">${esc(ch.name[0])}</span><span><b>${esc(ch.name)}</b><br><span class="small mut">${esc(ch.sub)}</span></span></a></div>`).join('');
-}
-
-function renderSeries(){
-  const S=D.series;if(!S)return;
-  const today=new Date();const iso=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-  $('#series').innerHTML=S.map(e=>{const ok=e.done&&e.url;const dd=e.date.split('-').reverse().join('/');
-    return `<div class="card">${ok?`<a class="ep" href="${esc(e.url)}" target="_blank" rel="noopener">`:'<div class="ep">'}<span class="n ${ok?'':'off'}">${e.ep}</span><span><b>${esc(e.title)}</b><br><span class="small mut">${esc(e.about)} · ${ok?'Xem video':'Ra mắt '+dd}</span></span>${ok?'</a>':'</div>'}</div>`}).join('');
-}
-
-function renderProjects(){
-  const P=D.projects?.posts||[],A=D.albums?.albums||[];
-  const a=A.map(al=>`<div class="card"><b>${esc(al.title)}</b><div class="gal" style="margin-top:8px">${al.photos.slice(0,12).map(ph=>`<img loading="lazy" src="../../photos/cong-trinh/${esc(al.slug)}/${esc(ph.f)}" alt="">`).join('')}</div></div>`).join('');
-  const p=P.map(x=>`<div class="card"><a class="proj" href="${esc(x.link)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(x.thumb)}" alt=""><span><b class="small">${esc(x.title)}</b><br><span class="small mut">${esc((x.cats||[]).join(', '))} · ${esc(x.date.split('-').reverse().join('/'))}</span></span></a></div>`).join('');
-  $('#projects').innerHTML=(a+p)||'<div class="load">Chưa có công trình.</div>';
-}
-
-function route(){
-  let h=location.hash.slice(1)||'san-pham';
-  if(h.startsWith('p-')){openProduct(h.slice(2));return}
-  closeProduct(true);
-  if(!TITLES[h])h='san-pham';
-  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
-  const tab=TAB_OF[h]||h;
-  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===tab));
-  $('#ttl').textContent=TITLES[h];window.scrollTo(0,0);
-}
-
-$('#lines').innerHTML=LINES.map(([k,v])=>`<button class="chip ${k===line?'on':''}" data-l="${k}">${v}</button>`).join('');
-$('#lines').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;line=b.dataset.l;document.querySelectorAll('#lines .chip').forEach(c=>c.classList.toggle('on',c===b));renderProducts()});
-$('#q').addEventListener('input',renderProducts);
-$('#dq').addEventListener('input',renderDealers);
-document.addEventListener('click',e=>{const b=e.target.closest('.prod');if(b)location.hash='p-'+b.dataset.id});
-$('#pdBack').onclick=()=>closeProduct(false);
-$('#fgroups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;fgroup=+b.dataset.g;renderFaq()});
-$('#sup').addEventListener('submit',async e=>{e.preventDefault();
-  const v=id=>$('#'+id).value.trim();
-  const txt=`YÊU CẦU HỖ TRỢ CAVS\nNơi mua: ${v('s-buy')}\nModel: ${v('s-model')}\nSerial/tem: ${v('s-serial')}\nLỗi: ${v('s-err')}\nHọ tên: ${v('s-name')}\nSĐT: ${v('s-phone')}`;
-  try{await navigator.clipboard.writeText(txt);toast('Đã chép nội dung. Dán vào Zalo và gửi kèm ảnh, video.')}catch(_){prompt('Chép nội dung sau rồi gửi qua Zalo:',txt)}
-  const z=D.info?.channels?.find(c=>c.icon==='zalo');window.open(z?z.url:'https://zalo.me/291015914574739970','_blank');
-});
-addEventListener('hashchange',route);
-route();
-
-(async()=>{
-  const [products,dealers,faq,info,series,projects,albums]=await Promise.all(['../data/products.json','../../dealers.json','../../faq.json','../../info.json','../../series.json','../../projects.json','../../albums.json'].map(j));
-  Object.assign(D,{products,dealers,faq,info,series,projects,albums});
-  renderProducts();renderDealers();renderFaq();renderInfo();renderSeries();renderProjects();
-  if(location.hash.startsWith('#p-'))route();
-})();
-}
-</script>
+<div id="printArea"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="app.js"></script>
+<script src="dealer.js"></script>
 </body>
 </html>
