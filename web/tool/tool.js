@@ -28,7 +28,7 @@ function idle(cv, text) { const [g, W, H] = setupCanvas(cv); g.clearRect(0, 0, W
 /* ---------- điều hướng ---------- */
 const R = {}; let view = null, cur = '';
 const TABS = { 'quy-trinh': 'quy-trinh', vang: 'vang', 'cong-cu': 'cong-cu', hoc: 'hoc' };
-const tabOf = h => h.startsWith('do-') ? 'do' : h.startsWith('cc-') ? 'cong-cu' : h.startsWith('hoc') ? 'hoc' : TABS[h] || '';
+const tabOf = h => h.startsWith('do-') ? 'do' : h.startsWith('cc-') ? 'cong-cu' : h.startsWith('hoc') ? 'hoc' : (h === 'pm' || h.startsWith('pm-')) ? 'vang' : TABS[h] || '';
 $('#back').onclick = () => history.length > 1 ? history.back() : (location.hash = 'quy-trinh');
 function render() {
   const h = location.hash.slice(1) || 'quy-trinh';
@@ -325,9 +325,16 @@ R['vang'] = () => {
       <h3>Vang số CAVS hỗ trợ trên app</h3>${VANG.map(([m, s, t]) => `<div class="card li"><span class="ic" style="font-size:13px">${m}</span><span class="grow"><b>CAVS ${m}</b><br><span class="small mut">${s}</span></span><span class="pill">${t}</span></div>`).join('')}
       <h3>Thư viện preset CAVS</h3>${P.length ? P.map(x => `<div class="card"><b>${esc(x.name || x.title)}</b><div class="small mut">${esc(x.model || '')} ${esc(x.note || '')}</div>${x.url ? `<a class="btn sm ghost" style="margin-top:8px" href="${esc(x.url)}" target="_blank" rel="noopener">Tải preset</a>` : ''}</div>`).join('') : '<p class="small mut">CAVS đang chuẩn bị bộ preset. Mở lại sau.</p>'}
       <h3>Trên bản web vẫn dùng được</h3><div class="card"><a class="li" href="#do-autoeq"><span class="ic">EQ</span><span class="grow"><b>Auto EQ</b><br><span class="small mut">Đo và tính bảng EQ để nhập tay vào phần mềm vang</span></span><span class="go">›</span></a></div>
+      <h3>Phần mềm trên máy tính</h3>
+      <div class="card"><a class="li" href="#pm"><span class="ic">?</span><span class="grow"><b>Hướng dẫn phần mềm vang số</b><br><span class="small mut">Kết nối và từng tính năng: X400, X600, X900, Z1000, FX480 Pro, AF38</span></span><span class="go">›</span></a></div>
       <div class="card"><a class="li" href="../connect/#phan-mem"><span class="ic">⬇</span><span class="grow"><b>Phần mềm vang số cho máy tính</b><br><span class="small mut">Tải trong CAVS Connect</span></span><span class="go">›</span></a></div>`,
   };
 };
+/* Hướng dẫn phần mềm trên máy tính (nội dung chung với CAVS Connect: software_guides.json) */
+const swRow = (href, ic, t, sub) => `<div class="card"><a class="li" href="${esc(href)}"><span class="ic" style="font-size:${String(ic).length > 3 ? 11.5 : 14}px">${esc(ic)}</span><span class="grow"><b>${esc(t)}</b><br><span class="small mut">${esc(sub)}</span></span><span class="go">›</span></a></div>`;
+SWG.ready.then(() => { if (cur === 'pm' || cur.startsWith('pm-')) render(); });
+R['pm'] = () => ({ title: 'Hướng dẫn phần mềm', sub: true, html: SWG.list(swRow, 'pm-') });
+R['pm-'] = id => { const v = SWG.page(id); return { title: v.title, sub: true, html: v.html, after() { SWG.bind($('#main')); } }; };
 
 /* ---------- Công cụ ---------- */
 const TOOLS = [['cc-hieu-chuan', 'Hiệu chuẩn mic', 'Theo máy đo SPL chuẩn hoặc nạp file .cal'], ['cc-phan-cuc', 'Kiểm tra phân cực', 'Báo loa nào đấu ngược dây'], ['cc-rt60', 'Thời gian vang RT60', 'Vỗ tay, biết phòng vang nhiều hay ít'],

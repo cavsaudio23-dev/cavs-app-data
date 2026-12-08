@@ -185,6 +185,7 @@ R['ho-tro'] = () => {
     title: 'Hỗ trợ & bảo hành', tab: 'ho-tro',
     html: `<h3 style="margin-top:2px">Bảo hành</h3>${warrantyHtml()}
       <h3>Hỗ trợ</h3><a class="card li" href="#hd"><span class="ic">◎</span><span><b>Hướng dẫn sử dụng sản phẩm</b><br><span class="small mut">Chọn máy, chạm vào từng bộ phận trên ảnh thật</span></span><span class="go">›</span></a>
+      <a class="card li" href="#pm"><span class="ic">PC</span><span><b>Hướng dẫn phần mềm vang số</b><br><span class="small mut">Từng tính năng của phần mềm chỉnh vang trên máy tính</span></span><span class="go">›</span></a>
       <h3>Lỗi thường gặp</h3><p class="small mut">${esc(F.intro || 'Chọn một nhóm lỗi')}</p>
       ${F.groups.map((g, i) => `<a class="card li" href="#loi-${i}"><span class="ic">${i + 1}</span><span><b>${esc(g.title)}</b><br><span class="small mut">${g.items.length} lỗi</span></span><span class="go">›</span></a>`).join('')}
       <a class="btn full" href="#yeu-cau" style="margin-top:6px">Gửi yêu cầu bảo hành / hỗ trợ</a>
@@ -324,13 +325,19 @@ R['lien-he'] = () => {
       <div class="row" style="margin-top:6px"><a class="btn alt" href="${esc(c.dealerSignup || 'https://cavsaudio.vn')}" target="_blank" rel="noopener">Đăng ký làm đại lý CAVS</a><a class="btn alt" href="../privacy.html">Điều khoản &amp; chính sách bảo mật</a></div>`,
   };
 };
-R['phan-mem'] = () => {
+const swRow = (href, ic, t, sub) => `<a class="card li" href="${esc(href)}"><span class="ic" style="font-size:${String(ic).length > 3 ? 11.5 : 14}px">${esc(ic)}</span><span><b>${esc(t)}</b><br><span class="small mut">${esc(sub)}</span></span><span class="go">›</span></a>`;
+R['pm'] = async () => { await SWG.ready; return { title: 'Hướng dẫn phần mềm vang số', tab: 'ho-tro', html: SWG.list(swRow, 'pm-') }; };
+R['pm-'] = async id => { await SWG.ready; const v = SWG.page(id); return { title: v.title, tab: 'ho-tro', html: v.html, after() { SWG.bind($('#main')); } }; };
+R['phan-mem'] = async () => {
+  await SWG.ready;
   const S = D.software || { models: [] };
+  const guide = m => { const g = SWG.forModel(m.model); return g ? `<a class="btn sm alt" style="margin-top:10px" href="#pm-${esc(g.id)}">Hướng dẫn sử dụng</a>` : ''; };
   return {
     title: 'Phần mềm vang số', tab: 'lien-he',
     html: `<div class="warn">Phần mềm chạy trên máy tính Windows. Kết nối vang qua USB hoặc mạng LAN theo hướng dẫn của từng model.</div>
       <a class="card li" href="${esc(S.folder)}" target="_blank" rel="noopener"><span class="ic">▤</span><span><b>Thư mục phần mềm</b><br><span class="small mut">Thư mục Google Drive, luôn có bản mới nhất</span></span><span class="go">›</span></a>
-      ${S.models.map(m => `<div class="card"><b>${esc(m.model)}</b> <span class="pill">${esc(m.kind || '')}</span>${(m.files || []).map(f => `<div class="small" style="margin-top:6px"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a></div>`).join('')}</div>`).join('')}
+      <a class="card li" href="#pm"><span class="ic">?</span><span><b>Hướng dẫn sử dụng phần mềm</b><br><span class="small mut">Kết nối và từng tính năng: X400, X600, X900, Z1000, FX480 Pro, AF38</span></span><span class="go">›</span></a>
+      ${S.models.map(m => `<div class="card"><b>${esc(m.model)}</b> <span class="pill">${esc(m.kind || '')}</span>${(m.files || []).map(f => `<div class="small" style="margin-top:6px"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a></div>`).join('')}${guide(m)}</div>`).join('')}
       <p class="tiny mut">Cập nhật ${esc(S.synced || '')}.</p>`,
   };
 };

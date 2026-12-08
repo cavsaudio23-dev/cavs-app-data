@@ -18,6 +18,7 @@ Sửa file ở đây → khách mở lại app là thấy nội dung mới, **kh
 | `tech_notes.json` | Ghi chú kỹ thuật cho thợ (CAVS Tool › Công cụ): phối ghép loa với main, Echo/Reverb tham khảo, setup từ 4 loa, line array, cháy loa, loa sôi. Mỗi mục: `title`, `sub`, `sections` (tiêu đề `h` + các dòng `items`), `quiz` (câu hỏi, `options`, đáp án đúng `a` tính từ 0) |
 | `room_guide.json` | Gợi ý cấu hình theo nhu cầu + diện tích. `picks`: điền model CAVS khuyên dùng (vd `["QX4.16"]`) để chỉ hiện đúng model đó |
 | `cau_hinh.json` | **Xây dựng cấu hình dàn karaoke** cho người dùng (CAVS Connect › tab Cấu hình, cả app và bản web). `sets`: bậc phòng (`max` m²), mỗi bậc 3 phương án Tiết kiệm · Tiêu chuẩn · Cao cấp, mỗi mục `["mã sản phẩm", số lượng]`; `movieSub`: sub thêm khi chọn Karaoke + xem phim. `items`: vai trò, tên, thông số ngắn, đơn vị, công suất loa `w`, main `m`, mức main khuyến nghị `rec`, phòng tối đa `room`. Giá tự lấy từ danh mục sản phẩm. `note`: câu "chỉ mang tính tham khảo" |
+| `software_guides.json` | **Hướng dẫn phần mềm vang số trên máy tính** (X400, X600, X900, Z1000, FX480 Pro, AF38). Hiện ở CAVS Connect › Hỗ trợ và Phần mềm vang số, CAVS Tool › Chỉnh vang (cả app và bản web). `common`: quy tắc chung. `guides`: mỗi phần mềm có `match` (mã model để ghép với `software.json`), thông tin `app`, `file`, `conn`, `lang`, `phone`, và `sections`; mỗi mục có tiêu đề `h`, tùy chọn `lead` (dẫn), `steps` (các bước), `feats` (cặp `["tên trên phần mềm", "giải thích"]`), `items` (gạch đầu dòng), `note` (lưu ý) |
 | `guides.json` + `guides/img/` | Hướng dẫn sản phẩm (CAVS Connect › Hỗ trợ, và nút "Hướng dẫn sử dụng" trong trang sản phẩm): ảnh thật từng mặt máy, điểm chạm `hs` (x, y tính theo tỉ lệ ảnh, `v` = mặt máy), thông số, cách kết nối, lỗi thường gặp. Ảnh nằm trong `guides/img/`, đường dẫn ghi trong file là `img/…` |
 
 ## Cách sửa trên GitHub
@@ -54,5 +55,6 @@ Chạy bằng GitHub Pages (Settings › Pages › Deploy from a branch › `mai
 | `web/tool/` | CAVS Tool bản web: đo bằng micro trình duyệt, chống hú, phát tín hiệu, công cụ tính (thêm `?demo` để xem thử không cần micro) |
 | `web/sim/` | Mô phỏng 3D bản web: cùng công thức với app |
 | `web/privacy.html` | Chính sách bảo mật dùng cho CH Play |
+| `web/swguide.js` | Phần hiển thị Hướng dẫn phần mềm vang số, dùng chung cho `web/connect/` và `web/tool/`; nội dung nằm ở `software_guides.json` |
 
 Sản phẩm web: chạy `python3 tools/build_web_products.py ../cavs-audio-tools/assets/data/web_products.json` sau khi cập nhật sản phẩm trong app.
