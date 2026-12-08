@@ -1,4 +1,4 @@
-/* CAVS Connect – bản web: Xây dựng cấu hình dàn karaoke (Sản phẩm › thẻ đầu trang).
+/* CAVS Connect – bản web: tab Cấu hình – xây dựng cấu hình dàn karaoke.
    Combo trong ../../cau_hinh.json (cùng nguồn với app Android); giá lấy từ danh mục sản phẩm.
    Kết quả chỉ mang tính tham khảo. */
 'use strict';
@@ -94,11 +94,10 @@ function results(G) {
 
 R['cau-hinh'] = () => {
   const G = D.cfg;
-  if (!G || !G.sets || !G.items) return { title: 'Cấu hình dàn karaoke', tab: 'san-pham', html: '<div class="load">Không tải được dữ liệu cấu hình. Kiểm tra mạng rồi mở lại.</div>' };
+  if (!G || !G.sets || !G.items) return { title: 'Cấu hình dàn karaoke', html: '<div class="load">Không tải được dữ liệu cấu hình. Kiểm tra mạng rồi mở lại.</div>' };
   sel = null;
   return {
-    title: 'Cấu hình dàn karaoke', tab: 'san-pham',
-    html: `<div class="card"><h2 style="margin:2px 0 4px">${esc(G.title)}</h2><p class="small mut" style="margin:0">${esc(G.intro || '')}</p>
+    title: 'Cấu hình dàn karaoke',     html: `<div class="card"><h2 style="margin:2px 0 4px">${esc(G.title)}</h2><p class="small mut" style="margin:0">${esc(G.intro || '')}</p>
       <label class="l" for="cfgL">Kích thước phòng</label>
       <div class="cfgdim"><input class="f" id="cfgL" inputmode="decimal" placeholder="Dài (m)" aria-label="Chiều dài phòng (m)" value="${esc(st.L)}"><input class="f" id="cfgW" inputmode="decimal" placeholder="Rộng (m)" aria-label="Chiều rộng phòng (m)" value="${esc(st.W)}"><b id="cfgArea">? m²</b></div>
       <label class="l" for="cfgB">Ngân sách (triệu đồng)</label><input class="f" id="cfgB" inputmode="numeric" placeholder="Ví dụ 40" value="${esc(st.B)}">

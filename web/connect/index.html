@@ -110,9 +110,6 @@ canvas.banner{width:100%;max-width:420px;border-radius:12px;box-shadow:0 6px 20p
 .paper table{width:100%;border-collapse:collapse;margin:10px 0}.paper td,.paper th{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top}
 .paper .r{text-align:right;white-space:nowrap}
 /* Xây dựng cấu hình dàn karaoke (cauhinh.js) */
-.cfgband{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 10px 10px 12px;margin:0 0 12px;text-decoration:none}
-.cfgband .ic{flex:none;width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.14);display:grid;place-items:center}.cfgband .ic svg{width:22px;height:22px}
-.cfgband .tx{flex:1;display:flex;flex-direction:column;line-height:1.35}.cfgband .tx span{font-size:13px;color:#c9d4e5}.cfgband .go{font-size:24px;padding:0 4px}
 .cfgdim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 84px;gap:8px;align-items:center}.cfgdim b{text-align:center;background:var(--bg);border-radius:10px;padding:10px 4px;color:var(--navy)}
 .cfgnote{background:#fff4ec;border:1px solid #ffc9a3;border-radius:14px;padding:12px 14px;margin:0 0 10px;font-size:14px}.cfgnote b{color:var(--org)}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
@@ -138,10 +135,10 @@ canvas.banner{width:100%;max-width:420px;border-radius:12px;box-shadow:0 6px 20p
 <main id="main"><div class="load">Đang tải…</div></main>
 <nav class="tabs" id="tabs">
   <a href="#san-pham" data-t="san-pham"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Sản phẩm</a>
-  <a href="#dai-ly" data-t="dai-ly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Đại lý</a>
+  <a href="#cau-hinh" data-t="cau-hinh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Cấu hình</a>
   <a href="#quet" data-t="quet" class="scan"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg></span>Quét QR</a>
-  <a href="#ho-tro" data-t="ho-tro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.5V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>Hỗ trợ</a>
-  <a href="#bao-hanh" data-t="bao-hanh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Bảo hành</a>
+  <a href="#dai-ly" data-t="dai-ly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Đại lý</a>
+  <a href="#ho-tro" data-t="ho-tro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Hỗ trợ</a>
   <a href="#lien-he" data-t="lien-he"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/></svg>Liên hệ</a>
 </nav>
 <div class="modal" id="modal"><div class="box" id="mbox"></div></div>

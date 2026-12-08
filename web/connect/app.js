@@ -76,7 +76,7 @@ const R = C.routes = {};
 let current = '';
 C.go = h => { location.hash = h; };
 C.back = () => { if (history.length > 1 && current && !TABS.includes(current)) history.back(); else C.go('san-pham'); };
-const TABS = ['san-pham', 'dai-ly', 'quet', 'ho-tro', 'bao-hanh', 'lien-he'];
+const TABS = ['san-pham', 'cau-hinh', 'quet', 'dai-ly', 'ho-tro', 'bao-hanh', 'lien-he'];
 $('#back').onclick = () => C.back();
 async function render() {
   await C.ready;
@@ -118,14 +118,13 @@ R['san-pham'] = () => {
   return {
     title: 'Sản phẩm CAVS',
     act: '<a class="act" href="#cong-trinh">Công trình</a>',
-    html: `<a class="cfgband" id="cfgb" href="#cau-hinh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span class="tx"><b>Xây dựng cấu hình dàn karaoke</b><span>Nhập phòng và ngân sách, xem 3 phương án kèm giá</span></span><span class="go">›</span></a>
-      ${nw.length ? `<div class="newband" id="nb"><h3>SẢN PHẨM MỚI</h3><div class="hrow">${nw.map(C.card).join('')}</div></div>` : ''}
+    html: `${nw.length ? `<div class="newband" id="nb"><h3>SẢN PHẨM MỚI</h3><div class="hrow">${nw.map(C.card).join('')}</div></div>` : ''}
       <input class="search" id="q" type="search" placeholder="Tìm model, ví dụ QX4.16" value="${esc(q)}" autocomplete="off">
       <div class="chips" id="lines">${LINES.map(([k, v]) => `<button class="chip ${k === line ? 'on' : ''}" data-l="${k}">${v}</button>`).join('')}</div>
       <div id="plist">${productList()}</div>
       <p class="tiny mut">Nội dung theo cavsaudio.vn. Giá là giá bán lẻ niêm yết; sản phẩm chưa có giá hiện "Liên hệ".</p>`,
     after() {
-      const upd = () => { $('#plist').innerHTML = productList(); const nb = $('#nb'); if (nb) nb.style.display = q.trim() || line !== 'all' ? 'none' : ''; $('#cfgb').style.display = q.trim() ? 'none' : ''; };
+      const upd = () => { $('#plist').innerHTML = productList(); const nb = $('#nb'); if (nb) nb.style.display = q.trim() || line !== 'all' ? 'none' : ''; };
       $('#q').oninput = e => { q = e.target.value; upd(); };
       $('#lines').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; line = b.dataset.l; document.querySelectorAll('#lines .chip').forEach(c => c.classList.toggle('on', c === b)); upd(); };
       upd();
@@ -179,14 +178,16 @@ R['dai-ly'] = () => ({
 });
 
 /* ---------- Hỗ trợ ---------- */
+/* Tab "Hỗ trợ" gộp Bảo hành (trên) + Hỗ trợ (dưới). #bao-hanh mở cùng trang. */
 R['ho-tro'] = () => {
   const F = D.faq || { groups: [], safety: [] };
   return {
-    title: 'Hỗ trợ',
-    html: `<a class="card li" href="#hd"><span class="ic">◎</span><span><b>Hướng dẫn sử dụng sản phẩm</b><br><span class="small mut">Chọn máy, chạm vào từng bộ phận trên ảnh thật</span></span><span class="go">›</span></a>
+    title: 'Hỗ trợ & bảo hành', tab: 'ho-tro',
+    html: `<h3 style="margin-top:2px">Bảo hành</h3>${warrantyHtml()}
+      <h3>Hỗ trợ</h3><a class="card li" href="#hd"><span class="ic">◎</span><span><b>Hướng dẫn sử dụng sản phẩm</b><br><span class="small mut">Chọn máy, chạm vào từng bộ phận trên ảnh thật</span></span><span class="go">›</span></a>
       <h3>Lỗi thường gặp</h3><p class="small mut">${esc(F.intro || 'Chọn một nhóm lỗi')}</p>
       ${F.groups.map((g, i) => `<a class="card li" href="#loi-${i}"><span class="ic">${i + 1}</span><span><b>${esc(g.title)}</b><br><span class="small mut">${g.items.length} lỗi</span></span><span class="go">›</span></a>`).join('')}
-      <a class="btn full" href="#yeu-cau" style="margin-top:6px">Gửi yêu cầu hỗ trợ</a>
+      <a class="btn full" href="#yeu-cau" style="margin-top:6px">Gửi yêu cầu bảo hành / hỗ trợ</a>
       <h3>Học kỹ thuật</h3>
       <a class="card li" href="#hoc"><span class="ic">▶</span><span><b>Hiểu âm thanh</b><br><span class="small mut">Series video 3D – mỗi tập 1 phút</span></span><span class="go">›</span></a>`,
   };
@@ -294,19 +295,16 @@ R['hd-'] = id => {
 };
 
 /* ---------- Bảo hành ---------- */
-R['bao-hanh'] = () => {
+function warrantyHtml() {
   const I = D.info || {};
-  return {
-    title: 'Bảo hành',
-    html: `<div class="card" style="background:var(--navy);color:#fff;border:0"><b style="font-size:18px">Tra cứu · Kích hoạt · Yêu cầu bảo hành</b>
+  return `<div class="card" style="background:var(--navy);color:#fff;border:0"><b style="font-size:18px">Tra cứu · Kích hoạt · Yêu cầu bảo hành</b>
         <div class="row" style="margin-top:12px"><a class="btn" style="background:#fff;color:var(--navy)" href="${esc(I.warrantyUrl || 'https://baohanh.nhathoang.vn/')}" target="_blank" rel="noopener">Mở trang bảo hành</a><a class="btn" style="background:#ffffff22" href="#quet">Quét mã QR trên sản phẩm</a></div></div>
       <div class="card"><h3 style="margin-top:0">Kích hoạt bảo hành</h3><ol class="small" style="padding-left:20px;margin:0">${(I.activation || []).map(a => `<li>${esc(a)}</li>`).join('')}</ol>
         <p class="small mut">Tem bảo hành cũng là tem xác thực hàng chính hãng CAVS.</p></div>
       <div class="card"><h3 style="margin-top:0">Thời hạn bảo hành</h3><table style="width:100%;border-collapse:collapse">${(I.terms || []).map(t => `<tr><td style="padding:8px 0;border-bottom:1px solid var(--line)">${esc(t[0])}</td><td style="text-align:right;font-weight:700;white-space:nowrap;border-bottom:1px solid var(--line)">${esc(t[1])}</td></tr>`).join('')}</table></div>
-      <div class="card small mut">${esc(I.support || '')}</div>
-      <a class="btn full" href="#yeu-cau">Gửi yêu cầu bảo hành / hỗ trợ</a>`,
-  };
-};
+      <div class="card small mut">${esc(I.support || '')}</div>`;
+}
+R['bao-hanh'] = () => R['ho-tro']();
 
 /* ---------- Liên hệ ---------- */
 R['lien-he'] = () => {
