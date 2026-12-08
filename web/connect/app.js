@@ -42,7 +42,7 @@ C.ICON = {
 const D = C.D = {};
 async function j(u) { try { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw 0; return await r.json(); } catch (_) { return null; } }
 C.ready = (async () => {
-  const files = { products: '../data/products.json', dealers: '../../dealers.json', faq: '../../faq.json', info: '../../info.json', series: '../../series.json', projects: '../../projects.json', albums: '../../albums.json', guides: '../../guides.json', software: '../../software.json', kit: '../../dealer_kit.json', keys: '../../dealer_keys.json', room: '../../room_guide.json', files: '../../dealer_files.json', presets: '../../presets.json' };
+  const files = { products: '../data/products.json', cfg: '../../cau_hinh.json', dealers: '../../dealers.json', faq: '../../faq.json', info: '../../info.json', series: '../../series.json', projects: '../../projects.json', albums: '../../albums.json', guides: '../../guides.json', software: '../../software.json', kit: '../../dealer_kit.json', keys: '../../dealer_keys.json', room: '../../room_guide.json', files: '../../dealer_files.json', presets: '../../presets.json' };
   const vals = await Promise.all(Object.values(files).map(j));
   Object.keys(files).forEach((k, i) => D[k] = vals[i]);
   D.products = D.products || [];
@@ -118,13 +118,14 @@ R['san-pham'] = () => {
   return {
     title: 'Sản phẩm CAVS',
     act: '<a class="act" href="#cong-trinh">Công trình</a>',
-    html: `${nw.length ? `<div class="newband" id="nb"><h3>SẢN PHẨM MỚI</h3><div class="hrow">${nw.map(C.card).join('')}</div></div>` : ''}
+    html: `<a class="cfgband" id="cfgb" href="#cau-hinh"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span class="tx"><b>Xây dựng cấu hình dàn karaoke</b><span>Nhập phòng và ngân sách, xem 3 phương án kèm giá</span></span><span class="go">›</span></a>
+      ${nw.length ? `<div class="newband" id="nb"><h3>SẢN PHẨM MỚI</h3><div class="hrow">${nw.map(C.card).join('')}</div></div>` : ''}
       <input class="search" id="q" type="search" placeholder="Tìm model, ví dụ QX4.16" value="${esc(q)}" autocomplete="off">
       <div class="chips" id="lines">${LINES.map(([k, v]) => `<button class="chip ${k === line ? 'on' : ''}" data-l="${k}">${v}</button>`).join('')}</div>
       <div id="plist">${productList()}</div>
       <p class="tiny mut">Nội dung theo cavsaudio.vn. Giá là giá bán lẻ niêm yết; sản phẩm chưa có giá hiện "Liên hệ".</p>`,
     after() {
-      const upd = () => { $('#plist').innerHTML = productList(); const nb = $('#nb'); if (nb) nb.style.display = q.trim() || line !== 'all' ? 'none' : ''; };
+      const upd = () => { $('#plist').innerHTML = productList(); const nb = $('#nb'); if (nb) nb.style.display = q.trim() || line !== 'all' ? 'none' : ''; $('#cfgb').style.display = q.trim() ? 'none' : ''; };
       $('#q').oninput = e => { q = e.target.value; upd(); };
       $('#lines').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) return; line = b.dataset.l; document.querySelectorAll('#lines .chip').forEach(c => c.classList.toggle('on', c === b)); upd(); };
       upd();

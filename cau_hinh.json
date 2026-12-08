@@ -1,0 +1,470 @@
+{
+ "version": 1,
+ "_huong_dan": "Sửa combo trong 'sets' (mã sản phẩm = số ID bài trên cavsaudio.vn, kèm số lượng). Giá lấy tự động từ danh mục sản phẩm. 'items' ghi vai trò, thông số ngắn, đơn vị, công suất loa w, công suất main m, mức main khuyến nghị rec, diện tích phòng tối đa room.",
+ "title": "Xây dựng cấu hình dàn karaoke",
+ "intro": "Nhập phòng, ngân sách và nhu cầu. CAVS gợi ý 3 phương án kèm giá bán lẻ.",
+ "note": "Cấu hình chỉ mang tính tham khảo. Âm thanh thực tế còn phụ thuộc không gian phòng: tường, trần, kính, đồ đạc, cách âm và vị trí đặt loa. Nên nhờ đại lý CAVS khảo sát và cân chỉnh khi lắp đặt.",
+ "extra": "Chưa gồm dây tín hiệu, dây loa, chân hoặc giá treo loa và công lắp đặt.",
+ "levels": [
+  "Tiết kiệm",
+  "Tiêu chuẩn",
+  "Cao cấp"
+ ],
+ "budgets": [
+  30,
+  45,
+  60,
+  80
+ ],
+ "uses": [
+  {
+   "id": "k",
+   "label": "Chỉ hát karaoke",
+   "sets": "karaoke"
+  },
+  {
+   "id": "phim",
+   "label": "Karaoke + xem phim",
+   "sets": "karaoke",
+   "addSub": true
+  },
+  {
+   "id": "h",
+   "label": "Nghe nhạc + karaoke",
+   "sets": "hifi"
+  }
+ ],
+ "items": {
+  "8224": {
+   "role": "Loa full",
+   "name": "CAVS FP10",
+   "spec": "Bass 25 cm (10 inch), 300W",
+   "unit": "đôi",
+   "w": 300,
+   "rec": [
+    450,
+    600
+   ],
+   "room": 20
+  },
+  "10463": {
+   "role": "Loa full",
+   "name": "CAVS FP12",
+   "spec": "Bass 30 cm (12 inch), 400W",
+   "unit": "đôi",
+   "w": 400,
+   "rec": [
+    600,
+    800
+   ],
+   "room": 30
+  },
+  "10107": {
+   "role": "Loa full",
+   "name": "CAVS Y12 Pro",
+   "spec": "Bass 30 cm (12 inch), 500W",
+   "unit": "đôi",
+   "w": 500,
+   "rec": [
+    750,
+    1000
+   ],
+   "room": 30
+  },
+  "6888": {
+   "role": "Loa full",
+   "name": "CAVS HP15",
+   "spec": "Bass 40 cm (15 inch), 700W",
+   "unit": "đôi",
+   "w": 700,
+   "rec": [
+    700,
+    1100
+   ],
+   "room": 40
+  },
+  "10924": {
+   "role": "Loa Hi-Fi",
+   "name": "CAVS TP208 / TL208",
+   "spec": "Màu trắng (TP208) hoặc vân gỗ (TL208), 400W",
+   "unit": "đôi",
+   "w": 400,
+   "rec": [
+    600,
+    1000
+   ],
+   "room": 40
+  },
+  "9917": {
+   "role": "Loa Hi-Fi",
+   "name": "CAVS TL320",
+   "spec": "3 đường tiếng, 500W",
+   "unit": "đôi",
+   "w": 500,
+   "rec": [
+    750,
+    1000
+   ]
+  },
+  "10509": {
+   "role": "Sub điện",
+   "name": "CAVS VS115",
+   "spec": "Bass 40 cm (15 inch), 400W",
+   "unit": "chiếc",
+   "sub": true
+  },
+  "10139": {
+   "role": "Sub điện",
+   "name": "CAVS TLS12PRO",
+   "spec": "Bass 30 cm (12 inch), 300W",
+   "unit": "chiếc",
+   "sub": true
+  },
+  "11048": {
+   "role": "Sub điện",
+   "name": "CAVS TJ112",
+   "spec": "Sub Hi-Fi bass 30 cm (12 inch), 300W",
+   "unit": "chiếc",
+   "sub": true
+  },
+  "10469": {
+   "role": "Vang số",
+   "name": "CAVS X400 Grand",
+   "spec": "Dễ hát, chống hú, cổng quang nối TV (có thể thay vang cơ K4000, K5000)",
+   "unit": "chiếc",
+   "tv": "cổng quang (Optical) của vang"
+  },
+  "10632": {
+   "role": "Vang số",
+   "name": "CAVS X600 Grand",
+   "spec": "EQ micro 20 băng, 10 đường ra, cổng quang nối TV",
+   "unit": "chiếc",
+   "tv": "cổng quang (Optical) của vang"
+  },
+  "8448": {
+   "role": "Ampli 3 trong 1",
+   "name": "CAVS AF38",
+   "spec": "800W × 2 kênh, kèm 2 micro UHF, HDMI ARC",
+   "unit": "chiếc",
+   "m": 800,
+   "mic": true,
+   "tv": "HDMI ARC hoặc cổng quang của ampli"
+  },
+  "10967": {
+   "role": "Ampli 3 trong 1",
+   "name": "CAVS AD35",
+   "spec": "600W × 2 kênh, kèm micro không dây, HDMI ARC",
+   "unit": "chiếc",
+   "m": 600,
+   "mic": true,
+   "tv": "HDMI ARC hoặc cổng quang của ampli"
+  },
+  "10041": {
+   "role": "Main công suất",
+   "name": "CAVS DG2600PRO",
+   "spec": "600W × 2 kênh, Class H",
+   "unit": "chiếc",
+   "m": 600
+  },
+  "10056": {
+   "role": "Main công suất",
+   "name": "CAVS DG2700 Pro",
+   "spec": "700W × 2 kênh, Class H (có thể thay DK2.9)",
+   "unit": "chiếc",
+   "m": 700
+  },
+  "10134": {
+   "role": "Main công suất",
+   "name": "CAVS DK2.9",
+   "spec": "900W × 2 kênh, Class H",
+   "unit": "chiếc",
+   "m": 900
+  },
+  "8174": {
+   "role": "Micro không dây",
+   "name": "CAVS T4i",
+   "spec": "UHF 200 kênh, tự dò sóng",
+   "unit": "bộ"
+  },
+  "9731": {
+   "role": "Micro không dây",
+   "name": "CAVS S5",
+   "spec": "UHF 200 kênh, đồng bộ hồng ngoại",
+   "unit": "bộ"
+  },
+  "9270": {
+   "role": "Micro không dây",
+   "name": "CAVS S6",
+   "spec": "True Diversity, tiếng chi tiết",
+   "unit": "bộ"
+  },
+  "9632": {
+   "role": "Quản lý nguồn",
+   "name": "CAVS C400",
+   "spec": "Bật tắt tuần tự, 9 ổ cắm, 30A",
+   "unit": "chiếc",
+   "pw": true
+  }
+ },
+ "sets": {
+  "karaoke": [
+   {
+    "max": 20,
+    "title": "Phòng đến 20 m²",
+    "movieSub": "10139",
+    "options": [
+     [
+      [
+       "8224",
+       1
+      ],
+      [
+       "10041",
+       1
+      ],
+      [
+       "10469",
+       1
+      ],
+      [
+       "8174",
+       1
+      ]
+     ],
+     [
+      [
+       "10463",
+       1
+      ],
+      [
+       "10056",
+       1
+      ],
+      [
+       "10632",
+       1
+      ],
+      [
+       "9731",
+       1
+      ]
+     ],
+     [
+      [
+       "10107",
+       1
+      ],
+      [
+       "10134",
+       1
+      ],
+      [
+       "10632",
+       1
+      ],
+      [
+       "9270",
+       1
+      ],
+      [
+       "9632",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "max": 30,
+    "title": "Phòng 20–30 m²",
+    "movieSub": "10509",
+    "options": [
+     [
+      [
+       "10463",
+       1
+      ],
+      [
+       "10056",
+       1
+      ],
+      [
+       "10469",
+       1
+      ],
+      [
+       "8174",
+       1
+      ]
+     ],
+     [
+      [
+       "10107",
+       1
+      ],
+      [
+       "10134",
+       1
+      ],
+      [
+       "10632",
+       1
+      ],
+      [
+       "9731",
+       1
+      ]
+     ],
+     [
+      [
+       "10107",
+       1
+      ],
+      [
+       "10134",
+       1
+      ],
+      [
+       "10632",
+       1
+      ],
+      [
+       "9270",
+       1
+      ],
+      [
+       "10509",
+       1
+      ],
+      [
+       "9632",
+       1
+      ]
+     ]
+    ]
+   },
+   {
+    "max": 40,
+    "title": "Phòng 30–40 m²",
+    "movieSub": "10509",
+    "options": [
+     [
+      [
+       "6888",
+       1
+      ],
+      [
+       "10134",
+       1
+      ],
+      [
+       "10469",
+       1
+      ],
+      [
+       "8174",
+       1
+      ]
+     ],
+     [
+      [
+       "6888",
+       1
+      ],
+      [
+       "10134",
+       1
+      ],
+      [
+       "10632",
+       1
+      ],
+      [
+       "9731",
+       1
+      ],
+      [
+       "10509",
+       1
+      ],
+      [
+       "9632",
+       1
+      ]
+     ],
+     [
+      [
+       "6888",
+       1
+      ],
+      [
+       "10134",
+       1
+      ],
+      [
+       "10632",
+       1
+      ],
+      [
+       "9270",
+       1
+      ],
+      [
+       "10509",
+       2
+      ],
+      [
+       "9632",
+       1
+      ]
+     ]
+    ]
+   }
+  ],
+  "hifi": [
+   {
+    "max": 40,
+    "title": "Phòng đến 40 m²",
+    "options": [
+     [
+      [
+       "10924",
+       1
+      ],
+      [
+       "10967",
+       1
+      ]
+     ],
+     [
+      [
+       "10924",
+       1
+      ],
+      [
+       "8448",
+       1
+      ],
+      [
+       "11048",
+       1
+      ]
+     ],
+     [
+      [
+       "9917",
+       1
+      ],
+      [
+       "8448",
+       1
+      ],
+      [
+       "10139",
+       1
+      ]
+     ]
+    ]
+   }
+  ]
+ }
+}

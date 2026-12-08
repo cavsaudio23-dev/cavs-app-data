@@ -109,6 +109,23 @@ canvas.banner{width:100%;max-width:420px;border-radius:12px;box-shadow:0 6px 20p
 .paper{background:#fff;color:#111;font-size:13.5px;max-width:800px;margin:0 auto}
 .paper table{width:100%;border-collapse:collapse;margin:10px 0}.paper td,.paper th{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top}
 .paper .r{text-align:right;white-space:nowrap}
+/* Xây dựng cấu hình dàn karaoke (cauhinh.js) */
+.cfgband{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 10px 10px 12px;margin:0 0 12px;text-decoration:none}
+.cfgband .ic{flex:none;width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.14);display:grid;place-items:center}.cfgband .ic svg{width:22px;height:22px}
+.cfgband .tx{flex:1;display:flex;flex-direction:column;line-height:1.35}.cfgband .tx span{font-size:13px;color:#c9d4e5}.cfgband .go{font-size:24px;padding:0 4px}
+.cfgdim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 84px;gap:8px;align-items:center}.cfgdim b{text-align:center;background:var(--bg);border-radius:10px;padding:10px 4px;color:var(--navy)}
+.cfgnote{background:#fff4ec;border:1px solid #ffc9a3;border-radius:14px;padding:12px 14px;margin:0 0 10px;font-size:14px}.cfgnote b{color:var(--org)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.opt{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-height:96px;font:inherit;color:inherit}
+.opt.on{border-color:var(--navy);background:#eef3fb;box-shadow:0 0 0 1px var(--navy) inset}
+.opt .n{font-weight:700;font-size:14.5px}.opt .t{font-weight:800;font-size:clamp(15px,4.4vw,19px);color:var(--navy);white-space:nowrap}
+.bd{font-size:12.5px;font-weight:600;border-radius:6px;padding:1px 6px;align-self:flex-start;margin-top:auto}.bd.ok{background:#e3f3ea;color:var(--ok)}.bd.ov{background:#fbe7e5;color:var(--red)}.bd.na{background:var(--line);color:var(--mut)}
+.cit{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.cit .ph{width:72px;height:50px;background:#fff;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;overflow:hidden}.cit .ph img{max-width:100%;max-height:100%;object-fit:contain}
+.cit .r{font-size:12.5px;color:var(--mut);font-weight:600}.cit .pr{text-align:right;font-weight:700;font-size:14.5px;white-space:nowrap}
+.ctot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:2px solid var(--navy);padding-top:10px;margin-top:4px}.ctot b{font-size:clamp(20px,6vw,23px);color:var(--navy);white-space:nowrap}
+.why{margin:0;padding:0;list-style:none;font-size:14px}.why li{display:flex;gap:8px;padding:3px 0}.why li::before{content:"✓";color:var(--ok);font-weight:800}
+.cfgsim{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start}.cfgsim .ic{width:48px;height:48px;border-radius:13px;background:#1c1c1e;display:grid;place-items:center}.cfgsim .ic svg{width:26px;height:26px}
 </style>
 </head>
 <body>
@@ -133,5 +150,6 @@ canvas.banner{width:100%;max-width:420px;border-radius:12px;box-shadow:0 6px 20p
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="app.js"></script>
 <script src="dealer.js"></script>
+<script src="cauhinh.js"></script>
 </body>
 </html>
