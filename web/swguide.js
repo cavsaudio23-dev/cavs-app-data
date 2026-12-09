@@ -43,6 +43,10 @@ details.swg summary .n{color:var(--mut);font-weight:500;font-size:12.5px;white-s
   /** Tìm hướng dẫn theo tên model trong software.json, vd "CAVS X600". */
   const forModel = name => { const n = norm(name); return guides().find(g => (g.match || []).some(t => n.includes(norm(t)))); };
   const count = g => g.sections.reduce((a, s) => a + (s.feats ? s.feats.length : 0), 0);
+  /** Model đã có trang chạm ảnh phần mềm thật (web/chamanh). */
+  const TOUCH = ['X600', 'X900', 'X500', 'Z1000', 'G4', 'MP800', 'AF38', 'FX480'];
+  const touchUrl = new URL('chamanh/', src || location.href).href;
+  const touchOf = g => TOUCH.find(t => (g.match || [g.model]).some(m => norm(m).includes(t)));
 
   const sec = (s, open) => {
     const n = s.feats && s.feats.length;
@@ -59,6 +63,7 @@ details.swg summary .n{color:var(--mut);font-weight:500;font-size:12.5px;white-s
   const list = (row, prefix) => {
     if (!data) return '<div class="swg-none">Đang tải hướng dẫn… Nếu chờ lâu, kiểm tra mạng rồi mở lại.</div>';
     return `<p class="small mut">${esc(data.intro || '')}</p>`
+      + row(touchUrl, '☝', 'Chạm ảnh phần mềm thật', TOUCH.join(' · ') + ': chạm từng ô trên màn hình thật để xem giải thích, khoảng chỉnh')
       + row(`#${prefix}chung`, '✓', 'Quy tắc chung', 'Chuẩn bị, cách chỉnh EQ, các từ hay gặp, việc cần làm sau khi chỉnh')
       + guides().map(g => row(`#${prefix}${g.id}`, (g.match && g.match[0]) || g.model, g.model, `${g.kind} · ${g.conn} · ${count(g)} tính năng`)).join('');
   };
@@ -73,6 +78,7 @@ details.swg summary .n{color:var(--mut);font-weight:500;font-size:12.5px;white-s
     return {
       title: `Phần mềm ${g.model}`,
       html: `<div class="card swg-meta"><b>${esc(g.model)}</b> <span class="pill">${esc(g.kind)}</span>${meta.map(m => `<div><i>${m[0]}</i><span>${esc(m[1])}</span></div>`).join('')}</div>`
+        + (touchOf(g) ? `<p><a class="btn" href="${esc(touchUrl + '#' + touchOf(g).toLowerCase())}">☝ Chạm ảnh phần mềm thật</a></p>` : '')
         + (g.intro ? `<p class="small mut">${esc(g.intro)}</p>` : '')
         + `<input class="swg-q" id="swgq" type="search" placeholder="Tìm tính năng, ví dụ: chống hú, delay, limiter" autocomplete="off">`
         + g.sections.map((s, i) => sec(s, i === 0)).join('')

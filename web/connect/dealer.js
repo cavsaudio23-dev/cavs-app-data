@@ -1,5 +1,5 @@
 /* CAVS Connect – bản web. Khu vực đại lý: mở khóa bằng mã, báo giá, gợi ý cấu hình, ảnh quảng cáo,
-   QR cửa hàng, tài liệu bán hàng, preset & tài liệu, đặt hàng, bảo hành điện tử.
+   QR cửa hàng, ấn phẩm cửa hàng, tài liệu bán hàng, preset & tài liệu, nhân viên phụ trách, đặt hàng, bảo hành điện tử.
    Không có máy chủ: dữ liệu riêng lưu trong trình duyệt của máy đang dùng (như app lưu trên điện thoại). */
 'use strict';
 {
@@ -82,6 +82,16 @@ function unlockPage() {
     },
   };
 }
+/* Nhân viên kinh doanh phụ trách đại lý: dealer_keys.json › kd (mã ghi ở từng đại lý); chưa gán thì hiện số chung kd_chung. */
+const kdOf = () => { const u = unlocked(); const k = u && (D.keys?.keys || []).find(x => x.id === u.id); const st = k && k.kd && (D.keys.kd || {})[k.kd]; return st && C.tel(st.phone).length >= 9 ? st : null; };
+const kdZalo = st => 'https://zalo.me/' + C.tel(st.zalo || st.phone).replace(/^\+84/, '0');
+const kdCard = () => {
+  const st = kdOf(), list = st ? [st] : (D.keys?.kd_chung || []).filter(h => C.tel(h.phone).length >= 9); if (!list.length) return '';
+  return `<div class="card"><div class="tiny mut" style="font-weight:800;letter-spacing:.5px">${st ? 'NHÂN VIÊN PHỤ TRÁCH' : 'PHÒNG KINH DOANH CAVS'}</div>${list.map(h => `<div style="margin-top:8px"><b>${esc(h.name)}</b><br><span class="small mut">${esc([h.role, h.phone].filter(Boolean).join(' · '))}</span>
+    <div class="row" style="margin-top:8px"><a class="btn sm" href="tel:${esc(C.tel(h.phone))}">Gọi</a><a class="btn sm alt" href="${esc(kdZalo(h))}" target="_blank" rel="noopener">Zalo</a></div></div>`).join('')}
+    ${st ? '<div class="tiny mut" style="margin-top:8px">Đặt hàng, hỏi giá, công nợ, bảo hành: liên hệ trực tiếp nhân viên này.</div>' : ''}</div>`;
+};
+const soon = (icon, title, sub) => `<a class="card li" href="#dl" data-soon="${esc(title)}"><span class="ic">${icon}</span><span class="grow"><b>${title}</b> <span class="pill o">Sắp ra mắt</span><br><span class="small mut">${sub}</span></span><span class="go">›</span></a>`;
 const tile = (href, icon, title, sub, badge) => `<a class="card li" href="${href}"><span class="ic">${icon}</span><span class="grow"><b>${title}</b>${badge ? ` <span class="pill o">${badge}</span>` : ''}<br><span class="small mut">${sub}</span></span><span class="go">›</span></a>`;
 R['dl'] = guard(() => {
   const u = unlocked(), s = shop(), qs = store.get('quotes', []), os = store.get('orders', []), ws = store.get('warranty', []);
@@ -89,6 +99,7 @@ R['dl'] = guard(() => {
     title: 'Khu vực đại lý', tab: 'dai-ly',
     html: `<div class="card" style="background:var(--navy);color:#fff;border:0"><div class="tiny" style="opacity:.8">Mã đại lý ${esc(u.id)}${u.exp ? ' · hiệu lực đến ' + C.dmy(u.exp) : ''}</div><b style="font-size:18px">${esc(s.name || u.name)}</b>
         <div><a href="#dl-shop" style="color:#fff;font-size:14px">${s.phone ? esc(s.phone) + ' · ' : ''}Sửa thông tin cửa hàng</a></div></div>
+      ${kdCard()}
       <h3>Bán hàng</h3>
       ${tile('#dl-bg', '₫', 'Tạo báo giá', 'Thiết bị, chiết khấu, lắp đặt, phụ kiện, chi phí khác', qs.length ? qs.length + ' báo giá' : '')}
       ${tile('#dl-gy', '✦', 'Gợi ý cấu hình', 'Theo nhu cầu và diện tích phòng')}
@@ -96,13 +107,20 @@ R['dl'] = guard(() => {
       ${tile('#dl-qr', '⌗', 'Mã QR cửa hàng', 'In dán tại quầy, khách quét là liên hệ')}
       ${tile('#dl-kit', '❐', 'Tài liệu bán hàng', 'Ảnh thật, mô tả, caption mẫu')}
       ${tile('#dl-file', '⇩', 'Preset & tài liệu', 'Preset vang số, catalogue, hướng dẫn, CQ')}
+      ${tile('#dl-ap', '✎', 'Ấn phẩm cửa hàng', 'Ảnh bìa Facebook, poster đại lý, thiệp chúc mừng: tự điền thông tin cửa hàng')}
+      ${soon('％', 'Bảng giá & chiết khấu', 'Giá nhập, chiết khấu theo hạng đại lý')}
       <h3>Với CAVS</h3>
-      ${tile('#dl-dh', '⇢', 'Đặt hàng', 'Gửi đơn cho phòng kinh doanh', os.length ? os.length + ' đơn' : '')}
+      ${tile('#dl-dh', '⇢', 'Đặt hàng', 'Gửi đơn cho nhân viên phụ trách, chờ xác nhận', os.length ? os.length + ' đơn' : '')}
       ${tile('#dl-bh', '✓', 'Bảo hành điện tử', 'Kích hoạt khi bán, sổ bảo hành khách', ws.length ? ws.length + ' máy' : '')}
+      ${soon('☑', 'Trạng thái đơn hàng', 'Đã duyệt, đang giao, đã giao xong')}
+      ${soon('⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa')}
+      ${soon('₫', 'Công nợ', 'Số dư công nợ, hạn thanh toán với CAVS')}
+      ${soon('≡', 'Lịch sử mua hàng', 'Các đơn đã mua từ CAVS, ngày giao, giá trị')}
       <div class="warn">Báo giá, đơn hàng, sổ bảo hành lưu trong trình duyệt của máy này. Đổi máy, xóa dữ liệu trình duyệt sẽ mất: xuất hoặc gửi những gì cần giữ.</div>
       <div class="row"><button class="btn alt" id="bk">Sao lưu dữ liệu</button><button class="btn alt" id="rs">Khôi phục</button><button class="btn red" id="out">Thoát khu vực đại lý</button></div>
       <input type="file" id="rsf" accept=".json,application/json" hidden>`,
     after() {
+      document.querySelectorAll('[data-soon]').forEach(el => el.onclick = e => { e.preventDefault(); C.modal(`<h3 style="margin-top:0">${esc(el.dataset.soon)}</h3><p class="small">Tính năng sắp ra mắt: số liệu sẽ lấy trực tiếp từ hệ thống của CAVS và cập nhật tự động. Hiện tại vui lòng liên hệ nhân viên phụ trách.</p><button class="btn full" data-close>Đã hiểu</button>`); });
       $('#out').onclick = () => C.modal(`<h3 style="margin-top:0">Thoát khu vực đại lý?</h3><p class="small">Lần sau cần nhập lại mã. Báo giá, đơn, sổ bảo hành vẫn giữ trên máy.</p><div class="row"><button class="btn alt" data-close>Hủy</button><button class="btn" id="okOut">Thoát</button></div>`) || ($('#okOut').onclick = () => { store.set('dealer', null); C.closeModal(); C.go('dai-ly'); });
       $('#bk').onclick = () => { const data = { shop: shop(), quotes: store.get('quotes', []), orders: store.get('orders', []), warranty: store.get('warranty', []), at: new Date().toISOString() }; C.download(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }), `CAVS-dai-ly-sao-luu-${C.isoDay(new Date())}.json`); };
       $('#rs').onclick = () => $('#rsf').click();
@@ -372,6 +390,67 @@ R['dl-anh-'] = guard(id => {
   };
 });
 
+/* ---------- Ấn phẩm cửa hàng: thông tin cửa hàng tự điền vào ô cố định ---------- */
+const PRINTS = { poster: ['Poster đại lý chính hãng', 1080, 1440], cover: ['Ảnh bìa Facebook', 1640, 624], tet: ['Thiệp chúc mừng năm mới', 1080, 1080] };
+R['dl-ap'] = guard(() => {
+  const st = Object.assign({ kind: 'poster', bg: 'navy', qr: true }, store.get('prints', {}));
+  const F = (w, px) => `${w} ${px}px "Be Vietnam Pro",sans-serif`;
+  const fit = (x, t, w) => { let r = String(t); while (r.length > 4 && x.measureText(r).width > w) r = r.slice(0, -2); return r === String(t) ? r : r.trimEnd() + '…'; };
+  function shopBox(x, s, bx, by, bw, bh) {
+    x.save(); x.fillStyle = st.bg === 'white' ? '#13294b' : '#ffffff'; x.globalAlpha = st.bg === 'white' ? 1 : .12; x.beginPath(); x.roundRect(bx, by, bw, bh, 28); x.fill(); x.restore();
+    const qt = shopQrText(s), q = st.qr && qt ? bh - 40 : 0, tw = bw - 72 - (q ? q + 24 : 0);
+    x.textAlign = 'left'; x.fillStyle = '#fff';
+    x.font = F(800, 46); x.fillText(fit(x, s.name || 'Tên cửa hàng', tw), bx + 36, by + bh / 2 - 34);
+    x.fillStyle = '#ffb27d'; x.font = F(800, 42); if (s.phone) x.fillText('☎ ' + s.phone, bx + 36, by + bh / 2 + 22);
+    x.fillStyle = '#fff'; x.globalAlpha = .85; x.font = F(400, 28); if (s.address) x.fillText(fit(x, s.address, tw), bx + 36, by + bh / 2 + 68); x.globalAlpha = 1;
+    if (q) x.drawImage(qrCanvas(qt, q), bx + bw - q - 20, by + 20);
+  }
+  async function paint() {
+    const [, W, H] = PRINTS[st.kind], [c1, c2, ink] = BGS[st.bg], s = shop(), cv = $('#apc');
+    cv.width = W; cv.height = H; const x = cv.getContext('2d');
+    const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, c1); gr.addColorStop(1, c2); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    let lg = null; try { lg = await loadImg(st.bg === 'white' ? '../assets/cavs-logo-black.png' : '../assets/cavs-logo-white.png'); } catch (_) {}
+    const logo = (lx, ly, lh) => lg && x.drawImage(lg, lx, ly, lg.width * lh / lg.height, lh);
+    const check = (t, y) => { x.fillStyle = '#f26b1d'; x.font = F(800, 40); x.fillText('✓', 60, y); x.fillStyle = ink; x.font = F(600, 40); x.fillText(t, 116, y); };
+    x.textAlign = 'left';
+    if (st.kind === 'poster') {
+      logo(60, 64, 120);
+      x.fillStyle = '#f26b1d'; x.font = F(800, 48); x.fillText('ĐẠI LÝ CHÍNH HÃNG', 60, 560);
+      x.fillStyle = ink; x.font = F(800, 116); x.fillText('Âm thanh CAVS', 60, 690);
+      HEADS.slice(0, 3).forEach((t, i) => check(t, 810 + i * 66));
+      shopBox(x, s, 60, H - 290, W - 120, 230);
+    } else if (st.kind === 'cover') {
+      logo(60, 50, 84);
+      x.fillStyle = '#f26b1d'; x.font = F(800, 36); x.fillText('ĐẠI LÝ CHÍNH HÃNG', 60, 400);
+      x.fillStyle = ink; x.font = F(800, 92); x.fillText('Âm thanh CAVS', 60, 494);
+      x.globalAlpha = .85; x.font = F(500, 32); x.fillText(HEADS[0] + ' · ' + HEADS[1], 60, 552); x.globalAlpha = 1;
+      shopBox(x, s, W - 780, H - 280, 720, 220);
+    } else {
+      logo(60, 60, 96);
+      x.textAlign = 'center'; x.fillStyle = '#f26b1d'; x.font = F(800, 52); x.fillText('C H Ú C   M Ừ N G', W / 2, 400);
+      x.fillStyle = ink; x.font = F(800, 124); x.fillText('NĂM MỚI 2027', W / 2, 530);
+      x.globalAlpha = .88; x.font = F(500, 36); x.fillText('Cảm ơn quý khách đã tin dùng âm thanh CAVS.', W / 2, 620); x.fillText('Chúc một năm an khang, thịnh vượng!', W / 2, 672); x.globalAlpha = 1;
+      shopBox(x, s, 60, H - 280, W - 120, 220);
+    }
+  }
+  const seg = (k, opts) => `<div class="chips" style="flex-wrap:wrap" data-seg="${k}">${opts.map(([v, l]) => `<button class="chip ${st[k] === v ? 'on' : ''}" data-v="${v}">${esc(l)}</button>`).join('')}</div>`;
+  return {
+    title: 'Ấn phẩm cửa hàng', tab: 'dai-ly',
+    html: `${needShop('điền vào ấn phẩm')}<p class="small mut">Thông tin cửa hàng tự điền vào ô cố định trên ấn phẩm. <a href="#dl-shop">Sửa thông tin cửa hàng</a></p><canvas class="banner" id="apc"></canvas>
+      <div class="row" style="justify-content:center;margin:12px 0"><button class="btn" id="apsv">Lưu vào máy</button><button class="btn alt" id="apsh">Đăng / chia sẻ</button></div>
+      <div class="card"><b>Loại ấn phẩm</b>${seg('kind', Object.entries(PRINTS).map(([k, v]) => [k, v[0]]))}<b>Màu nền</b>${seg('bg', [['navy', 'Xanh navy'], ['black', 'Đen'], ['white', 'Trắng']])}
+        <label class="row small" style="margin:8px 0"><input type="checkbox" id="apqr" ${st.qr ? 'checked' : ''}> QR cửa hàng trên ấn phẩm</label></div>`,
+    after() {
+      paint();
+      $('#main').querySelectorAll('[data-seg]').forEach(box => box.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; st[box.dataset.seg] = b.dataset.v; box.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); store.set('prints', st); paint(); });
+      $('#apqr').onchange = e => { st.qr = e.target.checked; store.set('prints', st); paint(); };
+      const blob = () => new Promise(ok => $('#apc').toBlob(ok, 'image/jpeg', .92));
+      $('#apsv').onclick = async () => C.download(await blob(), `CAVS-${st.kind}.jpg`);
+      $('#apsh').onclick = async () => C.share(shop().name, [new File([await blob()], `CAVS-${st.kind}.jpg`, { type: 'image/jpeg' })]);
+    },
+  };
+});
+
 /* ---------- Tài liệu bán hàng ---------- */
 const fillCaption = (tpl, o) => {
   const t = tpl.replace(/\{ten\}/g, o.name).replace(/\{gia\}/g, o.price).replace(/\{link\}/g, o.link).replace(/\{shop\}/g, o.shop).replace(/\{sdt\}/g, o.phone);
@@ -437,7 +516,7 @@ R['dl-dh'] = guard(() => {
   const os = store.get('orders', []);
   return {
     title: 'Đặt hàng', tab: 'dai-ly',
-    html: `<p class="small mut">Đơn gửi cho phòng kinh doanh qua Zalo / tin nhắn. Giá theo chính sách đại lý, KD xác nhận lại.</p><button class="btn full" id="no">+ Tạo đơn mới</button><h3>Đơn đã tạo</h3>
+    html: `<p class="small mut">Đơn gửi cho nhân viên kinh doanh phụ trách qua Zalo / tin nhắn. Nhân viên kiểm tra hàng rồi xác nhận lại đơn và giá.</p><button class="btn full" id="no">+ Tạo đơn mới</button><h3>Đơn đã tạo</h3>
       ${os.map(o => `<a class="card li" href="#dl-dh-${esc(o.number)}"><span class="grow"><b>${esc(o.number)}</b> <span class="pill ${o.status === 'Đã nhận hàng' ? 'g' : o.status === 'Đã hủy' ? '' : 'o'}">${esc(o.status)}</span><br><span class="small mut">${C.dmy(o.created)} · ${o.lines.length} mã · ${o.lines.reduce((x, l) => x + l.qty, 0)} sp</span></span><span class="go">›</span></a>`).join('') || '<p class="mut small">Chưa có đơn nào.</p>'}`,
     after() { $('#no').onclick = () => { const s = shop(); const o = { number: docNo('DH', store.get('orders', [])), created: new Date().toISOString(), lines: [], receiver: s.name, phone: s.phone, address: s.address, wantDate: '', note: '', status: 'Đã gửi', draft: true }; saveOrder(o); C.go('dl-dh-' + o.number); }; },
   };
@@ -445,7 +524,8 @@ R['dl-dh'] = guard(() => {
 R['dl-dh-'] = guard(numb => {
   const o = store.get('orders', []).find(x => x.number === numb); if (!o) return { html: '<div class="load">Không thấy đơn.</div>' };
   const cfg = D.kit?.order || {}, I = D.info || {};
-  const zalo = cfg.zalo || C.zaloUrl(), zl = cfg.zaloLabel || 'Zalo CAVS', email = cfg.email || I.contact?.email || '', phones = cfg.phones || (I.contact?.offices || []).map(x => ({ label: x.name, phone: x.phone }));
+  const kd = kdOf();
+  const zalo = kd ? kdZalo(kd) : (cfg.zalo || C.zaloUrl()), zl = kd ? 'Zalo ' + kd.name : (cfg.zaloLabel || 'Zalo CAVS'), email = cfg.email || I.contact?.email || '', phones = cfg.phones || (I.contact?.offices || []).map(x => ({ label: x.name, phone: x.phone }));
   const draw = () => { $('#ol').innerHTML = o.lines.map((l, i) => `<div class="line" style="grid-template-columns:minmax(0,1fr) 70px 34px;border:0;padding:0;margin-bottom:6px"><span class="small">${esc(l.name)}</span><input class="f" type="number" min="1" data-q="${i}" value="${l.qty}"><button class="xbtn" data-x="${i}">×</button></div>`).join('') || '<p class="mut small">Thêm ít nhất 1 sản phẩm.</p>'; save(); };
   const save = () => saveOrder(o);
   return {
@@ -457,7 +537,7 @@ R['dl-dh-'] = guard(numb => {
         <label class="l" for="on">Ghi chú</label><input class="f" id="on" value="${esc(o.note)}" placeholder="VD: xuất hóa đơn, gửi chành xe…"></div>
       <div class="card"><label class="l" for="os" style="margin-top:0">Trạng thái đơn (anh/chị tự cập nhật)</label><select class="f" id="os">${ORDER_STATUS.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
       <button class="btn full" id="osend">${o.draft ? 'Gửi đơn qua Zalo' : 'Gửi lại qua Zalo'}</button>
-      <div class="row" style="margin-top:10px"><button class="btn alt" id="oshare">Chia sẻ</button>${email ? `<a class="btn alt" id="omail" href="#">Email</a>` : ''}${phones.map(p => `<a class="btn alt" href="tel:${esc(C.tel(p.phone))}">Gọi KD ${esc(p.label.replace(/^Văn phòng\s*/i, ''))}</a>`).join('')}<button class="btn red" id="odel">Xóa đơn</button></div>`,
+      <div class="row" style="margin-top:10px"><button class="btn alt" id="oshare">Chia sẻ</button>${email ? `<a class="btn alt" id="omail" href="#">Email</a>` : ''}${kd ? `<a class="btn alt" href="tel:${esc(C.tel(kd.phone))}">Gọi ${esc(kd.name)}</a>` : phones.map(p => `<a class="btn alt" href="tel:${esc(C.tel(p.phone))}">Gọi KD ${esc(p.label.replace(/^Văn phòng\s*/i, ''))}</a>`).join('')}<button class="btn red" id="odel">Xóa đơn</button></div>`,
     after() {
       draw();
       $('#oa').onclick = () => pickProduct(p => { o.lines.push({ name: p.name, qty: 1, pid: p.id }); draw(); });
