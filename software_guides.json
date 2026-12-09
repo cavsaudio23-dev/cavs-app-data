@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-08",
+  "version": "2026-12-09",
   "title": "Hướng dẫn phần mềm vang số",
   "intro": "Hướng dẫn từng tính năng của phần mềm chỉnh vang trên máy tính Windows. Tên mục ghi đúng như trên phần mềm (tiếng Anh), kèm giải thích tiếng Việt.",
   "common": [
@@ -440,10 +440,10 @@
       "model": "Z1000",
       "kind": "Vang số",
       "match": ["Z1000"],
-      "app": "Multi-Purpose Audio Processor SV-1.09",
+      "app": "Muti-Purpose Audio Processor SV-1.09 (đúng chữ trên thanh tiêu đề)",
       "file": "CAVS.zip (giải nén, chạy CAVS Multi-purpose Audio Processor.exe)",
       "conn": "Cáp USB",
-      "lang": "Tiếng Anh · tiếng Trung (nút 中文 / English)",
+      "lang": "Tiếng Anh",
       "phone": "Chưa có bản chỉnh trên điện thoại.",
       "intro": "Phần mềm chia 10 trang: Music, DEQ, Mic, Effect, Main, Center, SUB, Rear, Surround, System. Đây là model chỉnh sâu nhất của vang số CAVS, hợp phòng hát khó.",
       "sections": [
@@ -451,116 +451,119 @@
           "h": "Cài đặt và kết nối",
           "steps": [
             "Tải CAVS.zip, giải nén cả thư mục vào máy tính Windows. Không tách riêng file .exe: file CH9326DLL.dll phải nằm cùng thư mục.",
-            "Mở CAVS Multi-purpose Audio Processor.exe.",
-            "Bật vang, vặn nhỏ main công suất, cắm cáp USB vào cổng USB của vang. Windows tự nhận.",
-            "Bấm Connect để nối; nối xong nút đổi thành Disconnect. Trạng thái Off Line là chưa nối.",
-            "Bấm nút 中文 / English để đổi sang tiếng Anh.",
-            "Chọn Full Mode để thấy đủ mọi trang. Easy Mode chỉ hiện các mục cơ bản."
+            "Mở CAVS Multi-purpose Audio Processor.exe. Chưa cắm vang thì phần mềm báo “Unable to Open Device!”: bấm OK để vào xem.",
+            "Bật vang, vặn nhỏ main công suất, cắm cáp USB vào cổng USB của vang.",
+            "Bấm Connect. Ô trạng thái Off Line là chưa nối; chưa nối thì chỉnh trên phần mềm không vào vang.",
+            "Phần mềm mở lên ở Easy Mode, nhiều ô bị khóa (mờ). Đổi ô chế độ trên thanh trên cùng sang Full Mode để chỉnh được tất cả."
           ],
-          "note": "Báo “Unable to Open Device!”: phần mềm chưa thấy vang. Kiểm tra cáp, đổi cổng USB, tắt bật lại vang."
+          "note": "Báo “Unable to Open Device!” khi đã cắm vang: kiểm tra cáp, đổi cổng USB, tắt bật lại vang rồi bấm Connect lại."
         },
         {
           "h": "Thanh trên cùng",
           "feats": [
-            ["Music Vol · Mic Vol · Effect Vol", "Ba âm lượng tổng: nhạc, micro, hiệu ứng."],
-            ["Tên chương trình", "Tên preset đang chạy trên vang."],
-            ["Connect · Disconnect", "Nối và ngắt kết nối với vang."]
+            ["Music Vol · Mic Vol · Effect Vol", "Ba âm lượng tổng: nhạc (0–84), micro (0–84), hiệu ứng (0–70). Mức cao nhất bị chặn bởi max volume ở trang System."],
+            ["Nút loa cạnh mỗi thanh", "Tắt nhanh nhạc, micro hoặc hiệu ứng. Loa có vòng gạch đỏ là đang tắt."],
+            ["Easy Mode · Full Mode", "Easy Mode khóa các mục nâng cao (Limit, Attack, Release, MainMusic HPF, SYNC, cả trang DEQ, input gain…). Chọn Full Mode để cân chỉnh."],
+            ["Off Line · Connect", "Trạng thái kết nối và nút nối với vang qua USB."]
           ]
         },
         {
           "h": "Music – đường nhạc",
           "feats": [
-            ["Key Control", "Tone nhạc (nâng, hạ)."],
-            ["NoiseGate", "Cổng chặn nhiễu đường nhạc: Threshold (ngưỡng), Attack Time, Release Time."],
-            ["Music Limit", "Limiter nhạc: Limit Level, Attack Time (Atk), Release Time, Ratio."],
-            ["MainMusic HPF", "Lọc cắt trầm cho nhạc ra đường Main. Dùng khi đã có sub gánh dải trầm."],
-            ["HPF · LPF", "Lọc cắt trầm, cắt cao của đường nhạc."],
-            ["Low Exciter · High Exciter", "Tăng độ dày tiếng trầm và độ sáng tiếng cao: Freq (tần số), Harmonic (lượng hài), Timbre (màu âm)."],
-            ["EQ", "EQ tham số 20 băng: Type (PEQ, LS, HS, BY), Freq(Hz), Gain(dB), Q."],
+            ["EQ", "EQ tham số 15 băng (màn hình hiện 10 băng, kéo thanh cuộn để thấy băng 11–15). Type: BY (tắt), P, LS, HS. Gain −24 … +12 dB, bước 0,2 dB. Freq 19.7 … 20600 Hz. Q 0.4 … 128."],
+            ["Lưu ý Type", "Mặc định mọi băng là BY: kéo Gain mà Type còn BY thì tiếng chưa đổi, phải chọn P, LS hoặc HS."],
             ["SYNC · Music Left · Music Right", "Chỉnh chung hai kênh, hoặc riêng kênh trái, kênh phải."],
-            ["EQ Reset · EQ Bypass", "Đưa EQ về phẳng · tạm bỏ qua EQ."]
+            ["EQ Reset · EQ Bypass", "Đưa EQ về mặc định (không hoàn tác được) · tạm bỏ qua EQ để so sánh."],
+            ["Key", "Nâng hạ tông nhạc −7 … +7 nửa cung. Khi cân chỉnh để 0."],
+            ["MainMusic HPF", "Lọc cắt trầm riêng cho nhạc ra đường Main. Có sub: đặt bằng tần số LPF của trang SUB."],
+            ["HPF · LPF", "Lọc cắt trầm, cắt cao của toàn đường nhạc. 13 kiểu lọc: ByPass, 6dB, 12/18/24/36 dB Bessel, Butterworth, Linkwitz-Riley. Tần số 19.7 … 20600 Hz."],
+            ["NoiseGate", "Threshold OFF hoặc −77 … −18 dBV · Attack 0.5 … 400 ms · Release Atk X2 … X32 (bội số của Attack)."],
+            ["Music Limit", "Limit Level −22 … +12 dBV · Attack 0.5 … 400 ms · Release Atk X2 … X32 · Ratio 1.0 … 30 và 100 (chặn cứng). Ratio 1.0 là chưa nén."],
+            ["Low Exciter · High Exciter", "Thêm hài cho tiếng trầm và tiếng cao: Freq 19.7 … 20600 Hz, Harmonic 0 … 9 (0 là tắt), Timbre 0 … 9."]
           ]
         },
         {
           "h": "DEQ – EQ động",
-          "lead": "3 băng EQ chỉ tác động khi tín hiệu vượt ngưỡng. Dùng khi một dải chỉ chói hay ù lúc mở lớn.",
+          "lead": "3 băng EQ chỉ tác động khi dải đó vượt ngưỡng. Dùng khi một dải chỉ chói hay ù lúc mở lớn. Cả trang bị khóa ở Easy Mode.",
           "feats": [
-            ["Type · Freq(Hz) · Gain(dB) · Q", "Kiểu, tần số, mức tăng giảm và độ rộng của từng băng."],
-            ["Limit Level", "Ngưỡng bắt đầu tác động của băng."],
-            ["Attack Time (Atk) · Ratio", "Tốc độ tác động và mức độ ép."],
+            ["Type · Freq(Hz) · Gain(dB) · Q", "Kiểu (BY, P, LS, HS), tần số, mức tăng giảm (−12 … +12 dB) và độ rộng của từng băng. Mặc định 28.9 · 236 · 4240 Hz."],
+            ["Limit Level", "Ngưỡng tác động −48 … +12 dBV."],
+            ["Attack Time (Atk) · Release Time · Ratio", "Tốc độ tác động, tốc độ nhả, mức ghìm (1.0 là không ghìm)."],
             ["SYNC · Music Left · Music Right", "Chỉnh chung hoặc riêng từng kênh."],
-            ["EQ Reset · Bypass", "Đưa về phẳng · tạm bỏ qua DEQ."]
+            ["EQ Reset", "Đưa DEQ về mặc định. Trang này không có nút Bypass: muốn tắt một băng thì đổi Type về BY."],
+            ["Lưu ý", "Ô Gain chỉ gõ trong khoảng −12 … +12. Thử gõ −24 trên máy mô phỏng làm phần mềm tự thoát."]
           ]
         },
         {
           "h": "Mic – micro",
           "feats": [
-            ["Mic Level", "Mức micro."],
+            ["EQ", "EQ tham số 20 băng (hiện 10 băng, kéo thanh cuộn để thấy băng 11–20). Dùng Q hẹp cắt đúng tần số hú."],
+            ["SYNC · Mic 1 · Mic 2", "Chỉnh chung hai micro hoặc riêng từng micro."],
+            ["HPF · LPF", "Lọc cắt trầm (bớt ù, tiếng cầm tay) và cắt cao cho micro."],
+            ["Mic Level", "Bù mức micro −10 … +10 dB, bước 0,5 dB."],
+            ["Feedback", "Chống hú tự động: OFF, FB.EX1, FB.EX2, FB.EX3, FB.EX4. Cắt điểm hú bằng EQ trước, rồi chọn mức thấp nhất đủ chặn hú."],
             ["NoiseGate", "Cổng chặn nhiễu micro: Threshold, Attack Time, Release Time."],
             ["Limit", "Limiter micro: Limit Level, Attack Time (Atk), Release Time, Ratio."],
-            ["HPF · LPF", "Lọc cắt trầm (bớt ù, tiếng cầm tay) và cắt cao cho micro."],
-            ["Low Exciter · High Exciter", "Làm dày và làm sáng giọng: Freq, Harmonic, Timbre. Bật nhiều dễ chói và hú."],
-            ["Feedback", "Chống hú AFE 3 mức. Chọn mức thấp nhất đủ chặn hú; mức cao dễ làm giọng mỏng."],
-            ["EQ", "EQ tham số 20 băng. Dùng Q hẹp cắt đúng tần số hú."],
-            ["SYNC · Mic 1 · Mic 2", "Chỉnh chung hai micro hoặc riêng từng micro."]
+            ["Low Exciter · High Exciter", "Làm dày và làm sáng giọng: Freq, Harmonic, Timbre. Bật nhiều dễ chói và hú."]
           ]
         },
         {
           "h": "Effect – EchoA, EchoB, Reverb",
+          "lead": "Bấm EchoA, EchoB hoặc Reverb ở cột trái để mở từng khối. Mỗi khối có EQ 7 băng riêng với EQ Reset, EQ pass.",
           "feats": [
-            ["Echo Wet Volume · Echo Dry Volume", "Âm lượng tiếng echo và tiếng thẳng."],
-            ["Echo PreDelay · Echo Delay · Echo Repeat", "Độ trễ trước, khoảng cách giữa các lần lặp, mức lặp."],
-            ["Echo Right PreDelay · Echo Right Delay", "Độ lệch kênh phải so với kênh trái, tạo cảm giác rộng."],
+            ["Echo Wet Volume · Echo Dry Volume", "Âm lượng tiếng echo và tiếng thẳng trong khối, 0 … 100%. Nút +/− bên cạnh là đảo pha."],
+            ["Echo PreDelay · Echo Delay · Echo Repeat", "Trễ trước tiếng lặp đầu (0 … 150 ms), khoảng cách giữa các lần lặp (0 … 500 ms), mức lặp (0 … 90%)."],
+            ["Echo Right PreDelay · Echo Right Delay", "Độ lệch kênh phải so với kênh trái (0 … 50%, −50 … +50%), tạo cảm giác rộng."],
             ["Echo HPF · Echo LPF", "Lọc tiếng echo. Hạ LPF cho tiếng lặp mềm, lùi ra sau."],
-            ["Reverb Wet Volume · Reverb Dry Volume", "Âm lượng tiếng reverb và tiếng thẳng."],
-            ["Reverb PreDelay · Reverb Time", "Độ trễ trước và thời gian vang. Phòng vang sẵn thì đặt ngắn."],
-            ["HPF · LPF · EQ của Reverb", "Lọc và EQ riêng cho tiếng reverb. Mỗi khối echo cũng có EQ riêng với EQ Reset, EQ Pass."]
+            ["Reverb Wet Volume · Reverb Dry Volume", "Âm lượng tiếng reverb và tiếng thẳng, 0 … 100%."],
+            ["Reverb PreDelay · Reverb Time", "Trễ trước (0 … 200 ms) và thời gian vang (0 … 5000 ms). Phòng vang sẵn thì đặt ngắn."],
+            ["HPF · LPF của Reverb", "Lọc riêng cho tiếng reverb."]
           ]
         },
         {
           "h": "Đường ra – Main, Center, SUB, Rear, Surround",
           "lead": "Mỗi đường ra một trang, các mục giống nhau.",
           "feats": [
-            ["Auto · Sing · Disco · Decode", "Chế độ đường ra: tự động, hát, nhảy, nghe nhạc/xem phim. Chọn đúng chế độ đang dùng rồi mới chỉnh."],
-            ["Music Level · Mic Level", "Mức nhạc và mức micro đưa vào đường ra này."],
-            ["EchoA Level · EchoB Level · Reverb Level", "Mức từng hiệu ứng đưa vào đường ra này."],
-            ["Limit", "Limiter đường ra (Main Limit, Center Limit, SUB Limit, Rear Limit, Surround Limit): Limit Level, Attack Time, Release Time, Ratio. Đặt theo sức chịu của loa."],
-            ["HPF · LPF", "Lọc chia tần: SUB đặt LPF, loa chính đặt HPF cùng tần số."],
-            ["Left Delay · Right Delay · Center Delay · SUB Delay", "Làm trễ đường ra để căn thời gian giữa các loa. Phần mềm hiện cả mili giây và mét."],
+            ["Auto · Sing · Disco · Decode", "Chọn bộ thông số đang chỉnh. Sing, Disco, Decode lưu ba bộ riêng; chỉnh xong Sing chưa có nghĩa Disco, Decode đã chỉnh. Chọn Auto thì cả trang bị khóa."],
+            ["Music Level · Mic Level", "Mức nhạc và mức micro đưa vào đường ra này, 0 … 200%."],
+            ["EchoA Level · EchoB Level · Reverb Level", "Mức từng hiệu ứng đưa vào đường ra này, 0 … 200%. Nút +/− bên cạnh mỗi mức là đảo pha."],
+            ["Limit", "Limiter đường ra (Main Limit, Center Limit, SUB Limit, Rear Limit, Surround Limit): Limit Level −22 … +12 dB, Attack, Release, Ratio. Đặt theo sức chịu của loa."],
+            ["HPF · LPF", "Lọc chia tần: SUB đặt LPF, loa chính đặt HPF cùng tần số, cùng kiểu 24dB Linkwitz-Riley."],
+            ["Left Delay · Right Delay · Center Delay · SUB Delay", "Làm trễ đường ra 0 … 150 ms để căn thời gian giữa các loa. Phần mềm hiện cả mét và mili giây."],
             ["L Mute · R Mute · Mute", "Tắt tiếng từng kênh. Tắt các đường không cắm loa."],
-            ["EQ", "EQ tham số 5 băng riêng từng đường ra: Type, Freq(Hz), Gain(dB), Q."],
-            ["SYNC · L · R · Reset · EQ Pass", "Chỉnh chung hoặc riêng kênh trái phải; đưa về phẳng; tạm bỏ qua EQ."]
+            ["EQ", "EQ tham số 10 băng riêng từng đường ra: Type, Freq(Hz), Gain(dB), Q."],
+            ["SYNC · L · R · EQ Reset · EQ Pass", "Chỉnh chung hoặc riêng kênh trái phải; đưa về mặc định; tạm bỏ qua EQ."]
           ]
         },
         {
           "h": "System – hệ thống",
           "feats": [
-            ["Mode · Name", "Chọn ô preset và đặt tên. Vang lưu tối đa 10 preset."],
-            ["Store Mode", "Lưu cấu hình đang chạy vào ô preset đã chọn trên vang."],
-            ["Recall Mode", "Gọi một preset đã lưu trên vang."],
-            ["Export · Import", "Lưu preset đang mở ra file trên máy tính · nạp file lên."],
-            ["Export all · Import all", "Sao lưu và nạp lại toàn bộ preset của vang."],
-            ["Music max volume · Mic max volume · Effect max volume", "Âm lượng tối đa người dùng vặn được trên mặt máy."],
-            ["Music Input", "Chọn nguồn nhạc vào."],
-            ["VOD/BGM Sen", "Độ nhạy đầu vào analog."],
-            ["VOD · BGM · COAX · OPTI/HDMI1~3/ARC input gain", "Độ lợi riêng từng cổng vào, để các nguồn to đều nhau."],
+            ["Cột đo mức", "4 cột đầu vào (Music L R, Mic A B) và 8 cột đầu ra. Chỉ chạy khi đã nối vang."],
+            ["Mode · Name", "Chọn ô chế độ và đặt tên. Có 21 ô: 1–16 và F1–F5."],
+            ["Store Mode", "Lưu toàn bộ thông số đang chỉnh vào ô đã chọn trên vang. Chỉ mở khi đã xác nhận mật khẩu hệ thống (trạng thái Store Allow)."],
+            ["Recall Mode", "Gọi một chế độ đã lưu trên vang."],
+            ["Export · Import", "Lưu chế độ đang mở ra file .dia trên máy tính · mở file .dia."],
+            ["Export all · Import all", "Sao lưu và nạp lại toàn bộ chế độ của vang, file .dat."],
+            ["Effect · Mic · Music max volume", "Âm lượng tối đa người dùng vặn được: hiệu ứng 0–70, micro 0–84, nhạc 0–84."],
+            ["Music Input", "Chọn nguồn nhạc vào: Auto, VOD, BGM, COAX, OPTI, BT."],
+            ["VOD/BGM Sen", "Độ nhạy đầu vào analog: L (nguồn mạnh) hoặc H (nguồn yếu)."],
+            ["VOD · BGM · COAX · OPTI/HDMI1~3/ARC input gain", "Mức riêng từng cổng vào −10 … +10 dB, để các nguồn to đều nhau."],
             ["RearMic Phantom", "Bật nguồn phantom cho cổng micro sau máy. Chỉ bật khi dùng micro cần phantom."],
-            ["IR Control", "Bật tắt điều khiển hồng ngoại."],
-            ["System password", "Mật khẩu vào phần mềm: nhập Old password, New password, Confirm password rồi bấm Modify."],
-            ["Panel password", "Mật khẩu khóa mặt máy."],
-            ["Save authority management", "Cho phép hay không cho người dùng lưu thay đổi trên mặt máy (Store Allow · No Store Allow)."]
+            ["IR Control", "Bật tắt điều khiển bằng remote hồng ngoại (Enable · Disable)."],
+            ["Save authority management", "Nhập mật khẩu hệ thống, bấm OK để được phép lưu (No Store Allow → Store Allow)."],
+            ["Password modification", "Đổi mật khẩu hệ thống và mật khẩu mặt máy: Old, New, Confirm rồi bấm Modify."]
           ]
         },
         {
           "h": "Trình tự cân chỉnh đề xuất",
           "steps": [
-            "System: chọn Music Input, cân input gain các cổng cho đều.",
-            "Trang đường ra: chọn đúng chế độ Sing, Disco hay Decode. SUB đặt LPF, Main đặt HPF cùng tần số. Mute đường không dùng.",
+            "Chọn Full Mode. System: chọn Music Input, cân input gain các cổng cho đều.",
+            "Trang đường ra: chọn Sing (rồi lần lượt Disco, Decode). SUB đặt LPF, Main đặt HPF cùng tần số. Mute đường không dùng.",
             "Căn Delay giữa các loa: khoảng 2,9 ms cho mỗi mét chênh lệch. Đặt Limit theo sức chịu của loa.",
-            "EQ đường ra 5 băng: sửa đáp tuyến riêng từng loại loa.",
+            "EQ đường ra 10 băng: sửa đáp tuyến riêng từng loại loa.",
             "Mic: NoiseGate vừa hết rè, Limit để hét to không méo, EQ 20 băng cắt dải ù, dải chói và các điểm hay hú.",
             "Feedback: chọn mức thấp nhất đủ chặn hú. Sau đó chỉnh Echo, Reverb theo độ vang sẵn có của phòng.",
-            "System: đặt max volume, Store Mode vào một trong 10 preset, Export all để giữ file sao lưu."
+            "System: đặt max volume, xác nhận mật khẩu, Store Mode vào một ô chế độ, Export all để giữ file sao lưu .dat."
           ]
         }
       ]
