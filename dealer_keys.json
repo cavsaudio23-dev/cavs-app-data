@@ -12,229 +12,267 @@
    "id": "D002",
    "name": "Minh Audio",
    "salt": "7e0d795d4a2aa76d",
-   "hash": "19c006c6b2d172ad8cbc3c2f1c034092b813d6142a1a38b6bfba42e1e7b095d8"
+   "hash": "19c006c6b2d172ad8cbc3c2f1c034092b813d6142a1a38b6bfba42e1e7b095d8",
+   "kd": "tuananh"
   },
   {
    "id": "D003",
    "name": "Hoàng Việt",
    "salt": "0de2704815374bf5",
-   "hash": "6eccedf6950f8d8ece50a97275f1604e66843e4ae52ade95ae37978a2a6e64e6"
+   "hash": "6eccedf6950f8d8ece50a97275f1604e66843e4ae52ade95ae37978a2a6e64e6",
+   "kd": "tuananh"
   },
   {
    "id": "D004",
    "name": "Mạnh Vân",
    "salt": "7fe6a1a2c54b3faa",
-   "hash": "cd8c5229a9bb123f6ac5f6976293aa2f6337744ddb3af551dc10b79db38edf03"
+   "hash": "cd8c5229a9bb123f6ac5f6976293aa2f6337744ddb3af551dc10b79db38edf03",
+   "kd": "tuananh"
   },
   {
    "id": "D005",
    "name": "Quỳnh Audio",
    "salt": "a999b43d2eb69e26",
-   "hash": "8b392b06a75d476580c8d6f451a1c4e1d927a923861475e37d82b130d30597c4"
+   "hash": "8b392b06a75d476580c8d6f451a1c4e1d927a923861475e37d82b130d30597c4",
+   "kd": "tuananh"
   },
   {
    "id": "D006",
    "name": "Hoàng Thùy",
    "salt": "1958a7764022add2",
-   "hash": "e460799d8a1a3ea33748f63727de7fbdd535956b80d55674ca837e39d0e439dc"
+   "hash": "e460799d8a1a3ea33748f63727de7fbdd535956b80d55674ca837e39d0e439dc",
+   "kd": "tuananh"
   },
   {
    "id": "D007",
    "name": "TD Audio",
    "salt": "5ed82f7a7def409e",
-   "hash": "715784d90656da49d104bbbc57526127efa1fd8fd7fe4c35a46a5558dd191760"
+   "hash": "715784d90656da49d104bbbc57526127efa1fd8fd7fe4c35a46a5558dd191760",
+   "kd": "tuananh"
   },
   {
    "id": "D008",
    "name": "Trung Hiền",
    "salt": "c764e29722b25bad",
-   "hash": "0152380e3e28235a5ea9f17aa8d8b2a9b1b274fbc70b291726ea1f4a82fd54b6"
+   "hash": "0152380e3e28235a5ea9f17aa8d8b2a9b1b274fbc70b291726ea1f4a82fd54b6",
+   "kd": "tuananh"
   },
   {
    "id": "D009",
    "name": "Chịnh Âm Thanh",
    "salt": "b1f40cd85acbc902",
-   "hash": "5debc01cb99ffdae6de6db5a098aab23839e0ed82b5a502fe5777a6f12d6f168"
+   "hash": "5debc01cb99ffdae6de6db5a098aab23839e0ed82b5a502fe5777a6f12d6f168",
+   "kd": "tuananh"
   },
   {
    "id": "D010",
    "name": "Hà Hiền",
    "salt": "d9661f344ad475dc",
-   "hash": "643dd0e13c5d1c983cae58fc3d087a9ad4cfb80b6aef9d13ff34a3fccc5519ec"
+   "hash": "643dd0e13c5d1c983cae58fc3d087a9ad4cfb80b6aef9d13ff34a3fccc5519ec",
+   "kd": "tuananh"
   },
   {
    "id": "D011",
    "name": "Mạnh Vân",
    "salt": "e41d4ccba183a8dc",
-   "hash": "71e5e75a2063c4a8473fc6771558f78797c757e3f356c7bdd2c1f409be87e3f0"
+   "hash": "71e5e75a2063c4a8473fc6771558f78797c757e3f356c7bdd2c1f409be87e3f0",
+   "kd": "tuananh"
   },
   {
    "id": "D012",
    "name": "Tấn Xiêm",
    "salt": "bdae771eb714c89a",
-   "hash": "eae7825ff29f14fcc325666b21265d1c5ad61e1794d5b58b743a6edc8e9c11ea"
+   "hash": "eae7825ff29f14fcc325666b21265d1c5ad61e1794d5b58b743a6edc8e9c11ea",
+   "kd": "tuananh"
   },
   {
    "id": "D013",
    "name": "Tú Audio",
    "salt": "0528096ec0b7e192",
-   "hash": "680883f888010743666e2de9cbff491836b857d517c7d9c5776b97f0ebb1e210"
+   "hash": "680883f888010743666e2de9cbff491836b857d517c7d9c5776b97f0ebb1e210",
+   "kd": "tuananh"
   },
   {
    "id": "D014",
    "name": "Bộ Linh",
    "salt": "f1d1b409db92eb20",
-   "hash": "7edce908fecf8bb748744d5b4ab14527cd49b1f138d571b00487d5d78dc67483"
+   "hash": "7edce908fecf8bb748744d5b4ab14527cd49b1f138d571b00487d5d78dc67483",
+   "kd": "tuananh"
   },
   {
    "id": "D015",
    "name": "Thiên Anh",
    "salt": "41fd9490f36d215c",
-   "hash": "c4a806c22a68d666c926f1b8811e651fd23a7e30b9b8514973459dc60f4d41f9"
+   "hash": "c4a806c22a68d666c926f1b8811e651fd23a7e30b9b8514973459dc60f4d41f9",
+   "kd": "tuananh"
   },
   {
    "id": "D016",
    "name": "Chung Ngân",
    "salt": "c95193b8a410bea9",
-   "hash": "4fd20097b707c69ed5717d8d92a8a7a6c905c0bd35425a4c016b0c528b6052e4"
+   "hash": "4fd20097b707c69ed5717d8d92a8a7a6c905c0bd35425a4c016b0c528b6052e4",
+   "kd": "tuananh"
   },
   {
    "id": "D017",
    "name": "Đức Lượng Audio",
    "salt": "9cebfeba7e561204",
-   "hash": "f7e91847e04fb73d87c14758ed9a9cac4bf7442f47eae62a31d4c1cd8c1b87a7"
+   "hash": "f7e91847e04fb73d87c14758ed9a9cac4bf7442f47eae62a31d4c1cd8c1b87a7",
+   "kd": "tuananh"
   },
   {
    "id": "D018",
    "name": "Trung Kiên Audio",
    "salt": "66c86c1174798cd3",
-   "hash": "5c09765f98a993d33ec795f3a42c68bc790f4aff19ea4adcec5830761c924217"
+   "hash": "5c09765f98a993d33ec795f3a42c68bc790f4aff19ea4adcec5830761c924217",
+   "kd": "tuananh"
   },
   {
    "id": "D019",
    "name": "Điện Máy Đức Thắng",
    "salt": "219c34f734eb941c",
-   "hash": "571893052999716c1bd9508d0ce2ff01343f8d17325fd646874c7931ef50ab17"
+   "hash": "571893052999716c1bd9508d0ce2ff01343f8d17325fd646874c7931ef50ab17",
+   "kd": "tuananh"
   },
   {
    "id": "D020",
    "name": "Điện Tử Đoàn Thanh",
    "salt": "c9aab65f12777a84",
-   "hash": "7f8c115d0ae22d2c13e64b8ebd906e75479ba132a87e6633cd1c320ee154dc60"
+   "hash": "7f8c115d0ae22d2c13e64b8ebd906e75479ba132a87e6633cd1c320ee154dc60",
+   "kd": "tuananh"
   },
   {
    "id": "D021",
    "name": "Tuyết Huy",
    "salt": "944832cb2b99499c",
-   "hash": "8957823e506999660a999413d23d99abf4d34c3c4e68d4a891ccff86f714f5aa"
+   "hash": "8957823e506999660a999413d23d99abf4d34c3c4e68d4a891ccff86f714f5aa",
+   "kd": "tuananh"
   },
   {
    "id": "D022",
    "name": "Âm Thanh Việt",
    "salt": "e0930609bf480da4",
-   "hash": "ac508dcaa1d52923a2e3926bbb55c4253193bfc36ffb85c87398c35cccc9b502"
+   "hash": "ac508dcaa1d52923a2e3926bbb55c4253193bfc36ffb85c87398c35cccc9b502",
+   "kd": "tuananh"
   },
   {
    "id": "D023",
    "name": "Âm Thanh Vàng",
    "salt": "38d7dac387f2f492",
-   "hash": "ef8ea5d8d490be9832b030704676b18c1323b079ee3340638710fb558b62d045"
+   "hash": "ef8ea5d8d490be9832b030704676b18c1323b079ee3340638710fb558b62d045",
+   "kd": "tuananh"
   },
   {
    "id": "D024",
    "name": "HD Radio",
    "salt": "5ad41cc7e5184bf9",
-   "hash": "4e8999b448bbb624138c0ac92434750a0d1aeedae491234d8f0c08aaddf882bb"
+   "hash": "4e8999b448bbb624138c0ac92434750a0d1aeedae491234d8f0c08aaddf882bb",
+   "kd": "tuananh"
   },
   {
    "id": "D025",
    "name": "Âm Thanh Nhạc Việt",
    "salt": "646b0bd00bfa6b0c",
-   "hash": "b389d13c80a38c1b185835678c1cda6808ee34a8c8c14c85a90941dc5d090815"
+   "hash": "b389d13c80a38c1b185835678c1cda6808ee34a8c8c14c85a90941dc5d090815",
+   "kd": "tuananh"
   },
   {
    "id": "D026",
    "name": "Hoàng Gia",
    "salt": "9b66a861547a6b84",
-   "hash": "e3f38f8e79c4a4b3ecc9e7b73529252d99736e1d60e4366696d185429c389934"
+   "hash": "e3f38f8e79c4a4b3ecc9e7b73529252d99736e1d60e4366696d185429c389934",
+   "kd": "tuananh"
   },
   {
    "id": "D027",
    "name": "Hoàng Việt",
    "salt": "95cbbde7a31a4ee3",
-   "hash": "a474ae67139c03272172a8e8fc3f7d6bc01d8276485a5aa80857cffc69d108d6"
+   "hash": "a474ae67139c03272172a8e8fc3f7d6bc01d8276485a5aa80857cffc69d108d6",
+   "kd": "tuananh"
   },
   {
    "id": "D028",
    "name": "Thiên Anh",
    "salt": "53cf1d28327bb4d7",
-   "hash": "a99070c5f2e689db406ea1b9693bd23ba84628f7bf9100d12ed147582ac7c120"
+   "hash": "a99070c5f2e689db406ea1b9693bd23ba84628f7bf9100d12ed147582ac7c120",
+   "kd": "tuananh"
   },
   {
    "id": "D029",
    "name": "Hoàng Việt",
    "salt": "e3d6e3276262f91a",
-   "hash": "30f78e5f2c4f270cf1e8a943b75b7574bdeab5db65d36a72d69c0ac400593b7a"
+   "hash": "30f78e5f2c4f270cf1e8a943b75b7574bdeab5db65d36a72d69c0ac400593b7a",
+   "kd": "tuananh"
   },
   {
    "id": "D030",
    "name": "TD Audio",
    "salt": "0d940267dcb95b9b",
-   "hash": "c9bc3b411e3aa4c590a431b2315998fbdaa8f4323e03fd5f78d0b83e9ba2af7d"
+   "hash": "c9bc3b411e3aa4c590a431b2315998fbdaa8f4323e03fd5f78d0b83e9ba2af7d",
+   "kd": "tuananh"
   },
   {
    "id": "D031",
    "name": "Trung Hiền",
    "salt": "d3f58261300c6841",
-   "hash": "fab28b50c7ec95148e09a2b367d2ffb21b828c7a0e164d336289d5b8e804bf4e"
+   "hash": "fab28b50c7ec95148e09a2b367d2ffb21b828c7a0e164d336289d5b8e804bf4e",
+   "kd": "tuananh"
   },
   {
    "id": "D032",
    "name": "Việt Hồng",
    "salt": "6880016e91486885",
-   "hash": "72a38af79aaa0f7d05197efab88ab7d94e063e06e1761b1594cea297699007f2"
+   "hash": "72a38af79aaa0f7d05197efab88ab7d94e063e06e1761b1594cea297699007f2",
+   "kd": "tuananh"
   },
   {
    "id": "D033",
    "name": "Đông Lý",
    "salt": "f6421df4916450be",
-   "hash": "b4e846e2608b2911fb10680f1f12b0c1c258a7f7087f5af7b0ffd1bfd4b866ac"
+   "hash": "b4e846e2608b2911fb10680f1f12b0c1c258a7f7087f5af7b0ffd1bfd4b866ac",
+   "kd": "tuananh"
   },
   {
    "id": "D034",
    "name": "Samnec",
    "salt": "f6630ff72acfadfb",
-   "hash": "ad30e446a508bb787778704c559b02da9c5dc93dbab8bcf253585194f7e760d2"
+   "hash": "ad30e446a508bb787778704c559b02da9c5dc93dbab8bcf253585194f7e760d2",
+   "kd": "tuananh"
   },
   {
    "id": "D035",
    "name": "Hải Huy",
    "salt": "43cb1e2c16bc7f16",
-   "hash": "98e835c4bb203c7d451b408cf7244b9cbafd72bc9bb1277add6e9780f1535c1f"
+   "hash": "98e835c4bb203c7d451b408cf7244b9cbafd72bc9bb1277add6e9780f1535c1f",
+   "kd": "tuananh"
   },
   {
    "id": "D036",
    "name": "Việt Hồng",
    "salt": "ba2afb6e9606d095",
-   "hash": "5c3c863ab88f8a6fb0b4f50ff2a1e21063dffaddaa54a74dac0bcebe1b572896"
+   "hash": "5c3c863ab88f8a6fb0b4f50ff2a1e21063dffaddaa54a74dac0bcebe1b572896",
+   "kd": "tuananh"
   },
   {
    "id": "D037",
    "name": "Đông Lý",
    "salt": "2bccf0d78a72f853",
-   "hash": "612aebe812d12bcce56de1c48b3d9d0848b516adea0de7938f9fbf5b2a6fedd2"
+   "hash": "612aebe812d12bcce56de1c48b3d9d0848b516adea0de7938f9fbf5b2a6fedd2",
+   "kd": "tuananh"
   },
   {
    "id": "D038",
    "name": "Samnec",
    "salt": "d54c4ac20597a313",
-   "hash": "5010ca1600f2adf967c2fa4ff81b0f95a124e040d4e5b9b1d788139eeab8dcaa"
+   "hash": "5010ca1600f2adf967c2fa4ff81b0f95a124e040d4e5b9b1d788139eeab8dcaa",
+   "kd": "tuananh"
   },
   {
    "id": "D039",
    "name": "Hải Huy",
    "salt": "57afe3ed018590f1",
-   "hash": "dbb5b0ec7f11dd1dd97a818ead05eab2d2264f17e145ca41188b168b6b1f46ca"
+   "hash": "dbb5b0ec7f11dd1dd97a818ead05eab2d2264f17e145ca41188b168b6b1f46ca",
+   "kd": "tuananh"
   },
   {
    "id": "D040",
@@ -340,7 +378,8 @@
    "id": "D055",
    "name": "Trần Tiến",
    "salt": "b9eacaa1f88f4989",
-   "hash": "4fd1c38fae3285e5040cbe401b288f47832b20312bba07516ec2ecf5b76516a9"
+   "hash": "4fd1c38fae3285e5040cbe401b288f47832b20312bba07516ec2ecf5b76516a9",
+   "kd": "tuananh"
   },
   {
    "id": "D056",
@@ -758,20 +797,25 @@
   }
  ],
  "kd": {
+  "tuananh": {
+   "name": "Mr Tuấn Anh",
+   "role": "Kinh doanh miền Bắc",
+   "phone": "0967 688 605"
+  },
   "binh": {
    "name": "Mr Bình",
    "role": "Trưởng phòng Kinh doanh",
-   "phone": ""
+   "phone": "0842 229 947"
   },
   "quoc": {
    "name": "Mr Quốc",
    "role": "Kinh doanh",
-   "phone": ""
+   "phone": "0976 851 747"
   },
   "thien": {
    "name": "Mr Thiện",
    "role": "Kinh doanh",
-   "phone": ""
+   "phone": "0909 377 184"
   }
  },
  "kd_chung": [
