@@ -1,5 +1,6 @@
 {
  "new": [],
+  "priceList": ["HK12", "ZL12", "HP15", "HP215", "LSD715", "HM12", "DZ2.15", "DZ4.15", "DZ4.22", "DZ2.27", "QX4.15", "QX2.28", "QX4.16", "FX480", "CX218", "S10", "T8", "HX118", "HX218", "ZK218", "MD12", "MK16", "Z12", "M12", "K12", "S12", "S15", "DG41000 PRO", "DG2900", "X900", "Z1000", "S6", "MX118", "ZX118", "PI118", "FK10", "FP12", "VP12", "FP10", "Y12", "TL320", "K3000 PRO", "X400 GRAND", "X600", "S2000 AF PLATINUM LUXURY", "T4i", "S5", "DK2.9", "DG2600 PRO", "DG2700 PRO", "DP48", "K580", "AF38", "CX115", "VX115", "THS12 PRO", "TLS12 PRO", "CS115", "DS115", "VS115", "C400", "SPACE 10", "LUNO 28", "LUNO LEGACY", "PS15", "PS18", "PS215", "PS218"],
  "note": "Sửa riêng trong app (web chưa sửa). Khi web đã có dòng/loại thì web được ưu tiên.",
  "hide": [
   9661,

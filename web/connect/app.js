@@ -49,8 +49,15 @@ C.ready = (async () => {
   D.guideById = {};
   for (const g of (D.guides?.products || [])) D.guideById[String(g.id)] = g;
   for (const p of D.products) { const g = D.guideById[p.id]; p.localThumb = g?.img ? '../../guides/' + g.img : null; }
+  try { const ov = await (await fetch('../../overrides.json')).json(); D.products = C.orderByPriceList(D.products, ov.priceList || []); } catch (_) {}
   C.autoNew();
 })();
+/* Thứ tự hiển thị: (1) sản phẩm trong bảng báo giá đang lưu hành, (2) sản phẩm có đề giá, (3) còn lại. Giữ thứ tự web trong từng nhóm. */
+C.modelPattern = m => new RegExp('(?<![A-Za-z0-9.])' + String(m).trim().split(/\s+/).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s-]*') + '(?:PRO)?(?![A-Za-z0-9]|\\.\\d)', 'i');
+C.orderByPriceList = (list, models) => {
+  const pats = models.map(C.modelPattern), rank = p => pats.some(r => r.test(p.name)) ? 0 : (p.price > 0 ? 1 : 2);
+  return list.map((p, i) => [rank(p), i, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(k => k[2]);
+};
 /* Sản phẩm mới tự động (dải cam): sản phẩm đăng trên cavsaudio.vn trong 30 ngày gần nhất, mới nhất trước;
    chưa đủ 4 mẫu thì lấy thêm mẫu đăng gần nhất. Không lấy được ngày đăng thì giữ danh sách có sẵn trong products.json. */
 C.pickNew = (products, now, days = 30, min = 4) => {
