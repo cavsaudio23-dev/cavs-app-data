@@ -1,6 +1,7 @@
 /* CAVS Connect – bản web. Khu vực đại lý: mở khóa bằng mã, báo giá, gợi ý cấu hình, ảnh quảng cáo,
    QR cửa hàng, tài liệu bán hàng, preset & tài liệu, đặt hàng, bảo hành điện tử.
-   Không có máy chủ: dữ liệu riêng lưu trong trình duyệt của máy đang dùng (như app lưu trên điện thoại). */
+   Dữ liệu riêng (báo giá, sổ bảo hành) lưu trong trình duyệt của máy đang dùng (như app lưu trên điện thoại).
+   Đặt hàng & công nợ: kết nối Nhật Hoàng Work bằng mã NH-… do nhân viên kinh doanh cấp (đơn, công nợ lưu trên máy chủ công ty). */
 'use strict';
 {
 const { $, esc, vnd, store, toast, D, routes: R } = C;
@@ -24,7 +25,55 @@ async function checkCode(code) {
   return ['wrong'];
 }
 const MSG = { ok: 'Đã mở khóa khu vực đại lý', wrong: 'Mã không đúng. Kiểm tra lại hoặc liên hệ phòng kinh doanh CAVS.', revoked: 'Mã này đã bị thu hồi. Liên hệ phòng kinh doanh CAVS để được cấp mã mới.', expired: 'Mã này đã hết hạn. Liên hệ phòng kinh doanh CAVS để gia hạn.', short: 'Mã gồm 12 ký tự, dạng CAVS-XXXX-XXXX-XXXX.' };
-const unlocked = () => { const u = store.get('dealer', null); if (!u) return null; const k = (D.keys?.keys || []).find(x => x.id === u.id); if (k && (k.active === false || (k.exp && new Date() > new Date(new Date(k.exp).getTime() + 864e5)))) return null; return u; };
+const unlocked = () => {
+  const u = store.get('dealer', null);
+  if (u) { const k = (D.keys?.keys || []).find(x => x.id === u.id); if (!(k && (k.active === false || (k.exp && new Date() > new Date(new Date(k.exp).getTime() + 864e5))))) return u; }
+  const w = work(); return w ? { id: '', name: w.profile?.name || '', exp: null, work: true } : null;
+};
+
+/* ---------- kết nối Nhật Hoàng Work (mã NH-…): đặt hàng thẳng cho KD, xem công nợ, theo dõi đơn ---------- */
+const WCODE = /NH[\s\-_.]?([2-9A-HJKMNP-TV-Z]{4})[\s\-_.]?([2-9A-HJKMNP-TV-Z]{4})[\s\-_.]?([2-9A-HJKMNP-TV-Z]{4})(?![0-9A-Z])/g;
+const normApi = raw => { try { let s = String(raw || '').trim(); const u = new URL(s); if (u.protocol !== 'https:' || !u.host) return null; s = s.replace(/\/+$/, ''); if (s.endsWith('/api/v1')) s = s.slice(0, -7); return s; } catch (_) { return null; } };
+/** Mã NH từ mã gõ tay, QR (cavsconnect://dealer-link?code=…&api=…), đường link hoặc nguyên tin nhắn NVKD gửi. */
+const parseWork = raw => {
+  const t = String(raw || '').trim(), up = t.toUpperCase(); let m = null;
+  for (const x of up.matchAll(WCODE)) { if (x.index > 0 && /[0-9A-Z]/.test(up[x.index - 1])) continue; m = x; break; }
+  if (!m) return null;
+  const a = /[?&#]api=([^&#\s]+)/.exec(t); let api = null; if (a) { try { api = normApi(decodeURIComponent(a[1])); } catch (_) {} }
+  return { code: `NH-${m[1]}-${m[2]}-${m[3]}`, api };
+};
+const work = () => { const w = store.get('work', null); return w && w.token && w.api ? w : null; };
+async function wfetch(api, token, method, path, body) {
+  let r;
+  try {
+    r = await fetch(`${api}/api/v1${path}${path.includes('?') ? '&' : '?'}forceFunctionRegion=ap-southeast-1`, { method,
+      headers: { accept: 'application/json', ...(token ? { authorization: 'Dealer ' + token } : {}), ...(body ? { 'content-type': 'application/json' } : {}) },
+      body: body ? JSON.stringify(body) : undefined });
+  } catch (_) { throw { status: 0, message: 'Không có mạng hoặc không kết nối được máy chủ công ty.' }; }
+  let j = null; try { j = await r.json(); } catch (_) {}
+  if (!r.ok) throw { status: r.status, code: j?.error?.code, message: j?.error?.message || `Máy chủ báo lỗi ${r.status}. Thử lại sau.` };
+  return j ? j.data : null;
+}
+const wget = path => { const w = work(); return wfetch(w.api, w.token, 'GET', path); };
+const wpost = (path, body) => { const w = work(); return wfetch(w.api, w.token, 'POST', path, body || {}); };
+const WNOTICE = 'Máy này đã bị thu hồi quyền đặt hàng và xem công nợ. Xin mã mới từ nhân viên kinh doanh.';
+const wdrop = () => { store.set('work', null); store.set('workCache', null); store.set('workNotice', WNOTICE); };
+async function linkWork(input) {
+  const api = input.api || normApi(D.kit?.work_api) || work()?.api;
+  if (!api) return 'Máy chưa biết địa chỉ máy chủ công ty. Bấm đường link trong tin nhắn nhân viên kinh doanh gửi, hoặc dán nguyên tin nhắn vào ô mã.';
+  try {
+    const dev = `${navigator.userAgentData?.platform || navigator.platform || 'Máy'} · trình duyệt`.slice(0, 100);
+    const d = await wfetch(api, null, 'POST', '/dealer/link', { code: input.code, device: dev });
+    const old = work();
+    store.set('work', { api, token: d.token, profile: d.dealer || {}, at: new Date().toISOString() }); store.set('workNotice', null);
+    if (old && old.token !== d.token) wfetch(old.api, old.token, 'POST', '/dealer/logout', {}).catch(() => {});
+    const s = shop(); let ch = false;
+    for (const [k, v] of [['name', d.dealer?.name], ['phone', d.dealer?.phone], ['address', d.dealer?.address]]) if (!s[k] && v) { s[k] = v; ch = true; }
+    if (ch) store.set('shop', s);
+    return null;
+  } catch (e) { return e.message || 'Không kết nối được máy chủ công ty.'; }
+}
+const unlinkWork = () => { const w = work(); if (w) wfetch(w.api, w.token, 'POST', '/dealer/logout', {}).catch(() => {}); store.set('work', null); store.set('workCache', null); };
 const shop = () => store.get('shop', { name: '', phone: '', zalo: '', address: '', web: '', qrTarget: 'zalo' });
 
 /* ---------- tiền thành chữ ---------- */
@@ -65,14 +114,21 @@ function unlockPage() {
     title: 'Dành cho đại lý', tab: 'dai-ly',
     html: `<div style="text-align:center;padding:10px 0 4px"><img src="../assets/cavs-logo-black.png" alt="CAVS" style="height:54px"></div>
       <h2 style="text-align:center">Khu vực riêng cho đại lý CAVS</h2>
-      <p class="small mut" style="text-align:center">Tạo báo giá cho khách, đặt hàng, sổ bảo hành, tài liệu bán hàng và gợi ý cấu hình.</p>
-      <form id="unl" class="card"><label class="l" for="code" style="margin-top:0">Mã đại lý</label><input class="f" id="code" placeholder="CAVS-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <p class="small mut" style="text-align:center">Tạo báo giá cho khách, đặt hàng, xem công nợ, sổ bảo hành, tài liệu bán hàng và gợi ý cấu hình.</p>
+      ${store.get('workNotice', null) ? `<div class="warn">${esc(store.get('workNotice', ''))}</div>` : ''}
+      <form id="unl" class="card"><label class="l" for="code" style="margin-top:0">Mã đại lý</label><input class="f" id="code" placeholder="CAVS-XXXX-… hoặc NH-XXXX-…" autocomplete="off" autocapitalize="characters" spellcheck="false">
         <div id="umsg" class="small" style="margin:8px 0;color:var(--red)"></div><button class="btn full" id="ubtn">Mở khóa</button></form>
-      <p class="small mut">Mỗi đại lý có một mã riêng do phòng kinh doanh CAVS cấp. Không chia sẻ mã cho người ngoài: mã bị lộ sẽ bị thu hồi.</p>
+      <p class="small mut">Mỗi đại lý có một mã riêng do phòng kinh doanh CAVS cấp. Mã NH-… dùng 1 lần cho 1 máy, mở thêm đặt hàng và công nợ (dán được nguyên tin nhắn nhân viên gửi). Không chia sẻ mã cho người ngoài: mã bị lộ sẽ bị thu hồi.</p>
       <a class="btn full alt" href="${esc(D.info?.contact?.dealerSignup || 'https://cavsaudio.vn')}" target="_blank" rel="noopener">Chưa là đại lý? Đăng ký làm đại lý CAVS</a>`,
     after() {
       $('#unl').onsubmit = async e => {
         e.preventDefault(); $('#ubtn').textContent = 'Đang kiểm tra…';
+        const wl = parseWork($('#code').value);
+        if (wl) {
+          const err = await linkWork(wl); $('#ubtn').textContent = 'Mở khóa';
+          if (err) { $('#umsg').textContent = err; return; }
+          toast('Đã kết nối ' + (work()?.profile?.name || '')); C.render(); return;
+        }
         const [r, k] = await checkCode($('#code').value); $('#ubtn').textContent = 'Mở khóa';
         if (r !== 'ok') { $('#umsg').textContent = MSG[r]; return; }
         store.set('dealer', { id: k.id, name: k.name, exp: k.exp || null });
@@ -84,10 +140,11 @@ function unlockPage() {
 }
 const tile = (href, icon, title, sub, badge) => `<a class="card li" href="${href}"><span class="ic">${icon}</span><span class="grow"><b>${title}</b>${badge ? ` <span class="pill o">${badge}</span>` : ''}<br><span class="small mut">${sub}</span></span><span class="go">›</span></a>`;
 R['dl'] = guard(() => {
-  const u = unlocked(), s = shop(), qs = store.get('quotes', []), os = store.get('orders', []), ws = store.get('warranty', []);
+  const u = unlocked(), s = shop(), qs = store.get('quotes', []), os = store.get('orders', []), ws = store.get('warranty', []), w = work();
+  const sub = [u.id ? `Mã đại lý ${esc(u.id)}${u.exp ? ' · hiệu lực đến ' + C.dmy(u.exp) : ''}` : '', w ? `Đã kết nối đặt hàng${w.profile?.tier ? ' · hạng ' + esc(w.profile.tier) : ''}` : ''].filter(Boolean).join(' · ');
   return {
     title: 'Khu vực đại lý', tab: 'dai-ly',
-    html: `<div class="card" style="background:var(--navy);color:#fff;border:0"><div class="tiny" style="opacity:.8">Mã đại lý ${esc(u.id)}${u.exp ? ' · hiệu lực đến ' + C.dmy(u.exp) : ''}</div><b style="font-size:18px">${esc(s.name || u.name)}</b>
+    html: `<div class="card" style="background:var(--navy);color:#fff;border:0"><div class="tiny" style="opacity:.8">${sub}</div><b style="font-size:18px">${esc(s.name || u.name)}</b>
         <div><a href="#dl-shop" style="color:#fff;font-size:14px">${s.phone ? esc(s.phone) + ' · ' : ''}Sửa thông tin cửa hàng</a></div></div>
       <h3>Bán hàng</h3>
       ${tile('#dl-bg', '₫', 'Tạo báo giá', 'Thiết bị, chiết khấu, lắp đặt, phụ kiện, chi phí khác', qs.length ? qs.length + ' báo giá' : '')}
@@ -97,13 +154,15 @@ R['dl'] = guard(() => {
       ${tile('#dl-kit', '❐', 'Tài liệu bán hàng', 'Ảnh thật, mô tả, caption mẫu')}
       ${tile('#dl-file', '⇩', 'Preset & tài liệu', 'Preset vang số, catalogue, hướng dẫn, CQ')}
       <h3>Với CAVS</h3>
-      ${tile('#dl-dh', '⇢', 'Đặt hàng', 'Gửi đơn cho phòng kinh doanh', os.length ? os.length + ' đơn' : '')}
+      ${w ? tile('#dl-cn', '≡', 'Đơn hàng & công nợ', 'Đặt thẳng cho kinh doanh, xem công nợ, theo dõi đơn')
+        : tile('#dl-cn', '⛓', 'Kết nối đặt hàng & công nợ', 'Nhập mã NH-… nhân viên kinh doanh cấp')}
+      ${!w || os.length ? tile('#dl-dh', '⇢', w ? 'Đơn gửi qua Zalo (cũ)' : 'Đặt hàng qua Zalo', w ? 'Đơn tự lưu trên máy trước khi kết nối' : 'Gửi đơn cho phòng kinh doanh qua tin nhắn', os.length ? os.length + ' đơn' : '') : ''}
       ${tile('#dl-bh', '✓', 'Bảo hành điện tử', 'Kích hoạt khi bán, sổ bảo hành khách', ws.length ? ws.length + ' máy' : '')}
-      <div class="warn">Báo giá, đơn hàng, sổ bảo hành lưu trong trình duyệt của máy này. Đổi máy, xóa dữ liệu trình duyệt sẽ mất: xuất hoặc gửi những gì cần giữ.</div>
+      <div class="warn">${w ? 'Đơn hàng & công nợ lưu trên máy chủ công ty. Báo giá, sổ bảo hành' : 'Báo giá, đơn hàng, sổ bảo hành'} lưu trong trình duyệt của máy này. Đổi máy, xóa dữ liệu trình duyệt sẽ mất: xuất hoặc gửi những gì cần giữ.</div>
       <div class="row"><button class="btn alt" id="bk">Sao lưu dữ liệu</button><button class="btn alt" id="rs">Khôi phục</button><button class="btn red" id="out">Thoát khu vực đại lý</button></div>
       <input type="file" id="rsf" accept=".json,application/json" hidden>`,
     after() {
-      $('#out').onclick = () => C.modal(`<h3 style="margin-top:0">Thoát khu vực đại lý?</h3><p class="small">Lần sau cần nhập lại mã. Báo giá, đơn, sổ bảo hành vẫn giữ trên máy.</p><div class="row"><button class="btn alt" data-close>Hủy</button><button class="btn" id="okOut">Thoát</button></div>`) || ($('#okOut').onclick = () => { store.set('dealer', null); C.closeModal(); C.go('dai-ly'); });
+      $('#out').onclick = () => C.modal(`<h3 style="margin-top:0">Thoát khu vực đại lý?</h3><p class="small">${w ? 'Máy sẽ ngắt kết nối đặt hàng & công nợ; muốn dùng lại cần xin mã mới từ nhân viên kinh doanh. Báo giá, sổ bảo hành vẫn giữ trên máy.' : 'Lần sau cần nhập lại mã. Báo giá, đơn, sổ bảo hành vẫn giữ trên máy.'}</p><div class="row"><button class="btn alt" data-close>Hủy</button><button class="btn" id="okOut">Thoát</button></div>`) || ($('#okOut').onclick = () => { store.set('dealer', null); unlinkWork(); C.closeModal(); C.go('dai-ly'); });
       $('#bk').onclick = () => { const data = { shop: shop(), quotes: store.get('quotes', []), orders: store.get('orders', []), warranty: store.get('warranty', []), at: new Date().toISOString() }; C.download(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }), `CAVS-dai-ly-sao-luu-${C.isoDay(new Date())}.json`); };
       $('#rs').onclick = () => $('#rsf').click();
       $('#rsf').onchange = async e => { try { const d = JSON.parse(await e.target.files[0].text()); for (const k of ['shop', 'quotes', 'orders', 'warranty']) if (d[k]) store.set(k, d[k]); toast('Đã khôi phục dữ liệu'); C.render(); } catch (_) { toast('File sao lưu không đúng'); } };
@@ -470,6 +529,167 @@ R['dl-dh-'] = guard(numb => {
       $('#oshare').onclick = () => valid() && C.share(orderText(o), null, 'Đơn ' + o.number);
       const m = $('#omail'); if (m) m.onclick = e => { e.preventDefault(); if (valid()) location.href = `mailto:${email}?subject=${encodeURIComponent('Đơn đặt hàng ' + o.number)}&body=${encodeURIComponent(orderText(o))}`; };
       $('#odel').onclick = () => { store.set('orders', store.get('orders', []).filter(x => x.number !== o.number)); history.back(); };
+    },
+  };
+});
+
+/* ---------- Đơn hàng & công nợ (Nhật Hoàng Work) ---------- */
+const wtime = d => { d = new Date(d); return `${two(d.getHours())}:${two(d.getMinutes())} ${two(d.getDate())}/${two(d.getMonth() + 1)}`; };
+const qtyT = q => Number.isInteger(+q) ? String(+q) : String(+q).replace('.', ',');
+const toneOf = o => ['Đã giao', 'Hoàn tất'].includes(o.status_label) ? 'g' : ['Đã hủy', 'KD không nhận'].includes(o.status_label) ? 'bad' : 'o';
+const wpill = o => { const t = toneOf(o); return `<span class="pill ${t === 'bad' ? '' : t}"${t === 'bad' ? ' style="background:#fdecea;color:var(--red)"' : ''}>${esc(o.status_label || o.status)}</span>`; };
+const debtHtml = (d, link) => {
+  if (!d) return '';
+  const lim = d.credit_limit, room = lim == null ? null : lim - d.balance;
+  const notes = [d.as_of ? 'Sổ kế toán đến ' + C.dmy(d.as_of) : '', d.unposted_sales ? `đã cộng ${vnd(d.unposted_sales)} đ đơn mới` : '', d.unposted_receipts ? `đã trừ ${vnd(d.unposted_receipts)} đ tiền đã trả` : ''].filter(Boolean).join(' · ');
+  return `<${link ? 'a href="#dl-cn-no"' : 'div'} class="card" style="display:block;color:inherit;text-decoration:none">
+    <div class="small mut"><b>Công nợ hiện tại</b>${link ? '<span style="float:right;color:var(--navy);font-weight:700">Chi tiết 90 ngày ›</span>' : ''}</div>
+    <div style="font-size:24px;font-weight:800;color:var(--navy)">${d.balance < 0 ? 'Dư có ' + vnd(-d.balance) : vnd(d.balance)} đ</div>
+    ${d.overdue > 0 ? `<div class="small" style="color:var(--red);font-weight:700">Quá hạn ${vnd(d.overdue)} đ${d.oldest_due_date ? ' · hạn sớm nhất ' + C.dmy(d.oldest_due_date) : ''}</div>` : ''}
+    ${lim != null ? `<div class="small" style="${room < 0 ? 'color:var(--red)' : ''}">Hạn mức ${vnd(lim)} đ · ${room >= 0 ? 'còn ' + vnd(room) : 'đã vượt ' + vnd(-room)} đ</div>` : ''}
+    ${notes ? `<div class="tiny mut" style="margin-top:4px">${notes}</div>` : ''}</${link ? 'a' : 'div'}>`;
+};
+/** Trang nhập mã NH khi chưa kết nối (đã mở khu đại lý bằng mã CAVS). */
+const linkForm = () => ({
+  title: 'Kết nối đặt hàng', tab: 'dai-ly',
+  html: `<h2 style="text-align:center">Đặt hàng & xem công nợ với công ty</h2>
+    <p class="small mut" style="text-align:center">Đặt hàng thẳng cho phòng kinh doanh, xem công nợ, theo dõi đơn đến khi giao. Không cần gọi hay nhắn tin riêng.</p>
+    <form id="wlf" class="card"><label class="l" for="wcode" style="margin-top:0">Mã kết nối</label><input class="f" id="wcode" placeholder="NH-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <div id="wmsg" class="small" style="margin:8px 0;color:var(--red)"></div><button class="btn full" id="wbtn">Kích hoạt</button></form>
+    <p class="small mut">Mã do nhân viên kinh doanh phụ trách cấp, dùng 1 lần cho 1 máy và có hạn dùng. Gõ mã, hoặc dán nguyên tin nhắn nhân viên gửi vào ô trên.</p>`,
+  after() {
+    $('#wlf').onsubmit = async e => {
+      e.preventDefault(); const inp = parseWork($('#wcode').value);
+      if (!inp) { $('#wmsg').textContent = 'Mã gồm chữ NH và 12 ký tự, dạng NH-XXXX-XXXX-XXXX.'; return; }
+      $('#wbtn').textContent = 'Đang kết nối…'; const err = await linkWork(inp); $('#wbtn').textContent = 'Kích hoạt';
+      if (err) { $('#wmsg').textContent = err; return; }
+      toast('Đã kết nối ' + (work()?.profile?.name || '')); C.render();
+    };
+  },
+});
+// Đường link trong tin nhắn NVKD gửi: #dl-link-code=NH-…&api=… (mở được trước khi mở khóa)
+R['dl-link-'] = p => {
+  const inp = parseWork(p);
+  if (!inp) return { title: 'Kết nối đặt hàng', tab: 'dai-ly', html: '<div class="load">Đường link không có mã kết nối. Xin nhân viên kinh doanh gửi lại.</div>' };
+  const app = `cavsconnect://dealer-link?code=${encodeURIComponent(inp.code)}${inp.api ? '&api=' + encodeURIComponent(inp.api) : ''}`;
+  const w = work();
+  return {
+    title: 'Kết nối đặt hàng', tab: 'dai-ly',
+    html: `<h2 style="text-align:center">Kết nối đặt hàng & công nợ</h2>
+      <div class="card"><div class="small mut">Mã kết nối</div><b style="font-size:20px;letter-spacing:1px">${esc(inp.code)}</b>
+        ${w ? `<p class="small">Máy đang kết nối: ${esc(w.profile?.name || '')}. Kích hoạt mã mới sẽ thay kết nối cũ.</p>` : ''}
+        <div id="lmsg" class="small" style="margin:8px 0;color:var(--red)"></div>
+        <button class="btn full" id="lgo">Kích hoạt trên trình duyệt này</button>
+        <a class="btn full alt" style="margin-top:8px" href="${esc(app)}">Mở bằng app CAVS Connect (Android)</a></div>
+      <p class="small mut">Mã chỉ dùng 1 lần: chọn kích hoạt trên trình duyệt này <b>hoặc</b> mở bằng app. Dùng app thì đặt hàng, xem công nợ ngay trên điện thoại.</p>`,
+    after() {
+      $('#lgo').onclick = async () => {
+        $('#lgo').textContent = 'Đang kết nối…'; const err = await linkWork(inp); $('#lgo').textContent = 'Kích hoạt trên trình duyệt này';
+        if (err) { $('#lmsg').textContent = err; return; }
+        toast('Đã kết nối ' + (work()?.profile?.name || '')); history.replaceState(null, '', '#dl-cn'); C.render();
+      };
+    },
+  };
+};
+R['dl-cn'] = guard(async () => {
+  if (!work()) return linkForm();
+  let debt = null, orders = null, err = null, at = new Date().toISOString();
+  try {
+    const [d, o, me] = await Promise.all([wget('/dealer/debt'), wget('/dealer/orders'), wget('/dealer/me')]);
+    debt = d; orders = o; store.set('workCache', { debt, orders, at }); const w = work(); if (w && me) { w.profile = me; store.set('work', w); }
+  } catch (e) {
+    if (e.status === 401) { wdrop(); return unlockPage(); }
+    err = e.message; const c = store.get('workCache', null); if (c) { debt = c.debt; orders = c.orders; at = c.at; } else at = null;
+  }
+  const pr = work()?.profile || {};
+  return {
+    title: 'Đơn hàng & công nợ', tab: 'dai-ly', act: '<a class="act" href="#dl-cn" id="wre">Tải lại</a>',
+    html: `${err ? `<div class="warn">${esc(err)}${at ? ' Đang xem số liệu lúc ' + wtime(at) + '.' : ''}</div>` : ''}
+      <div class="card" style="background:var(--navy);color:#fff;border:0"><b style="font-size:17px">${esc(pr.name || '')}</b>
+        <div class="tiny" style="opacity:.8">${[pr.tier ? 'Hạng ' + esc(pr.tier) : '', pr.code ? 'mã ' + esc(pr.code) : '', esc(pr.company_name || '')].filter(Boolean).join(' · ')}</div>
+        ${pr.sales ? `<div class="small" style="margin-top:6px">Nhân viên phụ trách: ${esc(pr.sales.name)}${pr.sales.phone ? ` · <a href="tel:${esc(C.tel(pr.sales.phone))}" style="color:#fff">Gọi ${esc(pr.sales.phone)}</a>` : ''}</div>` : ''}</div>
+      ${debtHtml(debt, true)}
+      <a class="btn full" href="#dl-cn-new">+ Đặt hàng mới</a>
+      <h3>Đơn hàng${at ? ` <span class="tiny mut" style="font-weight:400">cập nhật ${wtime(at)}</span>` : ''}</h3>
+      ${(orders || []).map(o => `<a class="card li" href="#dl-cn-o-${esc(o.id)}"><span class="grow"><b>${esc(o.order_code && o.order_code !== o.code ? o.code + ' · ' + o.order_code : o.code)}</b> ${wpill(o)}<br><span class="small mut">${C.dmy(o.created_at)} · ${o.lines.length} mã · ${qtyT(o.lines.reduce((x, l) => x + (+l.qty || 0), 0))} sp${o.total != null ? ' · ' + vnd(o.total) + ' đ' : ''}</span></span><span class="go">›</span></a>`).join('') || '<p class="mut small">Chưa có đơn nào. Bấm "Đặt hàng mới" để gửi đơn cho phòng kinh doanh.</p>'}
+      <p class="tiny mut">Giá theo chính sách đại lý, phòng kinh doanh xác nhận khi lên đơn. Công nợ lấy theo sổ kế toán, cộng thêm đơn đã giao và tiền đã xác nhận mà sổ chưa kịp ghi.</p>`,
+    after() { const b = $('#wre'); if (b) b.onclick = e => { e.preventDefault(); C.render(); }; },
+  };
+});
+R['dl-cn-no'] = guard(() => {
+  const c = store.get('workCache', null), d = c?.debt; if (!work() || !d) return { title: 'Công nợ', tab: 'dai-ly', html: '<div class="load">Chưa có số liệu. Mở trang Đơn hàng & công nợ trước.</div>' };
+  const g = new Map(); for (const l of d.history || []) { const k = `${l.date ? C.dmy(l.date) : ''}|${l.voucher_no || ''}`; if (!g.has(k)) g.set(k, []); g.get(k).push(l); }
+  return {
+    title: 'Công nợ 90 ngày', tab: 'dai-ly',
+    html: `${debtHtml(d, false)}<h3>Mua hàng và thanh toán</h3>
+      ${[...g].map(([k, ls]) => `<div class="card"><div class="row"><b class="grow">${esc(k.split('|').filter(Boolean).join(' · '))}</b><b>${vnd(ls.reduce((x, l) => x + l.amount, 0))} đ</b></div>
+        ${ls.filter(l => l.product_name).map(l => `<div class="small mut">${esc(l.product_name)} × ${qtyT(l.qty)}</div>`).join('')}
+        ${ls.some(l => l.paid) ? `<div class="small" style="color:var(--ok);font-weight:700">Đã trả ${vnd(ls.reduce((x, l) => x + l.paid, 0))} đ</div>` : ''}</div>`).join('') || '<p class="mut small">Chưa có phát sinh trong 90 ngày.</p>'}
+      <p class="tiny mut">Số liệu theo sổ kế toán. Thấy sai lệch, báo nhân viên kinh doanh phụ trách để đối chiếu.</p>`,
+  };
+});
+R['dl-cn-o-'] = guard(id => {
+  const o = (store.get('workCache', null)?.orders || []).find(x => x.id === id); if (!o) return { title: 'Đơn', tab: 'dai-ly', html: '<div class="load">Không thấy đơn. Mở lại trang Đơn hàng & công nợ.</div>' };
+  return {
+    title: o.code, tab: 'dai-ly',
+    html: `<div class="card"><div class="row"><b class="grow" style="font-size:18px">${esc(o.code)}</b>${wpill(o)}</div>
+        <div class="small mut">${['Gửi ' + C.dmy(o.created_at), o.order_code && o.order_code !== o.code ? 'đơn ' + esc(o.order_code) : '', o.want_date ? 'muốn nhận ' + C.dmy(o.want_date) : ''].filter(Boolean).join(' · ')}</div>
+        ${o.reject_reason ? `<div class="warn">Lý do: ${esc(o.reject_reason)}</div>` : ''}</div>
+      <div class="card"><b>Sản phẩm</b>${o.lines.map(l => `<div class="row" style="margin-top:6px"><span class="grow small">${esc(l.name)}</span><b>× ${qtyT(l.qty)}</b></div>`).join('')}
+        ${o.total != null ? `<div class="row" style="margin-top:10px"><span class="grow mut">Tổng đơn</span><b style="font-size:17px">${vnd(o.total)} đ</b></div>` : ''}</div>
+      ${o.note ? `<div class="card small">Ghi chú: ${esc(o.note)}</div>` : ''}
+      ${o.can_cancel ? '<button class="btn red full" id="wcx">Hủy yêu cầu này</button><p class="tiny mut">Chỉ hủy được khi kinh doanh chưa nhận đơn.</p>' : ''}`,
+    after() {
+      const b = $('#wcx'); if (!b) return;
+      b.onclick = () => C.modal(`<h3 style="margin-top:0">Hủy yêu cầu ${esc(o.code)}?</h3><div class="row"><button class="btn alt" data-close>Không</button><button class="btn" id="wcxok">Hủy đơn</button></div>`) || ($('#wcxok').onclick = async () => {
+        C.closeModal();
+        try { await wpost(`/dealer/orders/${encodeURIComponent(o.id)}/cancel`); toast('Đã hủy ' + o.code); C.go('dl-cn'); }
+        catch (e) { if (e.status === 401) { wdrop(); C.go('dai-ly'); } else toast(e.message); }
+      });
+    },
+  };
+});
+R['dl-cn-new'] = guard(async () => {
+  if (!work()) return linkForm();
+  let prods = store.get('workProducts', null), err = null;
+  try { prods = await wget('/dealer/products'); store.set('workProducts', prods); }
+  catch (e) { if (e.status === 401) { wdrop(); return unlockPage(); } err = e.message; }
+  const s = shop(), lines = [], ref = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => (b % 36).toString(36)).join('');
+  const fold = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+  return {
+    title: 'Đặt hàng mới', tab: 'dai-ly',
+    html: `<p class="small mut">Đơn vào thẳng phòng kinh doanh. Giá theo chính sách đại lý, KD xác nhận khi lên đơn; trạng thái tự cập nhật ở trang Đơn hàng & công nợ.</p>
+      ${err && !prods ? `<div class="warn">Chưa tải được danh mục: ${esc(err)}</div>` : ''}
+      <div class="card"><div class="row"><b class="grow">Sản phẩm</b><button class="btn sm" id="wa">+ Thêm sản phẩm</button></div><div id="wl" style="margin-top:8px"></div></div>
+      <div class="card"><b>Giao hàng</b><div class="g2"><div><label class="l" for="wr">Người nhận</label><input class="f" id="wr" value="${esc(s.name)}"></div><div><label class="l" for="wp">Số điện thoại</label><input class="f" id="wp" inputmode="tel" value="${esc(s.phone)}"></div></div>
+        <label class="l" for="wd">Địa chỉ giao</label><input class="f" id="wd" value="${esc(s.address)}">
+        <label class="l" for="ww">Mong nhận hàng</label><input class="f" id="ww" type="date" min="${C.isoDay(new Date())}"><div class="tiny mut">Để trống = càng sớm càng tốt</div>
+        <label class="l" for="wn">Ghi chú</label><input class="f" id="wn" maxlength="1000" placeholder="VD: xuất hóa đơn, gửi chành xe…"></div>
+      <button class="btn full" id="wsend">Gửi đơn</button>`,
+    after() {
+      const draw = () => {
+        $('#wl').innerHTML = lines.map((l, i) => `<div class="line" style="grid-template-columns:minmax(0,1fr) 70px 34px;border:0;padding:0;margin-bottom:6px"><span class="small">${esc(l.p.name)}${l.p.code ? ` <span class="tiny mut">${esc(l.p.code)}</span>` : ''}</span><input class="f" type="number" min="1" max="10000" data-q="${i}" value="${l.qty}"><button class="xbtn" data-x="${i}">×</button></div>`).join('') || '<p class="mut small">Thêm ít nhất 1 sản phẩm.</p>';
+        const n = lines.reduce((x, l) => x + l.qty, 0); $('#wsend').textContent = lines.length ? `Gửi đơn · ${lines.length} mã, ${n} sp` : 'Gửi đơn';
+      };
+      draw();
+      $('#wl').addEventListener('input', e => { const i = e.target.dataset.q; if (i != null) { lines[+i].qty = Math.min(10000, Math.max(1, parseInt(e.target.value) || 1)); const n = lines.reduce((x, l) => x + l.qty, 0); $('#wsend').textContent = `Gửi đơn · ${lines.length} mã, ${n} sp`; } });
+      $('#wl').addEventListener('click', e => { const x = e.target.closest('[data-x]'); if (x) { lines.splice(+x.dataset.x, 1); draw(); } });
+      $('#wa').onclick = () => {
+        if (!prods) { toast(err || 'Đang tải danh mục…'); return; }
+        C.modal(`<h3 style="margin-top:0">Chọn sản phẩm</h3><input class="f" id="wq" placeholder="Tên hoặc mã, VD: K5000, loa sub" autocomplete="off"><div id="wqr" style="max-height:55vh;overflow:auto;margin-top:8px"></div><button class="btn full alt" data-close style="margin-top:8px">Đóng</button>`);
+        const show = () => { const q = fold($('#wq').value.trim()); const list = (q ? prods.filter(p => fold(`${p.name} ${p.code || ''} ${p.category || ''}`).includes(q)) : prods).slice(0, 150);
+          $('#wqr').innerHTML = list.map(p => `<a class="card li" href="#" data-p="${esc(p.id)}" style="margin-bottom:6px"><span class="grow"><b class="small">${esc(p.name)}</b><br><span class="tiny mut">${esc([p.code, p.category, p.unit].filter(Boolean).join(' · '))}</span></span><span class="go">+</span></a>`).join('') || '<p class="mut small">Không thấy sản phẩm phù hợp.</p>'; };
+        show(); $('#wq').oninput = show; $('#wq').focus();
+        $('#wqr').onclick = e => { const a = e.target.closest('[data-p]'); if (!a) return; e.preventDefault(); const p = prods.find(x => x.id === a.dataset.p); const same = lines.find(l => l.p.id === p.id); if (same) same.qty += 1; else if (lines.length < 60) lines.push({ p, qty: 1 }); C.closeModal(); draw(); };
+      };
+      $('#wsend').onclick = async () => {
+        if (!lines.length) { toast('Thêm ít nhất 1 sản phẩm'); return; }
+        const v = id => $(id).value.trim() || undefined;
+        const body = { lines: lines.map(l => ({ product_id: l.p.id, qty: l.qty })), client_ref: ref, note: v('#wn'), want_date: v('#ww'), receiver: v('#wr'), phone: v('#wp'), address: v('#wd') };
+        $('#wsend').disabled = true; $('#wsend').textContent = 'Đang gửi…';
+        try { const d = await wpost('/dealer/orders', body); toast(`Đã gửi yêu cầu ${d?.code || ''}. Kinh doanh sẽ xác nhận và lên đơn.`); history.replaceState(null, '', '#dl-cn'); C.render(); }
+        catch (e) { $('#wsend').disabled = false; draw(); if (e.status === 401) { wdrop(); C.go('dai-ly'); } else toast(e.status === 0 ? e.message + ' Đơn chưa gửi: bấm Gửi đơn lại khi có mạng.' : e.message); }
+      };
     },
   };
 });

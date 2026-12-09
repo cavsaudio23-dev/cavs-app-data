@@ -1,5 +1,7 @@
 {
  "note": "Cấu hình khu vực đại lý CAVS Connect. Sửa được trên GitHub, app tự cập nhật.",
+ "work_api": "",
+ "_work_api_huong_dan": "Địa chỉ máy chủ Nhật Hoàng Work, dạng https://<mã dự án>.supabase.co/functions/v1 (giống VITE_API_URL của Work). Điền vào thì đại lý gõ tay mã NH-… là kết nối được, không cần quét QR. Để trống: đại lý kết nối bằng QR hoặc đường link trong tin nhắn nhân viên kinh doanh gửi.",
  "order": {
   "_huong_dan": "Để trống thì app gửi đơn qua Zalo OA + hotline + email trong info.json. Muốn đổi: thêm \"zalo\": \"https://zalo.me/...\", \"zaloLabel\": \"Zalo phòng KD\", \"email\": \"...\", \"phones\": [{\"label\": \"Miền Bắc\", \"phone\": \"...\"}], \"note\": \"...\""
  },
