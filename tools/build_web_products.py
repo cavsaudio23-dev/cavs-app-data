@@ -5,6 +5,8 @@ P = json.load(open(src))['products']
 O = json.load(open('overrides.json'))
 hide = {str(x) for x in O.get('hide', [])}
 new = {str(x) for x in O.get('new', [])}
+if not new:  # dự phòng khi bản web không lấy được ngày đăng: 6 mẫu có mã lớn nhất (đăng gần nhất)
+    new = {str(i) for i in sorted((int(p['id']) for p in P if str(p['id']) not in hide), reverse=True)[:6]}
 def fix(s):
     for a, b in O.get('replace', []):
         s = re.sub(a, b.replace('$', '\\'), s)
@@ -17,7 +19,7 @@ for p in P:
     cats = p['cats'] or O.get('cats', {}).get(p['id'], [])
     price = int(p['price'] or 0)
     out.append({'id': p['id'], 'name': fix(p['name']), 'url': p['url'], 'price': price or None,
-                'lines': lines, 'cats': cats, 'new': p['id'] in new, 'thumb': p['thumbUrl'],
+                'lines': lines, 'cats': cats, 'new': p['id'] in new, 'date': p.get('date', ''), 'thumb': p['thumbUrl'],
                 'images': p['images'], 'html': fix(p['html'])})
 out.sort(key=lambda p: (not p['new'], p['name']))
 json.dump(out, open('web/data/products.json', 'w'), ensure_ascii=False, separators=(',', ':'))

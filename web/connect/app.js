@@ -49,7 +49,32 @@ C.ready = (async () => {
   D.guideById = {};
   for (const g of (D.guides?.products || [])) D.guideById[String(g.id)] = g;
   for (const p of D.products) { const g = D.guideById[p.id]; p.localThumb = g?.img ? '../../guides/' + g.img : null; }
+  C.autoNew();
 })();
+/* Sản phẩm mới tự động (dải cam): sản phẩm đăng trên cavsaudio.vn trong 30 ngày gần nhất, mới nhất trước;
+   chưa đủ 4 mẫu thì lấy thêm mẫu đăng gần nhất. Không lấy được ngày đăng thì giữ danh sách có sẵn trong products.json. */
+C.pickNew = (products, now, days = 30, min = 4) => {
+  const t = p => (p.date ? Date.parse(p.date) : 0) || 0, cut = now - days * 864e5, out = [];
+  for (const p of [...products].sort((a, b) => t(b) - t(a) || (+b.id || 0) - (+a.id || 0))) {
+    const fresh = t(p) > cut;
+    if (fresh || out.length < min) out.push(p);
+    if (!fresh && out.length >= min) break;
+  }
+  return out;
+};
+C.autoNew = async () => {
+  try {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 6000);
+    const r = await fetch('https://cavsaudio.vn/wp-json/wp/v2/product?per_page=100&orderby=date&order=desc&_fields=id,date', { signal: ctl.signal });
+    clearTimeout(tm); if (!r.ok) return;
+    const dates = {}; for (const e of await r.json()) dates[String(e.id)] = e.date;
+    if (!Object.keys(dates).length) return;
+    for (const p of D.products) p.date = dates[p.id] || p.date || '';
+    const nw = C.pickNew(D.products, Date.now());
+    D.products.forEach(p => { p.new = nw.includes(p); p.newRank = nw.indexOf(p); });
+    if ((location.hash.slice(1) || 'san-pham') === 'san-pham' && C.render) C.render();
+  } catch (_) {}
+};
 C.prodById = id => D.products.find(p => p.id === String(id));
 C.thumb = p => p.localThumb || p.thumb;
 /** Mã model trong tên sản phẩm (X600, QX4.16, TX12…). */
@@ -114,7 +139,7 @@ function productList() {
   return Object.entries(groups).sort((a, b) => b[1].length - a[1].length).map(([c, ps]) => `<div class="area">${esc(c)} <span class="mut small" style="font-weight:500">· ${ps.length} mẫu</span></div><div class="grid">${ps.map(C.card).join('')}</div>`).join('');
 }
 R['san-pham'] = () => {
-  const nw = D.products.filter(p => p.new);
+  const nw = D.products.filter(p => p.new).sort((a, b) => (a.newRank ?? 0) - (b.newRank ?? 0));
   return {
     title: 'Sản phẩm CAVS',
     act: '<a class="act" href="#cong-trinh">Công trình</a>',
