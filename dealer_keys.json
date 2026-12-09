@@ -1,11 +1,12 @@
 {
- "note": "Mã kích hoạt khu vực đại lý CAVS Connect. Chỉ có muối + băm, không có mã gốc. Thu hồi: \"active\": false. Đổi tên hiển thị: sửa \"name\" (mã vẫn dùng được).",
+ "note": "Mã kích hoạt khu vực đại lý CAVS Connect. Chỉ có muối + băm, không có mã gốc. Thu hồi: \"active\": false. Đổi tên hiển thị: sửa \"name\" (mã vẫn dùng được). Nhân viên phụ trách: ghi mã vào \"kd\" của từng đại lý (binh, quoc, thien…); tên, số điện thoại sửa ở mục \"kd\" bên dưới. Đại lý chưa gán thì app hiện số chung \"kd_chung\".",
  "keys": [
   {
    "id": "D001",
    "name": "DOANH NGHIỆP ĐIỆN MÁY HÙNG SƠN",
    "salt": "ba429597c5f66077",
-   "hash": "76de51a149e6d4ac3d953f76e64300b2d84502623a3de43f987d1697de8099e4"
+   "hash": "76de51a149e6d4ac3d953f76e64300b2d84502623a3de43f987d1697de8099e4",
+   "kd": "binh"
   },
   {
    "id": "D002",
@@ -239,25 +240,29 @@
    "id": "D040",
    "name": "TÂN TIẾN AUDIO",
    "salt": "b976e8f4770e80dc",
-   "hash": "0762d02dd5f9670d22fee9583cb5829c523de1222760946d7d3c17b8f134bf22"
+   "hash": "0762d02dd5f9670d22fee9583cb5829c523de1222760946d7d3c17b8f134bf22",
+   "kd": "thien"
   },
   {
    "id": "D041",
    "name": "ĐIỆN MÁY ÚT ĐỒNG TIẾN",
    "salt": "1b5799294a8287c1",
-   "hash": "e270097816c19e26f40424ceba352116b033faf4dbbbd466b1611e828767df59"
+   "hash": "e270097816c19e26f40424ceba352116b033faf4dbbbd466b1611e828767df59",
+   "kd": "thien"
   },
   {
    "id": "D042",
    "name": "ĐIỆN MÁY NGUYÊN MẬU TỶ",
    "salt": "d7b40d5265776784",
-   "hash": "02edf3198bd24a3723c7c2a81e0ee6c3c6fe537df297121c2c31979ed9f438fa"
+   "hash": "02edf3198bd24a3723c7c2a81e0ee6c3c6fe537df297121c2c31979ed9f438fa",
+   "kd": "thien"
   },
   {
    "id": "D043",
    "name": "ÂM THANH CÀ MAU",
    "salt": "63afb830390e6506",
-   "hash": "0d820710be0e171a0c07d45163044713531ab4f1da1ec31dba1ac5511890e355"
+   "hash": "0d820710be0e171a0c07d45163044713531ab4f1da1ec31dba1ac5511890e355",
+   "kd": "thien"
   },
   {
    "id": "D044",
@@ -269,7 +274,8 @@
    "id": "D045",
    "name": "NGUYỄN KHOA AUDIO",
    "salt": "52e6a4d9e2a4c8c9",
-   "hash": "f31321b6addc3d93d2ce8bafc238155a69069dff5b74755fd81704047eb73373"
+   "hash": "f31321b6addc3d93d2ce8bafc238155a69069dff5b74755fd81704047eb73373",
+   "kd": "thien"
   },
   {
    "id": "D046",
@@ -293,31 +299,36 @@
    "id": "D049",
    "name": "ĐIỆN MÁY MỸ ĐỨC SA ĐÉC",
    "salt": "1664c2c72cd51c52",
-   "hash": "1339eb8b9530ab0495c9dde202b1b97470466cfb2ac7dad76cfc97167791ef33"
+   "hash": "1339eb8b9530ab0495c9dde202b1b97470466cfb2ac7dad76cfc97167791ef33",
+   "kd": "thien"
   },
   {
    "id": "D050",
    "name": "ĐIỆN MÁY TÂM DŨNG",
    "salt": "2c498bb2b6c61f8f",
-   "hash": "795244e7a7df7454ceba2cd56cc013b648a47bb2f3c8e912383a6b030c538f37"
+   "hash": "795244e7a7df7454ceba2cd56cc013b648a47bb2f3c8e912383a6b030c538f37",
+   "kd": "thien"
   },
   {
    "id": "D051",
    "name": "NGUYỄN CHƯƠNG AUDIO",
    "salt": "301bfe8a1b361211",
-   "hash": "c65edc5acfeb7955360dffb0505cb9111570532a311572feb63c352d3f6f1116"
+   "hash": "c65edc5acfeb7955360dffb0505cb9111570532a311572feb63c352d3f6f1116",
+   "kd": "thien"
   },
   {
    "id": "D052",
    "name": "ĐIỆN MÁY QUẢNG LỢI",
    "salt": "5b28857178bb2b5f",
-   "hash": "6801440ac3f153afa2852151b99152405110ad32a302933fac9732467f5f634c"
+   "hash": "6801440ac3f153afa2852151b99152405110ad32a302933fac9732467f5f634c",
+   "kd": "thien"
   },
   {
    "id": "D053",
    "name": "TUẤN DŨNG AUDIO",
    "salt": "0139bc168e0e0bd8",
-   "hash": "c36bb86437efcc257a5f1cf7c907a7b2d66bb95067a6e263c861c84526b662c6"
+   "hash": "c36bb86437efcc257a5f1cf7c907a7b2d66bb95067a6e263c861c84526b662c6",
+   "kd": "thien"
   },
   {
    "id": "D054",
@@ -335,7 +346,8 @@
    "id": "D056",
    "name": "ĐIỆN MÁY DŨNG SĨ",
    "salt": "b00078e0040eb6f8",
-   "hash": "0ca7d7f771ea749fd6f3c8b5146680fa51ca829045e390c6f5592880df7101f5"
+   "hash": "0ca7d7f771ea749fd6f3c8b5146680fa51ca829045e390c6f5592880df7101f5",
+   "kd": "thien"
   },
   {
    "id": "D057",
@@ -353,13 +365,15 @@
    "id": "D059",
    "name": "AUDIO SANH BẾN TRE",
    "salt": "2d32ee4ec863ec19",
-   "hash": "f68dba8ca7759df4fe833b43a97cc00cb6799ff553caa3fa67bee5eac1d8c711"
+   "hash": "f68dba8ca7759df4fe833b43a97cc00cb6799ff553caa3fa67bee5eac1d8c711",
+   "kd": "thien"
   },
   {
    "id": "D060",
    "name": "ĐIỆN MÁY NGHĨA THÀNH",
    "salt": "6d20c84cef118081",
-   "hash": "ce9c47aa6736719b46311dd2463cae3c18c66031547dadbed2b5fd995807b73a"
+   "hash": "ce9c47aa6736719b46311dd2463cae3c18c66031547dadbed2b5fd995807b73a",
+   "kd": "thien"
   },
   {
    "id": "D061",
@@ -371,13 +385,15 @@
    "id": "D062",
    "name": "ÂM THANH HOÀNG VŨ",
    "salt": "ddac16ab6b6b40de",
-   "hash": "ef7d130ac14a6e742a9ebce1b31372da7f865629f3fa1b0170bfa979d17116e2"
+   "hash": "ef7d130ac14a6e742a9ebce1b31372da7f865629f3fa1b0170bfa979d17116e2",
+   "kd": "thien"
   },
   {
    "id": "D063",
    "name": "ĐIỆN MÁY MINH ĐEN",
    "salt": "15c40bbd621bbcf3",
-   "hash": "58747a8670d57306d5a62cfcc95c011a2baa1bd6eb7dacdea5b03762b1b05ee7"
+   "hash": "58747a8670d57306d5a62cfcc95c011a2baa1bd6eb7dacdea5b03762b1b05ee7",
+   "kd": "thien"
   },
   {
    "id": "D064",
@@ -389,19 +405,22 @@
    "id": "D065",
    "name": "ĐIỆN MÁY NAM CẦN THƠ",
    "salt": "5e7c577bf100691d",
-   "hash": "eb4d7a8d640339f63e7db27ae14f459bcbbc2a17ce9bb8c692f91b93d48a6a7b"
+   "hash": "eb4d7a8d640339f63e7db27ae14f459bcbbc2a17ce9bb8c692f91b93d48a6a7b",
+   "kd": "thien"
   },
   {
    "id": "D066",
    "name": "PHỤNG CẦN THƠ",
    "salt": "f8430234ae64ddae",
-   "hash": "5a22b1988657a41da2e434793e9b0923fa54e4baf8b17510b7cf48fbb7e097ef"
+   "hash": "5a22b1988657a41da2e434793e9b0923fa54e4baf8b17510b7cf48fbb7e097ef",
+   "kd": "thien"
   },
   {
    "id": "D067",
    "name": "CÔNG TY SI-HA CẦN THƠ",
    "salt": "3d0d2c6368fafc15",
-   "hash": "71b40c1e3c0f335870ab2a1126645eeebd182060c218014d07a5f4b2289024da"
+   "hash": "71b40c1e3c0f335870ab2a1126645eeebd182060c218014d07a5f4b2289024da",
+   "kd": "thien"
   },
   {
    "id": "D068",
@@ -419,13 +438,15 @@
    "id": "D070",
    "name": "ĐIỆN TỬ CHƯƠNG",
    "salt": "7ae7546761628da3",
-   "hash": "824579adc91f47db3a81f5ca957cc99f4f424faf4cd250c2e496496319a59a97"
+   "hash": "824579adc91f47db3a81f5ca957cc99f4f424faf4cd250c2e496496319a59a97",
+   "kd": "thien"
   },
   {
    "id": "D071",
    "name": "ÂM THANH QUỐC SỬ",
    "salt": "8c392a043b3b24bb",
-   "hash": "5ff083c6cecca4b266b0b2164d9e7f7eae92301d9bdeb94e323771d4e5e5288c"
+   "hash": "5ff083c6cecca4b266b0b2164d9e7f7eae92301d9bdeb94e323771d4e5e5288c",
+   "kd": "thien"
   },
   {
    "id": "D072",
@@ -437,7 +458,8 @@
    "id": "D073",
    "name": "CÔNG TY TNHH TRUNG TÂM ĐIỆN MÁY THIỆN NỞ",
    "salt": "4cdeb8cc0d7e3286",
-   "hash": "78f2f6b162e6ca646968db5d1eeeab788b9fba7467381eaf42cd3e46262aa12c"
+   "hash": "78f2f6b162e6ca646968db5d1eeeab788b9fba7467381eaf42cd3e46262aa12c",
+   "kd": "thien"
   },
   {
    "id": "D074",
@@ -449,7 +471,8 @@
    "id": "D075",
    "name": "CÔNG TY TNHH THƯƠNG MẠI & DỊCH VỤ THƯ KIM ANH",
    "salt": "cbeb9dfb2f30b3ba",
-   "hash": "59192919c933c84190c1de561a62fdc0283eb849dd0c2283a7eb206e35313e5f"
+   "hash": "59192919c933c84190c1de561a62fdc0283eb849dd0c2283a7eb206e35313e5f",
+   "kd": "quoc"
   },
   {
    "id": "D076",
@@ -461,37 +484,43 @@
    "id": "D077",
    "name": "MINH PHÁT AUDIO",
    "salt": "cc97fd3f876211d7",
-   "hash": "f1b7fde16ff63fa67502fd55686cd0ebf563111230e483b06689103824b94c69"
+   "hash": "f1b7fde16ff63fa67502fd55686cd0ebf563111230e483b06689103824b94c69",
+   "kd": "quoc"
   },
   {
    "id": "D078",
    "name": "ĐIỆN TỬ THẾ HIẾU",
    "salt": "75e4e6a30d45c6b7",
-   "hash": "c853d082fc9ecf9295bea77842fe0cdb4fe6a7bf50c080cc2be23462408ef0d1"
+   "hash": "c853d082fc9ecf9295bea77842fe0cdb4fe6a7bf50c080cc2be23462408ef0d1",
+   "kd": "binh"
   },
   {
    "id": "D079",
    "name": "ĐIỆN TỬ TRUNG HẬU",
    "salt": "978b415aa1005a03",
-   "hash": "ddddf8153c1c0f97f64b46d5af708ccb34cb89261c93f94a97ebbb34cc6815ee"
+   "hash": "ddddf8153c1c0f97f64b46d5af708ccb34cb89261c93f94a97ebbb34cc6815ee",
+   "kd": "thien"
   },
   {
    "id": "D080",
    "name": "ĐIỆN TỬ 9999",
    "salt": "12bb535b2fbba1d4",
-   "hash": "64e38f613d4fdc5ea238240c95361a1ccac1c78729797f9c5bf7829792d2e516"
+   "hash": "64e38f613d4fdc5ea238240c95361a1ccac1c78729797f9c5bf7829792d2e516",
+   "kd": "thien"
   },
   {
    "id": "D081",
    "name": "ĐIỆN TỬ HÙNG MAI",
    "salt": "74ece7172a8d6615",
-   "hash": "f5ef3fd0cb9bbeedca0cc7c924775963aa95f37262060f9a6439fb2a767dcaf3"
+   "hash": "f5ef3fd0cb9bbeedca0cc7c924775963aa95f37262060f9a6439fb2a767dcaf3",
+   "kd": "thien"
   },
   {
    "id": "D082",
    "name": "CẦN AUDIO",
    "salt": "a8c815b35451d82a",
-   "hash": "b81d6cac91f882706b862c81b1213e79a0b87d249a0b44668bf8fae9a5926d9d"
+   "hash": "b81d6cac91f882706b862c81b1213e79a0b87d249a0b44668bf8fae9a5926d9d",
+   "kd": "thien"
   },
   {
    "id": "D083",
@@ -503,13 +532,15 @@
    "id": "D084",
    "name": "PHÚC TRƯỜNG AUDIO",
    "salt": "5c5c40a27065e848",
-   "hash": "0f928abe1c937201a68f5471dec8fe1b356df5e51f36fd496bf2910c314c5f7e"
+   "hash": "0f928abe1c937201a68f5471dec8fe1b356df5e51f36fd496bf2910c314c5f7e",
+   "kd": "binh"
   },
   {
    "id": "D085",
    "name": "HOÀNG TUẤN AUDIO",
    "salt": "d2c12442ebb54cfa",
-   "hash": "61da03b0a8cf7531140a9a29be2230b92cff421a74858acec5e7f59b2a4a5c9d"
+   "hash": "61da03b0a8cf7531140a9a29be2230b92cff421a74858acec5e7f59b2a4a5c9d",
+   "kd": "thien"
   },
   {
    "id": "D086",
@@ -521,13 +552,15 @@
    "id": "D087",
    "name": "ĐIỆN MÁY NAM TRUNG",
    "salt": "073dfc3eb09cf777",
-   "hash": "bb0c450d921f820bda44aede3cd641fade2e9f9a3981dbc34683fdebf31f3aca"
+   "hash": "bb0c450d921f820bda44aede3cd641fade2e9f9a3981dbc34683fdebf31f3aca",
+   "kd": "binh"
   },
   {
    "id": "D088",
    "name": "ĐIỆN TỬ TRUNG THIẾT",
    "salt": "847a27f0d95fedc9",
-   "hash": "a16719b178fcd9ee0f1eda2ffedba879b2f0fc917e3c0f50810af782eb5fca84"
+   "hash": "a16719b178fcd9ee0f1eda2ffedba879b2f0fc917e3c0f50810af782eb5fca84",
+   "kd": "thien"
   },
   {
    "id": "D089",
@@ -539,25 +572,29 @@
    "id": "D090",
    "name": "ĐIỆN TỬ PHƯỚC DŨNG",
    "salt": "0c9f8a73c5809230",
-   "hash": "4637c0ee493db6761e7d905933f0a90cc25748278242ddb886d4882836c38c1a"
+   "hash": "4637c0ee493db6761e7d905933f0a90cc25748278242ddb886d4882836c38c1a",
+   "kd": "quoc"
   },
   {
    "id": "D091",
    "name": "ĐIỆN MÁY HƯNG THỊNH",
    "salt": "178f729be1b4bd0d",
-   "hash": "edd8f92bef41796a88b37c8b046c498305cecdfa2f8e1f4aa2467dc3d25f2e64"
+   "hash": "edd8f92bef41796a88b37c8b046c498305cecdfa2f8e1f4aa2467dc3d25f2e64",
+   "kd": "quoc"
   },
   {
    "id": "D092",
    "name": "KIM PHAT AUDIO",
    "salt": "189523105ea8aa5e",
-   "hash": "8c1bb8588806ff38781cd4150a77ea4e2bb2cc2c6afbbcb47b7d18c8bc4723c2"
+   "hash": "8c1bb8588806ff38781cd4150a77ea4e2bb2cc2c6afbbcb47b7d18c8bc4723c2",
+   "kd": "binh"
   },
   {
    "id": "D093",
    "name": "ĐIỆN MÁY CHỢ BÀ ĐIỂM",
    "salt": "376be1058e952d3a",
-   "hash": "254386fe253574fbb14ad22bfd7e4f5ea93607eb0395a23b322a7d7f79f8d5c4"
+   "hash": "254386fe253574fbb14ad22bfd7e4f5ea93607eb0395a23b322a7d7f79f8d5c4",
+   "kd": "binh"
   },
   {
    "id": "D094",
@@ -575,25 +612,29 @@
    "id": "D096",
    "name": "ĐIỆN MÁY TẤN TÀI",
    "salt": "6e762e3a1278885f",
-   "hash": "d8fbd0ea259b1a79c4e9a8ef27ed484b69225e24202fc064ad4c0130bcd7abda"
+   "hash": "d8fbd0ea259b1a79c4e9a8ef27ed484b69225e24202fc064ad4c0130bcd7abda",
+   "kd": "thien"
   },
   {
    "id": "D097",
    "name": "ĐIỆN MÁY 105 HÒN ĐẤT",
    "salt": "72163846a55056ce",
-   "hash": "8f309ee69b0bfa49e42ba2c6887016b851a2f5736ccb312832a7cce2560af067"
+   "hash": "8f309ee69b0bfa49e42ba2c6887016b851a2f5736ccb312832a7cce2560af067",
+   "kd": "thien"
   },
   {
    "id": "D098",
    "name": "HOÀNG KIÊN AUDIO",
    "salt": "77ef94ca1719f699",
-   "hash": "95c9728e9bd990323ae3d98231ac62d734f358a7c3519dd0fd0d3b3955fb61b2"
+   "hash": "95c9728e9bd990323ae3d98231ac62d734f358a7c3519dd0fd0d3b3955fb61b2",
+   "kd": "thien"
   },
   {
    "id": "D099",
    "name": "ĐIỆN MÁY HỒNG NGỌC",
    "salt": "b4443f85bd427c44",
-   "hash": "e96297e23020e3cb225fd03fe9e142148534395bcd0d00906f133ce7b207f633"
+   "hash": "e96297e23020e3cb225fd03fe9e142148534395bcd0d00906f133ce7b207f633",
+   "kd": "thien"
   },
   {
    "id": "DP01",
@@ -714,6 +755,35 @@
    "name": "Đại lý CAVS (DP20)",
    "salt": "d4a640fc642baf91",
    "hash": "7d0776fc08ffa85f0e38c677c99a8035d459be92f5b8107e691c177b4fe82e5d"
+  }
+ ],
+ "kd": {
+  "binh": {
+   "name": "Mr Bình",
+   "role": "Trưởng phòng Kinh doanh",
+   "phone": ""
+  },
+  "quoc": {
+   "name": "Mr Quốc",
+   "role": "Kinh doanh",
+   "phone": ""
+  },
+  "thien": {
+   "name": "Mr Thiện",
+   "role": "Kinh doanh",
+   "phone": ""
+  }
+ },
+ "kd_chung": [
+  {
+   "name": "Kinh doanh miền Bắc",
+   "role": "Hotline",
+   "phone": "0967 6886 05"
+  },
+  {
+   "name": "Kinh doanh miền Nam",
+   "role": "Hotline",
+   "phone": "0973 965 165"
   }
  ]
 }
