@@ -544,12 +544,16 @@ R['dl-dh-'] = guard(numb => {
       $('#ol').addEventListener('input', e => { const i = e.target.dataset.q; if (i != null) { o.lines[+i].qty = Math.max(1, parseInt(e.target.value) || 1); save(); } });
       $('#ol').addEventListener('click', e => { const x = e.target.closest('[data-x]'); if (x) { o.lines.splice(+x.dataset.x, 1); draw(); } });
       for (const [id, k] of [['#or', 'receiver'], ['#op', 'phone'], ['#od', 'address'], ['#on', 'note'], ['#ow', 'wantDate']]) $(id).oninput = e => { o[k] = e.target.value; save(); };
-      $('#os').onchange = e => { o.status = e.target.value; save(); };
+      $('#os').onchange = e => { const was = o.status; o.status = e.target.value; save();
+        if (o.status === ORDER_STATUS[4] && was !== o.status && !o.draft && confirm('Đổi trạng thái chỉ lưu trên máy này. Gửi tin báo hủy qua Zalo để phòng kinh doanh không giao đơn này?')) sendCancel(); };
       const valid = () => { if (!o.lines.length) { toast('Thêm ít nhất 1 sản phẩm'); return false; } if (!o.address || !o.phone) { toast('Điền địa chỉ giao và số điện thoại người nhận'); return false; } return true; };
-      $('#osend').onclick = async () => { if (!valid()) return; o.draft = false; save(); await C.copy(orderText(o), `Đã copy đơn. Trong ${zl}, dán và gửi.`); window.open(zalo, '_blank'); };
-      $('#oshare').onclick = () => valid() && C.share(orderText(o), null, 'Đơn ' + o.number);
+      // Đơn đã gửi rồi mà gửi lại: ghi rõ là bản sửa để KD bỏ tin cũ.
+      const sendText = () => (!o.draft || o.sentOnce ? `SỬA ĐƠN ${o.number} – thay cho tin đã gửi trước\n\n` : '') + orderText(o);
+      const sendCancel = async () => { const s = shop(), u = unlocked() || {}; await C.copy(`HỦY ĐƠN ${o.number} – ${s.name || u.name || ''}\nNhờ phòng kinh doanh bỏ đơn này, không giao.`, `Đã copy tin báo hủy. Trong ${zl}, dán và gửi.`); window.open(zalo, '_blank'); };
+      $('#osend').onclick = async () => { if (!valid()) return; const t = sendText(); o.draft = false; o.sentOnce = true; save(); await C.copy(t, `Đã copy đơn. Trong ${zl}, dán và gửi.`); window.open(zalo, '_blank'); };
+      $('#oshare').onclick = () => { if (!valid()) return; const t = sendText(); o.draft = false; o.sentOnce = true; save(); C.share(t, null, 'Đơn ' + o.number); };
       const m = $('#omail'); if (m) m.onclick = e => { e.preventDefault(); if (valid()) location.href = `mailto:${email}?subject=${encodeURIComponent('Đơn đặt hàng ' + o.number)}&body=${encodeURIComponent(orderText(o))}`; };
-      $('#odel').onclick = () => { store.set('orders', store.get('orders', []).filter(x => x.number !== o.number)); history.back(); };
+      $('#odel').onclick = () => { if (!confirm(`Xóa đơn ${o.number} khỏi danh sách trên máy này?` + (o.draft ? '' : '\nĐơn đã gửi KD: muốn hủy thì chọn trạng thái "Đã hủy" để gửi tin báo hủy trước.'))) return; store.set('orders', store.get('orders', []).filter(x => x.number !== o.number)); history.back(); };
     },
   };
 });
@@ -598,18 +602,24 @@ R['dl-bh-'] = guard(idx => {
         <label class="l" for="wa">Địa chỉ</label><input class="f" id="wa" value="${esc(w.address)}"></div>
       <div class="card"><b>Trạng thái kích hoạt</b><select class="f" id="ws" style="margin-top:8px">${WAR_STATUS.map(s => `<option ${s === w.status ? 'selected' : ''}>${s}</option>`).join('')}</select>
         <p class="tiny mut">Chỉ chọn "Đã có xác nhận" khi đã nhận SMS phản hồi hoặc tra cứu thấy máy trên trang bảo hành.</p>
-        <a class="btn full ok" id="wsms" href="#">Gửi SMS kích hoạt tới ${esc(kit.smsTo)}</a></div>
+        <a class="btn full ok" id="wsms" href="#">Gửi SMS kích hoạt tới ${esc(kit.smsTo)}</a>
+        <div id="wwrong" class="warn" style="display:none;margin-top:10px"><b>Đã gửi SMS kích hoạt với mã ${esc(w.smsCode || '')}</b><br><span class="small">Sửa mã ở đây không đổi được bảo hành đã kích hoạt. Báo CAVS chuyển sang mã đúng, rồi gửi SMS lại với mã đúng.</span><br><button type="button" class="btn sm" id="wfix" style="margin-top:8px">Báo CAVS sửa mã qua Zalo</button></div></div>
       <div class="row"><button class="btn" type="submit">Lưu sổ</button><button type="button" class="btn alt" id="wslip">Phiếu cho khách</button><button type="button" class="btn alt" id="wshare">Gửi khách</button>${isNew ? '' : '<button type="button" class="btn red" id="wdel">Xóa khỏi sổ</button>'}</div></form>`,
     after() {
       const read = () => Object.assign(w, { code: $('#wc').value.trim(), model: $('#wm').value.trim(), saleDate: $('#wd').value || C.isoDay(new Date()), termMonths: Math.max(1, parseInt($('#wt').value) || 12), customer: $('#wn').value.trim(), phone: $('#wp').value.trim(), address: $('#wa').value.trim(), status: $('#ws').value });
       const saveW = () => { read(); const list = store.get('warranty', []); if (isNew) { if (!w._saved) { list.unshift(w); w._saved = true; } else list[0] = w; } else list[+idx] = w; store.set('warranty', list.map(x => { const { _saved, ...r } = x; return r; })); };
       $('#wscan').onclick = () => C.scanOnce(code => { $('#wc').value = code; const p = C.matchProduct(code); if (p) { $('#wm').value = C.modelTokens(p.name)[0] || p.name; $('#wt').value = C.termOf(p); } });
       $('#wpick').onclick = () => pickProduct(p => { $('#wm').value = C.modelTokens(p.name)[0] || p.name; $('#wt').value = C.termOf(p); });
-      $('#wsms').onclick = e => { e.preventDefault(); read(); if (!w.code) { toast('Cần mã tem bảo hành'); return; } $('#ws').value = WAR_STATUS[1]; saveW(); location.href = smsLink(kit.smsTo, kit.smsBody.replace('{code}', w.code.toUpperCase())); };
+      const wrongUI = () => { $('#wwrong').style.display = w.smsCode && w.smsCode !== $('#wc').value.trim().toUpperCase() ? '' : 'none'; };
+      $('#wc').addEventListener('input', wrongUI); wrongUI();
+      $('#wfix').onclick = async () => { read(); const s = shop(), u = unlocked() || {}, kd = kdOf();
+        await C.copy(`NHỜ SỬA KÍCH HOẠT BẢO HÀNH – ${s.name || u.name || ''}\nĐã gửi SMS kích hoạt nhầm mã: ${w.smsCode}\nMã đúng: ${w.code.toUpperCase()}\nModel: ${w.model} · Bán ngày ${C.dmy(w.saleDate)}`, 'Đã copy tin. Dán vào Zalo và gửi.');
+        window.open(kd ? kdZalo(kd) : (D.kit?.order?.zalo || C.zaloUrl()), '_blank'); };
+      $('#wsms').onclick = e => { e.preventDefault(); read(); if (!w.code) { toast('Cần mã tem bảo hành'); return; } $('#ws').value = WAR_STATUS[1]; w.smsCode = w.code.toUpperCase(); saveW(); location.href = smsLink(kit.smsTo, kit.smsBody.replace('{code}', w.code.toUpperCase())); };
       $('#wf').onsubmit = e => { e.preventDefault(); saveW(); toast('Đã lưu vào sổ bảo hành'); C.go('dl-bh'); };
       $('#wslip').onclick = () => { read(); if (!w.code || !w.model) { toast('Cần mã tem bảo hành và model'); return; } C.print(warrantyPaper(w)); };
       $('#wshare').onclick = () => { read(); const s = shop(); C.share(`PHIẾU BẢO HÀNH CAVS\nSản phẩm: ${w.model}\nMã tem: ${w.code}\nKhách: ${w.customer} · ${w.phone}\nNgày mua: ${C.dmy(w.saleDate)}\nThời hạn: ${w.termMonths} tháng (dự kiến đến ${C.dmy(expiry(w))})\nNơi mua: ${s.name} · ${s.phone}\nTra cứu: ${D.info?.warrantyUrl || 'https://baohanh.nhathoang.vn/'}`); };
-      const d = $('#wdel'); if (d) d.onclick = () => { const l = store.get('warranty', []); l.splice(+idx, 1); store.set('warranty', l); C.go('dl-bh'); };
+      const d = $('#wdel'); if (d) d.onclick = () => { if (!confirm('Xóa máy này khỏi sổ bảo hành?' + (w.smsCode ? '\nBảo hành đã kích hoạt ở CAVS vẫn giữ. Gửi nhầm mã thì bấm "Báo CAVS sửa mã" trước.' : ''))) return; const l = store.get('warranty', []); l.splice(+idx, 1); store.set('warranty', l); C.go('dl-bh'); };
     },
   };
 });

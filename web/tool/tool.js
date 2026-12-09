@@ -57,9 +57,9 @@ let done = new Set(S.get('wfDone', [])); let wfStep = S.get('wfStep', -1);
 const saveWf = () => { S.set('wfDone', [...done]); S.set('wfStep', wfStep); };
 function wfBanner(h) {
   if (wfStep < 0 || STEPS[wfStep][3] !== h) return '';
-  return `<div class="warn row" id="wfb"><span class="grow"><b>Bước ${wfStep + 1}: ${STEPS[wfStep][0]}</b><br><span class="small">${STEPS[wfStep][2]}</span></span><button class="btn sm" id="wfDone">Bước này xong</button><a class="btn sm ghost" href="#quy-trinh">Quay lại quy trình</a></div>`;
+  return `<div class="warn row" id="wfb"><span class="grow"><b>Bước ${wfStep + 1}: ${STEPS[wfStep][0]}</b><br><span class="small">${STEPS[wfStep][2]}</span></span>${done.has(wfStep) ? '<button class="btn sm ghost" id="wfUndo">Chưa xong (bỏ dấu)</button>' : '<button class="btn sm" id="wfDone">Bước này xong</button>'}<a class="btn sm ghost" href="#quy-trinh">Quay lại quy trình</a></div>`;
 }
-function bindWf() { const b = $('#wfDone'); if (b) b.onclick = () => { done.add(wfStep); const nx = STEPS.findIndex((_, i) => !done.has(i)); wfStep = -1; saveWf(); toast(nx < 0 ? 'Đã xong cả 7 bước' : `Tiếp theo: Bước ${nx + 1}`); location.hash = 'quy-trinh'; }; }
+function bindWf() { const u = $('#wfUndo'); if (u) u.onclick = () => { done.delete(wfStep); wfStep = -1; saveWf(); toast('Đã bỏ dấu xong của bước này'); location.hash = 'quy-trinh'; }; const b = $('#wfDone'); if (b) b.onclick = () => { done.add(wfStep); const nx = STEPS.findIndex((_, i) => !done.has(i)); wfStep = -1; saveWf(); toast(nx < 0 ? 'Đã xong cả 7 bước' : `Tiếp theo: Bước ${nx + 1}`); location.hash = 'quy-trinh'; }; }
 R['quy-trinh'] = () => {
   const next = STEPS.findIndex((_, i) => !done.has(i));
   return {

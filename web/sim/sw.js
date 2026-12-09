@@ -1,5 +1,5 @@
 /* Cho phép mở CAVS Mô phỏng 3D khi mất mạng: luôn lấy bản mới từ mạng, mất mạng thì dùng bản đã lưu. */
-const CACHE = 'sim-v1';
+const CACHE = 'sim-v2';
 const SHELL = ["./", "index.html", "sim.js", "../tool/engine.js", "../assets/sim-192.png", "../assets/cavs-logo-white.png", "../assets/cavs-logo-black.png"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('sim-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

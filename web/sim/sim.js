@@ -185,7 +185,7 @@ $('#sym').onchange = e => { st.sym = e.target.checked; save(); };
 $('#presets').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; const p = PRESETS[+b.dataset.p]; st.room = { ...p[1] }; st.use = p[2]; st.roomId = null; st.sp = recommend(st.room, st.use)[1][2]; st.sel = 0; roomUI(); spUI(); recompute(); });
 $('#recs').addEventListener('click', e => { const b = e.target.closest('[data-rec]'); if (!b) return; st.sp = recommend(st.room, st.use)[+b.dataset.rec][2]; st.sel = 0; spUI(); recompute(); toast('Đã dùng cấu hình ' + recommend(st.room, st.use)[+b.dataset.rec][0]); });
 $('#addBtn').onclick = () => { const m = M($('#addModel').value), R = st.room; st.sp.push(m.kind === 'sub' ? P(m.id, .8, R.W / 2, .35, 0, 0) : P(m.id, .8, R.W / 2, Math.min(R.H - .5, 2.5), 0, -5)); st.sel = st.sp.length - 1; spUI(); recompute(); };
-$('#spList').addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (d) { st.sp.splice(+d.dataset.del, 1); st.sel = Math.min(st.sel, st.sp.length - 1); spUI(); recompute(); return; } const h = e.target.closest('[data-sel]'); if (h) { st.sel = +h.dataset.sel; spUI(); draw(); } });
+$('#spList').addEventListener('click', e => { const d = e.target.closest('[data-del]'); if (d) { if (!confirm(`Xóa loa ${+d.dataset.del + 1}. ${M(st.sp[+d.dataset.del].m).name}?`)) return; st.sp.splice(+d.dataset.del, 1); st.sel = Math.min(st.sel, st.sp.length - 1); spUI(); recompute(); return; } const h = e.target.closest('[data-sel]'); if (h) { st.sel = +h.dataset.sel; spUI(); draw(); } });
 $('#spList').addEventListener('input', e => {
   const t = e.target; if (!t.dataset.k || t.dataset.k === 'm') return; const i = +t.dataset.i, s = st.sp[i], k = t.dataset.k, mi = st.sym ? mirrorOf(i) : -1;
   if (t.type === 'checkbox') { s.inv = t.checked; if (mi >= 0) st.sp[mi].inv = t.checked; }
@@ -222,10 +222,19 @@ $('#cpGo').onclick = () => {
 };
 function openRoom(r) { st.roomId = r.id; st.use = r.use; st.room = { L: r.L, W: r.W, H: r.H, aud: r.aud, ear: r.use === 2 ? 1.7 : 1.2, fin: r.fin }; st.sp = recommend(st.room, st.use)[1][2]; st.sel = 0; st.view = '3d'; location.hash = 'mo-phong'; roomUI(); spUI(); recompute(); }
 function savedUI() {
-  $('#savedList').innerHTML = rooms.length ? rooms.map(r => `<div class="card"><div class="row"><div style="flex:1"><h2 style="margin:0">${esc(r.name)}</h2><div class="note">${fmt(r.L, 1)} × ${fmt(r.W, 1)} × ${fmt(r.H, 1)} m · ${USES[r.use]} · ${new Date(r.created).toLocaleDateString('vi-VN')}</div></div><button class="btn" data-open="${r.id}">Mở</button><button class="btn ghost" data-delr="${r.id}">Xóa</button></div>${r.photos?.some(Boolean) ? `<div class="photos" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px">${r.photos.map((p, i) => p ? `<div class="ph" style="aspect-ratio:1"><img src="${p}" alt="${WALLS[i]}"></div>` : '').join('')}</div>` : ''}</div>`).join('')
+  $('#savedList').innerHTML = rooms.length ? rooms.map(r => `<div class="card"><div class="row"><div style="flex:1"><h2 style="margin:0">${esc(r.name)}</h2><div class="note">${fmt(r.L, 1)} × ${fmt(r.W, 1)} × ${fmt(r.H, 1)} m · ${USES[r.use]} · ${new Date(r.created).toLocaleDateString('vi-VN')}</div></div><button class="btn" data-open="${r.id}">Mở</button><button class="btn ghost" data-editr="${r.id}">Sửa</button><button class="btn ghost" data-delr="${r.id}">Xóa</button></div>${r.photos?.some(Boolean) ? `<div class="photos" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px">${r.photos.map((p, i) => p ? `<div class="ph" style="aspect-ratio:1"><img src="${p}" alt="${WALLS[i]}"></div>` : '').join('')}</div>` : ''}</div>`).join('')
     : '<div class="card"><h2>Chưa có phòng nào</h2><a class="btn org" href="#chup-phong">Chụp phòng đầu tiên</a></div>';
 }
-$('#savedList').onclick = e => { const o = e.target.closest('[data-open]'); if (o) return openRoom(rooms.find(r => r.id === o.dataset.open)); const d = e.target.closest('[data-delr]'); if (d && confirm('Xóa phòng này và ảnh của phòng?')) { rooms = rooms.filter(r => r.id !== d.dataset.delr); store.set('rooms', rooms); if (st.roomId === d.dataset.delr) st.roomId = null; savedUI(); } };
+$('#savedList').onclick = e => { const o = e.target.closest('[data-open]'); if (o) return openRoom(rooms.find(r => r.id === o.dataset.open));
+  // Sửa tên, kích thước khi nhập nhầm số đo
+  const ed = e.target.closest('[data-editr]'); if (ed) { const r = rooms.find(x => x.id === ed.dataset.editr); if (!r) return;
+    const nm = prompt('Tên phòng', r.name); if (nm === null) return;
+    const v = prompt('Dài × rộng × cao (mét), cách nhau bằng dấu x', `${fmt(r.L, 1)} x ${fmt(r.W, 1)} x ${fmt(r.H, 1)}`); if (v === null) return;
+    const [L, W, H] = v.split(/[x×*]/i).map(num);
+    if (!(L >= 2 && L <= 120 && W >= 2 && W <= 80 && H >= 2 && H <= 30)) return toast('Số đo chưa hợp lý: dài 2–120 m, rộng 2–80 m, cao 2–30 m.');
+    Object.assign(r, { name: nm.trim() || r.name, L, W, H, aud: Math.min(r.aud, L - 1) }); store.set('rooms', rooms);
+    if (st.roomId === r.id) { st.room = { ...st.room, L, W, H, aud: r.aud }; roomUI(); recompute(); }
+    savedUI(); toast('Đã sửa phòng'); return; } const d = e.target.closest('[data-delr]'); if (d && confirm('Xóa phòng này và ảnh của phòng?')) { rooms = rooms.filter(r => r.id !== d.dataset.delr); store.set('rooms', rooms); if (st.roomId === d.dataset.delr) st.roomId = null; savedUI(); } };
 
 /* ===== Lab đo loa ===== */
 const lab = { axis: 'h', curves: { h: {}, v: {} }, kind: 'full' };
@@ -242,7 +251,7 @@ function labUI() {
   if (lab.curves.h[0] || lab.curves.v[0]) { const lc = lowCut(f, lab.curves.h[0] || lab.curves.v[0]); if (lc && !$('#labLow').value) $('#labLow').value = Math.round(lc); }
   $('#labRec').textContent = `Ghi góc ${$('#labAng').value}°`;
   $('#labCalNote').textContent = E.cal == null ? 'Cần hiệu chuẩn mic (CAVS Tool → Hiệu chuẩn) mới đo được độ nhạy.' : `Mic đã hiệu chuẩn (bù ${fmt(E.cal, 1)} dB).`;
-  $('#labList').innerHTML = LAB.length ? LAB.map(p => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b>${esc(p.name)} (Lab)</b><div class="note">${Math.round(p.h)}° × ${Math.round(p.v)}° · từ ${Math.round(p.lowHz)} Hz · max ${Math.round(p.maxSpl)} dB${p.sens ? ` · ${fmt(p.sens, 1)} dB/W/m` : ''}</div></div><button class="btn ghost" data-dl="${p.id}">Xóa</button></div>`).join('') : '<p class="note">Chưa có loa nào.</p>';
+  $('#labList').innerHTML = LAB.length ? LAB.map(p => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b>${esc(p.name)} (Lab)</b><div class="note">${Math.round(p.h)}° × ${Math.round(p.v)}° · từ ${Math.round(p.lowHz)} Hz · max ${Math.round(p.maxSpl)} dB${p.sens ? ` · ${fmt(p.sens, 1)} dB/W/m` : ''}</div></div><button class="btn ghost" data-el="${p.id}">Sửa</button><button class="btn ghost" data-dl="${p.id}">Xóa</button></div>`).join('') : '<p class="note">Chưa có loa nào.</p>';
 }
 const labStatus = () => { const T = E.TF; $('#labRun').textContent = T.running ? 'Dừng đo' : 'Bắt đầu đo'; $('#labSt').textContent = T.running ? `Đang đo: ${Math.min(T.frames, T.averages)}/${T.averages} lần trung bình` : T.frames ? 'Đã dừng' : 'Bấm Bắt đầu đo (phát pink noise ra loa qua jack / sound card).'; };
 $('#labRun').onclick = async () => { if (E.TF.running) E.tfStop(); else { const err = await E.tfStart(); if (err) toast(err); } labStatus(); };
@@ -254,9 +263,20 @@ $('#labSens').onclick = () => { if (E.cal == null) return toast('Cần hiệu ch
 $('#labKind').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; lab.kind = b.dataset.k; $('#labKind').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
 $('#labSave').onclick = () => { const nm = $('#labName').value.trim(), h = num($('#labH').value), v = num($('#labVv').value), low = num($('#labLow').value), mx = num($('#labMax').value);
   if (!nm || !Number.isFinite(mx) || !Number.isFinite(low) || (lab.kind !== 'sub' && (!Number.isFinite(h) || !Number.isFinite(v)))) return toast('Điền đủ: tên, SPL tối đa, tần số thấp; loa full/line cần góc phủ ngang và dọc.');
+  const same = LAB.find(p => p.name.toLowerCase() === nm.toLowerCase() && p.id !== lab.editId);
+  if (same && !confirm(`Đã có "${same.name} (Lab)". Ghi đè bằng số liệu mới?`)) return;
+  LAB = LAB.filter(p => p !== same && p.id !== lab.editId); lab.editId = null; $('#labSave').textContent = 'Lưu hồ sơ loa';
   LAB.push({ id: Date.now().toString(36), name: nm, kind: lab.kind, maxSpl: mx, h: lab.kind === 'sub' ? 360 : Math.max(5, Math.min(360, h)), v: lab.kind === 'sub' ? 360 : Math.max(5, Math.min(360, v)), lowHz: Math.max(15, Math.min(500, low)), sens: lab.sens ?? null, at: new Date().toISOString() });
   store.set('lab', LAB); refreshModels(); modelOptions(); spUI(); labUI(); toast(`Đã lưu "${nm} (Lab)". Chọn được trong danh sách loa của Mô phỏng.`); };
-$('#labList').onclick = e => { const b = e.target.closest('[data-dl]'); if (!b) return; LAB = LAB.filter(p => p.id !== b.dataset.dl); store.set('lab', LAB); refreshModels(); modelOptions(); labUI(); };
+$('#labList').onclick = e => {
+  const ed = e.target.closest('[data-el]'); if (ed) { const p = LAB.find(x => x.id === ed.dataset.el); if (!p) return;
+    lab.editId = p.id; lab.kind = p.kind; lab.sens = p.sens ?? undefined;
+    $('#labName').value = p.name; $('#labMax').value = Math.round(p.maxSpl); $('#labLow').value = Math.round(p.lowHz);
+    $('#labH').value = p.kind === 'sub' ? '' : Math.round(p.h); $('#labVv').value = p.kind === 'sub' ? '' : Math.round(p.v);
+    $('#labKind').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.k === p.kind));
+    $('#labSensOut').textContent = p.sens ? fmt(p.sens, 1) + ' dB/1W/1m' : ''; $('#labSave').textContent = 'Lưu sửa hồ sơ loa';
+    $('#labName').scrollIntoView({ behavior: 'smooth', block: 'center' }); toast(`Đang sửa "${p.name}". Sửa số liệu rồi bấm Lưu sửa.`); return; }
+  const b = e.target.closest('[data-dl]'); if (!b) return; const p = LAB.find(x => x.id === b.dataset.dl); if (!p || !confirm(`Xóa hồ sơ "${p.name} (Lab)"? Không khôi phục được, phải đo lại.`)) return; if (lab.editId === p.id) { lab.editId = null; $('#labSave').textContent = 'Lưu hồ sơ loa'; } LAB = LAB.filter(p => p.id !== b.dataset.dl); store.set('lab', LAB); refreshModels(); modelOptions(); labUI(); };
 // mức âm cho phép đo độ nhạy (trọng số Z, cập nhật mỗi khung khi đang đo)
 let labRaf = 0; const labLoop = () => { labRaf = requestAnimationFrame(labLoop); if (E.running && E.an && location.hash === '#lab') { const e = E.frame('Z'); E.levelNow = 10 * log10(Math.max(e, 1e-14)) + 3.01 + (E.cal ?? 0); } }; labLoop();
 
