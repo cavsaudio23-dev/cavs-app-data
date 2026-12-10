@@ -45,7 +45,7 @@ S.portal = async (method, path, body) => {
 };
 S.pub = (method, path, body) => req(method, '/public/connect' + path, body, false);
 S.me = async () => { const j = await S.portal('GET', '/me'); store.set('srv-dealer', j.data); return j.data; };
-S.signOut = () => { store.set('srv-token', null); store.set('dealer-code', null); store.set('srv-dealer', null); };
+S.signOut = () => { const pt = store.get('push-token', null); if (pt && store.get('srv-token', null)) S.portal('POST', '/devices/remove', { token: pt }).catch(() => {}); store.set('push-token', null); store.set('srv-token', null); store.set('dealer-code', null); store.set('srv-dealer', null); };
 S.dealer = () => (S.on() && store.get('srv-token', null)) ? store.get('srv-dealer', null) : null;
 
 const when = v => { if (!v) return ''; const d = new Date(v); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} ${C.dmy(d)}`; };
@@ -183,6 +183,25 @@ R['dl-tb'] = () => {
 };
 /* Số thông báo chưa đọc cho trang chính khu vực đại lý */
 S.unread = async () => { try { const n = (await S.portal('GET', '/notifications')).data.filter(x => !x.read).length; store.set('srv-unread', n); return n; } catch (_) { return store.get('srv-unread', 0); } };
+
+/* ---------- Thông báo đẩy trên trình duyệt (đại lý) ----------
+   iPhone: chỉ nhận được khi đã "Thêm vào Màn hình chính" (iOS 16.4+). Phải bấm nút để trình duyệt cho phép hỏi quyền. */
+const F = self.CAVS_FIREBASE;
+S.pushAvailable = () => !!(F && F.vapidKey && 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window && location.protocol === 'https:');
+S.pushOn = () => S.pushAvailable() && Notification.permission === 'granted' && !!store.get('push-token', null);
+const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+S.enablePush = async () => {
+  if (!S.pushAvailable()) throw new SrvError(0, 'NO_PUSH', 'Trình duyệt này chưa hỗ trợ thông báo. Trên iPhone: bấm Chia sẻ › Thêm vào Màn hình chính, mở CAVS Connect từ biểu tượng rồi bật lại.');
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') throw new SrvError(0, 'DENIED', 'Chưa cho phép thông báo. Mở cài đặt trang web của trình duyệt để cho phép.');
+  if (!window.firebase) { await loadScript(F.sdk + 'firebase-app-compat.js'); await loadScript(F.sdk + 'firebase-messaging-compat.js'); }
+  if (!firebase.apps.length) firebase.initializeApp(F.config);
+  const reg = await navigator.serviceWorker.ready;
+  const token = await firebase.messaging().getToken({ vapidKey: F.vapidKey, serviceWorkerRegistration: reg });
+  if (!token) throw new SrvError(0, 'NO_TOKEN', 'Không lấy được mã nhận thông báo, thử lại sau.');
+  await S.portal('POST', '/devices', { token, platform: 'web' });
+  store.set('push-token', token);
+};
 
 /* ---------- Người dùng: gửi hỗ trợ thẳng cho CAVS ---------- */
 const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
