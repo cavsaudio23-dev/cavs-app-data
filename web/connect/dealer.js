@@ -24,7 +24,7 @@ async function checkCode(code) {
   return ['wrong'];
 }
 const MSG = { ok: 'Đã mở khóa khu vực đại lý', wrong: 'Mã không đúng. Kiểm tra lại hoặc liên hệ phòng kinh doanh CAVS.', revoked: 'Mã này đã bị thu hồi. Liên hệ phòng kinh doanh CAVS để được cấp mã mới.', expired: 'Mã này đã hết hạn. Liên hệ phòng kinh doanh CAVS để gia hạn.', short: 'Mã gồm 12 ký tự, dạng CAVS-XXXX-XXXX-XXXX.' };
-const unlocked = () => { const u = store.get('dealer', null); if (!u) return null; const k = (D.keys?.keys || []).find(x => x.id === u.id); if (k && (k.active === false || (k.exp && new Date() > new Date(new Date(k.exp).getTime() + 864e5)))) return null; return u; };
+const unlocked = () => { if (C.srv?.on()) { const d = C.srv.dealer(); return d ? { id: d.code, name: d.name, exp: d.expires_on || null } : null; } const u = store.get('dealer', null); if (!u) return null; const k = (D.keys?.keys || []).find(x => x.id === u.id); if (k && (k.active === false || (k.exp && new Date() > new Date(new Date(k.exp).getTime() + 864e5)))) return null; return u; };
 const shop = () => store.get('shop', { name: '', phone: '', zalo: '', address: '', web: '', qrTarget: 'zalo' });
 
 /* ---------- tiền thành chữ ---------- */
@@ -66,6 +66,7 @@ function unlockPage() {
     html: `<div style="text-align:center;padding:10px 0 4px"><img src="../assets/cavs-logo-black.png" alt="CAVS" style="height:54px"></div>
       <h2 style="text-align:center">Khu vực riêng cho đại lý CAVS</h2>
       <p class="small mut" style="text-align:center">Tạo báo giá cho khách, đặt hàng, sổ bảo hành, tài liệu bán hàng và gợi ý cấu hình.</p>
+      ${C.srv?.on() && store.get('dealer', null) && !C.srv.dealer() ? '<div class="warn">Khu vực đại lý đã nối hệ thống CAVS (trạng thái đơn, máy bảo hành, thông báo). Nhập lại mã đại lý một lần để kết nối.</div>' : ''}
       <form id="unl" class="card"><label class="l" for="code" style="margin-top:0">Mã đại lý</label><input class="f" id="code" placeholder="CAVS-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
         <div id="umsg" class="small" style="margin:8px 0;color:var(--red)"></div><button class="btn full" id="ubtn">Mở khóa</button></form>
       <p class="small mut">Mỗi đại lý có một mã riêng do phòng kinh doanh CAVS cấp. Không chia sẻ mã cho người ngoài: mã bị lộ sẽ bị thu hồi.</p>
@@ -73,6 +74,18 @@ function unlockPage() {
     after() {
       $('#unl').onsubmit = async e => {
         e.preventDefault(); $('#ubtn').textContent = 'Đang kiểm tra…';
+        if (C.srv?.on()) {
+          try {
+            await C.srv.login($('#code').value.trim()); const d = await C.srv.me();
+            store.set('dealer', { id: d.code, name: d.name, exp: d.expires_on || null });
+            const s = shop(); if (!s.name) { s.name = d.name; store.set('shop', s); }
+            $('#ubtn').textContent = 'Mở khóa'; toast(MSG.ok); C.render(); return;
+          } catch (err) {
+            $('#ubtn').textContent = 'Mở khóa';
+            if (err.status !== 0) { C.srv.signOut(); $('#umsg').textContent = err.code === 'WRONG_CODE' ? MSG.wrong : err.message; return; }
+            // mất mạng: kiểm tra mã trên máy như trước (chỉ mã có trong danh sách)
+          }
+        }
         const [r, k] = await checkCode($('#code').value); $('#ubtn').textContent = 'Mở khóa';
         if (r !== 'ok') { $('#umsg').textContent = MSG[r]; return; }
         store.set('dealer', { id: k.id, name: k.name, exp: k.exp || null });
@@ -83,7 +96,7 @@ function unlockPage() {
   };
 }
 /* Nhân viên kinh doanh phụ trách đại lý: dealer_keys.json › kd (mã ghi ở từng đại lý); chưa gán thì hiện số chung kd_chung. */
-const kdOf = () => { const u = unlocked(); const k = u && (D.keys?.keys || []).find(x => x.id === u.id); const st = k && k.kd && (D.keys.kd || {})[k.kd]; return st && C.tel(st.phone).length >= 9 ? st : null; };
+const kdOf = () => { const sd = C.srv?.dealer(); if (sd?.staff?.name) return { name: sd.staff.name, role: 'Nhân viên phụ trách', phone: sd.staff.phone || '' }; const u = unlocked(); const k = u && (D.keys?.keys || []).find(x => x.id === u.id); const st = k && k.kd && (D.keys.kd || {})[k.kd]; return st && C.tel(st.phone).length >= 9 ? st : null; };
 const kdZalo = st => 'https://zalo.me/' + C.tel(st.zalo || st.phone).replace(/^\+84/, '0');
 const kdCard = () => {
   const st = kdOf(), list = st ? [st] : (D.keys?.kd_chung || []).filter(h => C.tel(h.phone).length >= 9); if (!list.length) return '';
@@ -95,6 +108,7 @@ const soon = (icon, title, sub) => `<a class="card li" href="#dl" data-soon="${e
 const tile = (href, icon, title, sub, badge) => `<a class="card li" href="${href}"><span class="ic">${icon}</span><span class="grow"><b>${title}</b>${badge ? ` <span class="pill o">${badge}</span>` : ''}<br><span class="small mut">${sub}</span></span><span class="go">›</span></a>`;
 R['dl'] = guard(() => {
   const u = unlocked(), s = shop(), qs = store.get('quotes', []), os = store.get('orders', []), ws = store.get('warranty', []);
+  const on = !!C.srv?.dealer();
   return {
     title: 'Khu vực đại lý', tab: 'dai-ly',
     html: `<div class="card" style="background:var(--navy);color:#fff;border:0"><div class="tiny" style="opacity:.8">Mã đại lý ${esc(u.id)}${u.exp ? ' · hiệu lực đến ' + C.dmy(u.exp) : ''}</div><b style="font-size:18px">${esc(s.name || u.name)}</b>
@@ -110,18 +124,27 @@ R['dl'] = guard(() => {
       ${tile('#dl-ap', '✎', 'Ấn phẩm cửa hàng', 'Ảnh bìa Facebook, poster đại lý, thiệp chúc mừng: tự điền thông tin cửa hàng')}
       ${soon('％', 'Bảng giá & chiết khấu', 'Giá nhập, chiết khấu theo hạng đại lý')}
       <h3>Với CAVS</h3>
-      ${tile('#dl-dh', '⇢', 'Đặt hàng', 'Gửi đơn cho nhân viên phụ trách, chờ xác nhận', os.length ? os.length + ' đơn' : '')}
+      ${on && C.srv.pushAvailable() && !C.srv.pushOn() ? '<button class="card li" id="pushOn" style="width:100%;text-align:left;border-color:var(--navy)"><span class="grow"><b>🔔 Bật thông báo trên máy này</b><br><span class="small mut">Báo ngay khi đơn được duyệt, đang giao, máy bảo hành sửa xong</span></span></button>' : ''}
+      ${on ? tile('#dl-tb', '✉', 'Thông báo', 'Đơn hàng, bảo hành, khách hỗ trợ, tin từ CAVS', store.get('srv-unread', 0) ? store.get('srv-unread', 0) + ' mới' : '') : ''}
+      ${tile('#dl-dh', '⇢', 'Đặt hàng', on ? 'Gửi thẳng cho nhân viên phụ trách, có trạng thái' : 'Gửi đơn cho nhân viên phụ trách, chờ xác nhận', os.length ? os.length + ' đơn' : '')}
+      ${on ? tile('#dl-tt', '☑', 'Trạng thái đơn hàng', 'Đã duyệt, đã xuất kho, đang giao, đã giao') : soon('☑', 'Trạng thái đơn hàng', 'Đã duyệt, đang giao, đã giao xong')}
+      ${on ? tile('#dl-mbh', '⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa') : soon('⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa')}
+      ${on ? tile('#dl-ht', '☏', 'Khách cần hỗ trợ', 'Khách mua tại cửa hàng gửi yêu cầu qua CAVS Connect') : ''}
       ${tile('#dl-bh', '✓', 'Bảo hành điện tử', 'Kích hoạt khi bán, sổ bảo hành khách', ws.length ? ws.length + ' máy' : '')}
-      ${soon('☑', 'Trạng thái đơn hàng', 'Đã duyệt, đang giao, đã giao xong')}
-      ${soon('⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa')}
-      ${soon('₫', 'Công nợ', 'Số dư công nợ, hạn thanh toán với CAVS')}
-      ${soon('≡', 'Lịch sử mua hàng', 'Các đơn đã mua từ CAVS, ngày giao, giá trị')}
-      <div class="warn">Báo giá, đơn hàng, sổ bảo hành lưu trong trình duyệt của máy này. Đổi máy, xóa dữ liệu trình duyệt sẽ mất: xuất hoặc gửi những gì cần giữ.</div>
+      ${on ? tile('#dl-cn', '₫', 'Công nợ', 'Số dư công nợ, quá hạn, thanh toán gần đây') : soon('₫', 'Công nợ', 'Số dư công nợ, hạn thanh toán với CAVS')}
+      ${on ? tile('#dl-ls', '≡', 'Lịch sử mua hàng', 'Hàng đã lấy từ CAVS, ngày, giá trị') : soon('≡', 'Lịch sử mua hàng', 'Các đơn đã mua từ CAVS, ngày giao, giá trị')}
+      <div class="warn">${on ? 'Trạng thái đơn, máy bảo hành, thông báo lấy từ hệ thống CAVS. ' : ''}Báo giá, đơn hàng, sổ bảo hành lưu trong trình duyệt của máy này. Đổi máy, xóa dữ liệu trình duyệt sẽ mất: xuất hoặc gửi những gì cần giữ.</div>
       <div class="row"><button class="btn alt" id="bk">Sao lưu dữ liệu</button><button class="btn alt" id="rs">Khôi phục</button><button class="btn red" id="out">Thoát khu vực đại lý</button></div>
       <input type="file" id="rsf" accept=".json,application/json" hidden>`,
     after() {
+      const pb = $('#pushOn'); if (pb) pb.onclick = async () => { try { await C.srv.enablePush(); toast('Đã bật thông báo'); C.render(); } catch (e) { toast(e.message); } };
+      if (on) {   // cập nhật NV phụ trách, số thông báo; mã bị khóa / hết hạn thì thoát
+        const before = JSON.stringify([store.get('srv-dealer', null), store.get('srv-unread', 0)]);
+        Promise.all([C.srv.me(), C.srv.unread()]).then(() => { if (JSON.stringify([store.get('srv-dealer', null), store.get('srv-unread', 0)]) !== before && location.hash === '#dl') C.render(); },
+          e => { if (e.status === 401 || e.status === 403) { C.srv.signOut(); store.set('dealer', null); toast(e.message); C.render(); } });
+      }
       document.querySelectorAll('[data-soon]').forEach(el => el.onclick = e => { e.preventDefault(); C.modal(`<h3 style="margin-top:0">${esc(el.dataset.soon)}</h3><p class="small">Tính năng sắp ra mắt: số liệu sẽ lấy trực tiếp từ hệ thống của CAVS và cập nhật tự động. Hiện tại vui lòng liên hệ nhân viên phụ trách.</p><button class="btn full" data-close>Đã hiểu</button>`); });
-      $('#out').onclick = () => C.modal(`<h3 style="margin-top:0">Thoát khu vực đại lý?</h3><p class="small">Lần sau cần nhập lại mã. Báo giá, đơn, sổ bảo hành vẫn giữ trên máy.</p><div class="row"><button class="btn alt" data-close>Hủy</button><button class="btn" id="okOut">Thoát</button></div>`) || ($('#okOut').onclick = () => { store.set('dealer', null); C.closeModal(); C.go('dai-ly'); });
+      $('#out').onclick = () => C.modal(`<h3 style="margin-top:0">Thoát khu vực đại lý?</h3><p class="small">Lần sau cần nhập lại mã. Báo giá, đơn, sổ bảo hành vẫn giữ trên máy.</p><div class="row"><button class="btn alt" data-close>Hủy</button><button class="btn" id="okOut">Thoát</button></div>`) || ($('#okOut').onclick = () => { store.set('dealer', null); C.srv?.signOut(); C.closeModal(); C.go('dai-ly'); });
       $('#bk').onclick = () => { const data = { shop: shop(), quotes: store.get('quotes', []), orders: store.get('orders', []), warranty: store.get('warranty', []), at: new Date().toISOString() }; C.download(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }), `CAVS-dai-ly-sao-luu-${C.isoDay(new Date())}.json`); };
       $('#rs').onclick = () => $('#rsf').click();
       $('#rsf').onchange = async e => { try { const d = JSON.parse(await e.target.files[0].text()); for (const k of ['shop', 'quotes', 'orders', 'warranty']) if (d[k]) store.set(k, d[k]); toast('Đã khôi phục dữ liệu'); C.render(); } catch (_) { toast('File sao lưu không đúng'); } };
@@ -536,7 +559,8 @@ R['dl-dh-'] = guard(numb => {
         <label class="l" for="ow">Mong nhận hàng</label><input class="f" id="ow" type="date" value="${esc(o.wantDate ? C.isoDay(o.wantDate) : '')}"><div class="tiny mut">Để trống = càng sớm càng tốt</div>
         <label class="l" for="on">Ghi chú</label><input class="f" id="on" value="${esc(o.note)}" placeholder="VD: xuất hóa đơn, gửi chành xe…"></div>
       <div class="card"><label class="l" for="os" style="margin-top:0">Trạng thái đơn (anh/chị tự cập nhật)</label><select class="f" id="os">${ORDER_STATUS.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
-      <button class="btn full" id="osend">${o.draft ? 'Gửi đơn qua Zalo' : 'Gửi lại qua Zalo'}</button>
+      ${C.srv?.dealer() && !o.srvCode ? '<button class="btn full org" id="osrv">Gửi đơn cho CAVS</button><div style="height:8px"></div>' : ''}${o.srvCode ? `<div class="warn">Đã gửi lên hệ thống: yêu cầu <b>${esc(o.srvCode)}</b>. Xem ở <a href="#dl-tt">Trạng thái đơn hàng</a>.</div>` : ''}
+      <button class="btn full${C.srv?.dealer() ? ' alt' : ''}" id="osend">${o.draft ? 'Gửi đơn qua Zalo' : 'Gửi lại qua Zalo'}</button>
       <div class="row" style="margin-top:10px"><button class="btn alt" id="oshare">Chia sẻ</button>${email ? `<a class="btn alt" id="omail" href="#">Email</a>` : ''}${kd ? `<a class="btn alt" href="tel:${esc(C.tel(kd.phone))}">Gọi ${esc(kd.name)}</a>` : phones.map(p => `<a class="btn alt" href="tel:${esc(C.tel(p.phone))}">Gọi KD ${esc(p.label.replace(/^Văn phòng\s*/i, ''))}</a>`).join('')}<button class="btn red" id="odel">Xóa đơn</button></div>`,
     after() {
       draw();
@@ -550,6 +574,11 @@ R['dl-dh-'] = guard(numb => {
       // Đơn đã gửi rồi mà gửi lại: ghi rõ là bản sửa để KD bỏ tin cũ.
       const sendText = () => (!o.draft || o.sentOnce ? `SỬA ĐƠN ${o.number} – thay cho tin đã gửi trước\n\n` : '') + orderText(o);
       const sendCancel = async () => { const s = shop(), u = unlocked() || {}; await C.copy(`HỦY ĐƠN ${o.number} – ${s.name || u.name || ''}\nNhờ phòng kinh doanh bỏ đơn này, không giao.`, `Đã copy tin báo hủy. Trong ${zl}, dán và gửi.`); window.open(zalo, '_blank'); };
+      const srv = $('#osrv'); if (srv) srv.onclick = async () => {
+        if (!valid()) return; srv.disabled = true; srv.textContent = 'Đang gửi…';
+        try { o.srvCode = await C.srv.sendOrder(o); o.draft = false; o.sentOnce = true; save(); toast(`Đã gửi yêu cầu ${o.srvCode}`); C.render(); }
+        catch (e) { toast(e.message); srv.disabled = false; srv.textContent = 'Gửi đơn cho CAVS'; }
+      };
       $('#osend').onclick = async () => { if (!valid()) return; const t = sendText(); o.draft = false; o.sentOnce = true; save(); await C.copy(t, `Đã copy đơn. Trong ${zl}, dán và gửi.`); window.open(zalo, '_blank'); };
       $('#oshare').onclick = () => { if (!valid()) return; const t = sendText(); o.draft = false; o.sentOnce = true; save(); C.share(t, null, 'Đơn ' + o.number); };
       const m = $('#omail'); if (m) m.onclick = e => { e.preventDefault(); if (valid()) location.href = `mailto:${email}?subject=${encodeURIComponent('Đơn đặt hàng ' + o.number)}&body=${encodeURIComponent(orderText(o))}`; };

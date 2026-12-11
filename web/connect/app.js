@@ -235,6 +235,7 @@ R['loi-'] = i => {
   };
 };
 let supFiles = [];
+C.supFiles = () => supFiles;   // server.js gửi kèm ảnh lên máy chủ
 R['yeu-cau'] = prefill => {
   const pre = C.store.get('sup-draft', {}); if (prefill) Object.assign(pre, JSON.parse(decodeURIComponent(prefill) || '{}'));
   const dealerNames = (D.dealers?.groups || []).flatMap(g => g.dealers.map(d => `${d.name} – ${g.area}`));

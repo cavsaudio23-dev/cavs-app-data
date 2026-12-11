@@ -11,6 +11,7 @@ Sửa file ở đây → khách mở lại app là thấy nội dung mới, **kh
 | `overrides.json` | `new`: danh sách Sản phẩm mới (mã sản phẩm trên web, đúng thứ tự) · `hide`: sản phẩm ẩn khỏi app |
 | `software.json` | Phần mềm vang số cho máy tính |
 | `series.json` | Series video kỹ thuật "Hiểu âm thanh" |
+| `server.json` | **Máy chủ CAVS** (dùng chung Nhật Hoàng Work): `{"api": "https://<mã-dự-án>.supabase.co/functions/v1/api/v1"}`. Có file này thì app và bản web bật: đại lý đăng nhập trên máy chủ, trạng thái đơn, máy gửi bảo hành, khách cần hỗ trợ, thông báo; người dùng gửi hỗ trợ thẳng cho CAVS. Chưa có file thì chạy như cũ |
 | `dealer_keys.json` | Mã đại lý (chỉ có muối + băm, **không có mã gốc**). Thu hồi: `"active": false`. Đổi tên hiển thị: sửa `"name"`. Thêm mã mới: nhờ kỹ thuật chạy `tools/dealer_codes.py` trong repo app |
 | `dealer_kit.json` | Khu vực đại lý: nơi nhận đơn (`order`), SMS bảo hành (`warranty`), phụ kiện / chi phí gợi ý, tài liệu (`docs`), caption mẫu (`captions`, dùng {ten} {gia} {link} {shop} {sdt}) |
 | `presets.json` | Preset CAVS có sẵn cho vang (X600, X900, X500, FX480, AF38), hiện trong CAVS Tool → Preset. Mỗi mục: `model`, `name`, `group`, `note`, `raw` (chép nguyên từ file preset chia sẻ trong app). Kho công khai: ai cũng xem được số liệu preset |
