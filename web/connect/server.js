@@ -205,7 +205,7 @@ R['dl-ls'] = () => {
 };
 
 /* ---------- Thông báo ---------- */
-const NOTI_GO = { order: 'dl-tt', order_request: 'dl-tt', warranty: 'dl-mbh', support: 'dl-ht' };
+const NOTI_GO = { order: 'dl-tt', order_request: 'dl-tt', warranty: 'dl-mbh', support: 'dl-ht', lucky: 'dl-mm' };
 R['dl-tb'] = () => {
   if (!S.dealer()) { C.go('dl'); return { html: '' }; }
   return {
@@ -214,7 +214,8 @@ R['dl-tb'] = () => {
       const box = $('#sv');
       try {
         const n = (await S.portal('GET', '/notifications')).data;
-        box.innerHTML = n.length ? n.map(x => `<a class="card li" href="#${NOTI_GO[x.kind] || 'dl-tb'}" style="display:block;${x.read ? '' : 'border-color:var(--navy)'}"><b style="${x.read ? 'font-weight:600' : ''}">${esc(x.title)}</b><div class="small">${esc(x.body)}</div><div class="tiny mut">${when(x.created_at)}</div></a>`).join('') : '<div class="load">Chưa có thông báo</div>';
+        box.innerHTML = n.length ? n.map(x => (x.image || (C.linkHash && C.linkHash(x.link)) || (x.link || '').startsWith('url:')) ? C.newsCard(x, !x.read) : `<a class="card li" href="#${NOTI_GO[x.kind] || 'dl-tb'}" style="display:block;${x.read ? '' : 'border-color:var(--navy)'}"><b style="${x.read ? 'font-weight:600' : ''}">${esc(x.title)}</b><div class="small">${esc(x.body)}</div><div class="tiny mut">${when(x.created_at)}</div></a>`).join('') : '<div class="load">Chưa có thông báo</div>';
+        if (C.bindLinks) C.bindLinks(box);
         S.portal('POST', '/notifications/read', {}).then(() => store.set('srv-unread', 0), () => {});
       } catch (e) { box.innerHTML = errBox(e); }
     },
