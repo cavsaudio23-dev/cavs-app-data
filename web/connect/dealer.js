@@ -364,11 +364,25 @@ R['dl-anh'] = guard(() => ({
   },
 }));
 const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const imgsOf = id => { const g = D.guideById[id]; return g ? [...(g.views || []).map(v => v.img), g.img].filter(Boolean) : []; };
+const modelOf = p => (/CAVS\s+([A-Z0-9][\w.+\-]*)/i.exec(p.name) || [])[1] || p.name;
+/* Chia vùng ảnh (x, y, w, h) thành 1–4 ô; khổ story xếp dọc. */
+const cells = (n, X, Y, W, H, tall) => {
+  const g = 18, r = (x, y, w, h) => ({ x, y, w, h });
+  if (n === 2) return tall ? [r(X, Y, W, (H - g) / 2), r(X, Y + (H + g) / 2, W, (H - g) / 2)] : [r(X, Y, (W - g) / 2, H), r(X + (W + g) / 2, Y, (W - g) / 2, H)];
+  if (n === 3) {
+    if (tall) { const h1 = (H - g) * .6, h2 = H - g - h1; return [r(X, Y, W, h1), r(X, Y + h1 + g, (W - g) / 2, h2), r(X + (W + g) / 2, Y + h1 + g, (W - g) / 2, h2)]; }
+    const w1 = (W - g) * .6, w2 = W - g - w1; return [r(X, Y, w1, H), r(X + w1 + g, Y, w2, (H - g) / 2), r(X + w1 + g, Y + (H + g) / 2, w2, (H - g) / 2)];
+  }
+  if (n === 4) { const w = (W - g) / 2, h = (H - g) / 2; return [r(X, Y, w, h), r(X + w + g, Y, w, h), r(X, Y + h + g, w, h), r(X + w + g, Y + h + g, w, h)]; }
+  return [r(X, Y, W, H)];
+};
 R['dl-anh-'] = guard(id => {
-  const p = C.prodById(id), g = D.guideById[id]; if (!p || !g) return { title: 'Ảnh quảng cáo', html: '<div class="load">Chưa có ảnh cho sản phẩm này.</div>' };
+  const p = C.prodById(id); if (!p || !imgsOf(id).length) return { title: 'Ảnh quảng cáo', html: '<div class="load">Chưa có ảnh cho sản phẩm này.</div>' };
   const st = Object.assign({ size: 'p45', bg: 'navy', head: 0, price: false, priceText: C.money(p.price).replace(' đ', 'đ'), qr: true }, store.get('banner', {}));
-  const imgs = [...(g.views || []).map(v => v.img), g.img];
-  let imgI = 0;
+  const slots = [{ id, i: 0 }]; let sel = 0;
+  const prods = () => [...new Set(slots.map(s => s.id))].map(C.prodById).filter(Boolean);
+  const nextImg = pid => { const used = new Set(slots.filter(s => s.id === pid).map(s => s.i)), n = imgsOf(pid).length; for (let i = 0; i < n; i++) if (!used.has(i)) return i; return used.size % n; };
   async function paint() {
     const [, W, H] = SIZES[st.size], [c1, c2, ink] = BGS[st.bg], s = shop(), cv = $('#bn');
     cv.width = W; cv.height = H; const x = cv.getContext('2d');
@@ -376,51 +390,86 @@ R['dl-anh-'] = guard(id => {
     try { const lg = await loadImg(st.bg === 'white' ? '../assets/cavs-logo-black.png' : '../assets/cavs-logo-white.png'); const lh = 92; x.drawImage(lg, 60, 56, lg.width * lh / lg.height, lh); } catch (_) {}
     x.fillStyle = '#f26b1d'; const bw = 330; x.beginPath(); x.roundRect(W - bw - 60, 70, bw, 64, 32); x.fill(); x.fillStyle = '#fff'; x.font = '700 30px "Be Vietnam Pro",sans-serif'; x.textAlign = 'center'; x.fillText('ĐẠI LÝ CHÍNH HÃNG', W - bw / 2 - 60, 113);
     const footH = 230, top = 190, areaH = H - top - footH - (st.size === 'st' ? 380 : 230);
-    try {
-      const im = await loadImg('../../guides/' + imgs[imgI]); const sc = Math.min((W - 120) / im.width, areaH / im.height); const iw = im.width * sc, ih = im.height * sc;
-      x.save(); x.fillStyle = st.bg === 'white' ? '#fff' : '#ffffff'; x.globalAlpha = st.bg === 'white' ? 0 : 1; x.beginPath(); x.roundRect((W - iw) / 2 - 24, top + (areaH - ih) / 2 - 24, iw + 48, ih + 48, 28); x.fill(); x.restore();
-      x.drawImage(im, (W - iw) / 2, top + (areaH - ih) / 2, iw, ih);
-    } catch (_) {}
+    const multi = prods().length > 1, many = slots.length > 1;
+    const cs = cells(slots.length, 60, top, W - 120, areaH, st.size === 'st');
+    const ims = await Promise.all(slots.map(sl => loadImg('../../guides/' + imgsOf(sl.id)[sl.i]).catch(() => null)));
+    cs.forEach((c, k) => {
+      const im = ims[k], pad = many ? 22 : 24;
+      if (many || st.bg !== 'white') { x.fillStyle = '#fff'; x.beginPath(); x.roundRect(c.x, c.y, c.w, c.h, many ? 22 : 28); x.fill(); }
+      if (im) { const sc = Math.min((c.w - pad * 2) / im.width, (c.h - pad * 2) / im.height), iw = im.width * sc, ih = im.height * sc; x.drawImage(im, c.x + (c.w - iw) / 2, c.y + (c.h - ih) / 2, iw, ih); }
+      if (multi) { const t = modelOf(C.prodById(slots[k].id)); x.font = '800 28px "Be Vietnam Pro",sans-serif'; const tw = x.measureText(t).width; x.fillStyle = '#13294b'; x.beginPath(); x.roundRect(c.x + 14, c.y + 14, tw + 28, 46, 12); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText(t, c.x + 28, c.y + 47); }
+    });
+    const name = multi ? 'Bộ âm thanh CAVS ' + prods().map(modelOf).join(' + ') : p.name;
     let y = top + areaH + 90; x.textAlign = 'left'; x.fillStyle = ink;
     x.font = '800 62px "Be Vietnam Pro",sans-serif'; x.fillText(HEADS[st.head], 60, y);
-    y += 62; x.font = '500 38px "Be Vietnam Pro",sans-serif'; x.globalAlpha = .9; x.fillText(p.name.length > 46 ? p.name.slice(0, 45) + '…' : p.name, 60, y); x.globalAlpha = 1;
+    y += 62; x.font = '500 38px "Be Vietnam Pro",sans-serif'; x.globalAlpha = .9; x.fillText(name.length > 46 ? name.slice(0, 45) + '…' : name, 60, y); x.globalAlpha = 1;
     if (st.price && st.priceText) { y += 70; x.fillStyle = '#f26b1d'; x.font = '800 54px "Be Vietnam Pro",sans-serif'; x.fillText(st.priceText, 60, y); }
     x.fillStyle = st.bg === 'white' ? '#13294b' : '#ffffff'; x.globalAlpha = st.bg === 'white' ? 1 : .12; x.fillRect(0, H - footH, W, footH); x.globalAlpha = 1;
-    x.fillStyle = st.bg === 'white' ? '#fff' : '#fff'; x.font = '800 44px "Be Vietnam Pro",sans-serif'; x.fillText((s.name || 'Tên cửa hàng').slice(0, 32), 60, H - footH + 72);
+    x.fillStyle = '#fff'; x.font = '800 44px "Be Vietnam Pro",sans-serif'; x.fillText((s.name || 'Tên cửa hàng').slice(0, 32), 60, H - footH + 72);
     x.font = '500 34px "Be Vietnam Pro",sans-serif'; if (s.phone) x.fillText('☎ ' + s.phone, 60, H - footH + 126);
     if (s.address) { x.font = '400 28px "Be Vietnam Pro",sans-serif'; x.fillText(s.address.slice(0, 48), 60, H - footH + 176); }
     const qt = shopQrText(s); if (st.qr && qt) x.drawImage(qrCanvas(qt, 190), W - 230, H - footH + 20);
     x.font = '600 24px "Be Vietnam Pro",sans-serif'; x.textAlign = 'right'; x.globalAlpha = .75; x.fillStyle = st.bg === 'white' ? '#13294b' : '#fff'; x.fillText('CHÍNH HÃNG · cavsaudio.vn', W - 60, H - footH - 24); x.globalAlpha = 1;
   }
-  const seg = (k, opts) => `<div class="chips" style="flex-wrap:wrap" data-seg="${k}">${opts.map(([v, l]) => `<button class="chip ${String(st[k]) === String(v) ? 'on' : ''}" data-v="${v}">${esc(l)}</button>`).join('')}</div>`;
+  const seg = (k, opts, cur) => `<div class="chips" style="flex-wrap:wrap" data-seg="${k}">${opts.map(([v, l]) => `<button class="chip ${String(cur ?? st[k]) === String(v) ? 'on' : ''}" data-v="${v}">${esc(l)}</button>`).join('')}</div>`;
+  const withImg = D.products.filter(q => imgsOf(q.id).length);
+  const frameHtml = () => {
+    const sl = slots[sel], imgs = imgsOf(sl.id);
+    return `<b>Khung ảnh</b>${seg('frame', [1, 2, 3, 4].map(n => [n, n + ' hình']), slots.length)}
+      ${slots.length > 1 ? `<b>Ô đang chọn</b>${seg('sel', slots.map((s, k) => [k, 'Ô ' + (k + 1) + ' · ' + modelOf(C.prodById(s.id))]), sel)}` : ''}
+      <b>${slots.length > 1 ? 'Sản phẩm ô ' + (sel + 1) : 'Sản phẩm'}</b><select class="f" id="bprod">${withImg.map(q => `<option value="${q.id}" ${q.id === sl.id ? 'selected' : ''}>${esc(q.name)}</option>`).join('')}</select>
+      ${imgs.length > 1 ? `<b>Ảnh</b>${seg('img', imgs.map((_, k) => [k, 'Ảnh ' + (k + 1)]), sl.i)}` : ''}`;
+  };
   return {
     title: 'Ảnh quảng cáo cho sản phẩm', tab: 'dai-ly',
     html: `${needShop('in lên ảnh')}<canvas class="banner" id="bn"></canvas>
       <div class="row" style="justify-content:center;margin:12px 0"><button class="btn" id="bsv">Lưu vào máy</button><button class="btn alt" id="bsh">Đăng / chia sẻ</button></div>
+      <div class="card" id="bfr">${frameHtml()}</div>
       <div class="card"><b>Khổ ảnh</b>${seg('size', Object.entries(SIZES).map(([k, v]) => [k, v[0]]))}<b>Màu nền</b>${seg('bg', [['navy', 'Xanh navy'], ['black', 'Đen'], ['white', 'Trắng']])}
-        <b>Tiêu đề</b>${seg('head', HEADS.map((h, i) => [i, h]))}${imgs.length > 1 ? `<b>Ảnh</b>${seg('img', imgs.map((_, i) => [i, 'Ảnh ' + (i + 1)]))}` : ''}
-        <b>Hiển thị</b><label class="row small" style="margin:8px 0"><input type="checkbox" id="bpr" ${st.price ? 'checked' : ''}> Hiện giá <span class="mut tiny">(mặc định tắt vì giá mỗi nơi khác nhau)</span></label>
+        <b>Tiêu đề</b>${seg('head', HEADS.map((h, i) => [i, h]))}
+        <b>Hiển thị</b><label class="row small" style="margin:8px 0"><input type="checkbox" id="bpr" ${st.price ? 'checked' : ''}> Hiện giá <span class="mut tiny">(mặc định tắt vì giá mỗi nơi khác nhau; nhiều sản phẩm = giá cả bộ)</span></label>
         <input class="f" id="bpt" value="${esc(st.priceText)}" placeholder="VD: 11.000.000đ hoặc Liên hệ">
         <label class="row small" style="margin:8px 0"><input type="checkbox" id="bqr" ${st.qr ? 'checked' : ''}> QR cửa hàng trên ảnh</label></div>`,
     after() {
       paint();
-      $('#main').addEventListener('click', e => { const b = e.target.closest('[data-seg] [data-v]'); if (!b) return; const k = b.closest('[data-seg]').dataset.seg; if (k === 'img') imgI = +b.dataset.v; else st[k] = k === 'head' ? +b.dataset.v : b.dataset.v; b.parentNode.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); store.set('banner', { size: st.size, bg: st.bg, head: st.head, price: st.price, qr: st.qr }); paint(); });
+      const redrawFrame = () => { $('#bfr').innerHTML = frameHtml(); $('#bprod').onchange = onProd; };
+      const onProd = e => { const sl = slots[sel]; sl.id = e.target.value; sl.i = -1; sl.i = nextImg(sl.id); redrawFrame(); paint(); };
+      $('#bprod').onchange = onProd;
+      const onSeg = e => {
+        const b = e.target.closest('[data-seg] [data-v]'); if (!b) return; const k = b.closest('[data-seg]').dataset.seg, v = b.dataset.v;
+        if (k === 'frame') { const n = +v; while (slots.length < n) { const pid = slots[sel].id; slots.push({ id: pid, i: nextImg(pid) }); } slots.length = n; sel = Math.min(sel, n - 1); return redrawFrame(), paint(); }
+        if (k === 'sel') { sel = +v; return redrawFrame(); }
+        if (k === 'img') { slots[sel].i = +v; return redrawFrame(), paint(); }
+        st[k] = k === 'head' ? +v : v; b.parentNode.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); store.set('banner', { size: st.size, bg: st.bg, head: st.head, price: st.price, qr: st.qr }); paint();
+      };
+      $('#main').querySelectorAll('.card').forEach(c => c.onclick = onSeg);
       $('#bpr').onchange = e => { st.price = e.target.checked; paint(); }; $('#bpt').oninput = e => { st.priceText = e.target.value; paint(); }; $('#bqr').onchange = e => { st.qr = e.target.checked; paint(); };
+      const fname = () => `CAVS-${prods().map(q => q.id).join('-')}-${st.size}.jpg`;
       const blob = () => new Promise(ok => $('#bn').toBlob(ok, 'image/jpeg', .92));
-      $('#bsv').onclick = async () => C.download(await blob(), `CAVS-${p.id}-${st.size}.jpg`);
-      $('#bsh').onclick = async () => C.share(p.name, [new File([await blob()], `CAVS-${p.id}.jpg`, { type: 'image/jpeg' })]);
+      $('#bsv').onclick = async () => C.download(await blob(), fname());
+      $('#bsh').onclick = async () => C.share(prods().map(q => q.name).join(' + '), [new File([await blob()], fname(), { type: 'image/jpeg' })]);
     },
   };
 });
 
 /* ---------- Ấn phẩm cửa hàng: thông tin cửa hàng tự điền vào ô cố định ---------- */
 const PRINTS = { poster: ['Poster đại lý chính hãng', 1080, 1440], cover: ['Ảnh bìa Facebook', 1640, 624], tet: ['Thiệp chúc mừng năm mới', 1080, 1080] };
+/* Ảnh thật cửa hàng: thu nhỏ còn tối đa 1600 px, lưu trong trình duyệt của máy này. */
+const shopPhotoFrom = file => new Promise((ok, no) => {
+  const u = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { const sc = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .82)); };
+  im.onerror = () => { URL.revokeObjectURL(u); no(new Error('Không đọc được ảnh')); }; im.src = u;
+});
+const drawCover = (x, im, X, Y, W, H, al) => { const sc = Math.max(W / im.width, H / im.height), w = W / sc, h = H / sc, sx = (im.width - w) / 2, sy = (im.height - h) * (al === 'top' ? 0 : al === 'bottom' ? 1 : .5); x.drawImage(im, sx, sy, w, h, X, Y, W, H); };
 R['dl-ap'] = guard(() => {
-  const st = Object.assign({ kind: 'poster', bg: 'navy', qr: true }, store.get('prints', {}));
+  const st = Object.assign({ kind: 'poster', bg: 'navy', qr: true, photo: true, align: 'center' }, store.get('prints', {}));
+  let photo = store.get('shopPhoto', null);
   const F = (w, px) => `${w} ${px}px "Be Vietnam Pro",sans-serif`;
   const fit = (x, t, w) => { let r = String(t); while (r.length > 4 && x.measureText(r).width > w) r = r.slice(0, -2); return r === String(t) ? r : r.trimEnd() + '…'; };
-  function shopBox(x, s, bx, by, bw, bh) {
-    x.save(); x.fillStyle = st.bg === 'white' ? '#13294b' : '#ffffff'; x.globalAlpha = st.bg === 'white' ? 1 : .12; x.beginPath(); x.roundRect(bx, by, bw, bh, 28); x.fill(); x.restore();
+  function shopBox(x, s, bx, by, bw, bh, onPhoto) {
+    x.save(); x.beginPath(); x.roundRect(bx, by, bw, bh, 28);
+    if (st.bg === 'white') { x.fillStyle = '#13294b'; x.fill(); } else { if (onPhoto) { x.fillStyle = BGS[st.bg][1]; x.globalAlpha = .88; x.fill(); } x.fillStyle = '#ffffff'; x.globalAlpha = .12; x.fill(); }
+    x.restore();
     const qt = shopQrText(s), q = st.qr && qt ? bh - 40 : 0, tw = bw - 72 - (q ? q + 24 : 0);
     x.textAlign = 'left'; x.fillStyle = '#fff';
     x.font = F(800, 46); x.fillText(fit(x, s.name || 'Tên cửa hàng', tw), bx + 36, by + bh / 2 - 34);
@@ -428,15 +477,32 @@ R['dl-ap'] = guard(() => {
     x.fillStyle = '#fff'; x.globalAlpha = .85; x.font = F(400, 28); if (s.address) x.fillText(fit(x, s.address, tw), bx + 36, by + bh / 2 + 68); x.globalAlpha = 1;
     if (q) x.drawImage(qrCanvas(qt, q), bx + bw - q - 20, by + 20);
   }
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
   async function paint() {
     const [, W, H] = PRINTS[st.kind], [c1, c2, ink] = BGS[st.bg], s = shop(), cv = $('#apc');
     cv.width = W; cv.height = H; const x = cv.getContext('2d');
     const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, c1); gr.addColorStop(1, c2); x.fillStyle = gr; x.fillRect(0, 0, W, H);
     let lg = null; try { lg = await loadImg(st.bg === 'white' ? '../assets/cavs-logo-black.png' : '../assets/cavs-logo-white.png'); } catch (_) {}
+    let ph = null; if (photo && st.photo) try { ph = await loadImg(photo); } catch (_) {}
     const logo = (lx, ly, lh) => lg && x.drawImage(lg, lx, ly, lg.width * lh / lg.height, lh);
     const check = (t, y) => { x.fillStyle = '#f26b1d'; x.font = F(800, 40); x.fillText('✓', 60, y); x.fillStyle = ink; x.font = F(600, 40); x.fillText(t, 116, y); };
+    // Ảnh bìa và thiệp: ảnh cửa hàng làm nền, phủ màu nền để chữ vẫn rõ.
+    if (ph && st.kind !== 'poster') {
+      drawCover(x, ph, 0, 0, W, H, st.align);
+      const o = st.kind === 'cover' ? x.createLinearGradient(0, 0, W, 0) : x.createLinearGradient(0, 0, 0, H);
+      if (st.kind === 'cover') { o.addColorStop(0, rgba(c2, 1)); o.addColorStop(.42, rgba(c2, .85)); o.addColorStop(1, rgba(c2, .1)); }
+      else { o.addColorStop(0, rgba(c2, .35)); o.addColorStop(.45, rgba(c2, .85)); o.addColorStop(1, rgba(c2, .95)); }
+      x.fillStyle = o; x.fillRect(0, 0, W, H);
+    }
     x.textAlign = 'left';
-    if (st.kind === 'poster') {
+    if (st.kind === 'poster' && ph) {
+      logo(60, 56, 96);
+      x.save(); x.beginPath(); x.roundRect(60, 190, W - 120, 560, 36); x.clip(); drawCover(x, ph, 60, 190, W - 120, 560, st.align); x.restore();
+      x.fillStyle = '#f26b1d'; x.font = F(800, 42); x.fillText('ĐẠI LÝ CHÍNH HÃNG', 60, 830);
+      x.fillStyle = ink; x.font = F(800, 96); x.fillText('Âm thanh CAVS', 60, 930);
+      HEADS.slice(0, 2).forEach((t, i) => check(t, 1010 + i * 60));
+      shopBox(x, s, 60, H - 290, W - 120, 230);
+    } else if (st.kind === 'poster') {
       logo(60, 64, 120);
       x.fillStyle = '#f26b1d'; x.font = F(800, 48); x.fillText('ĐẠI LÝ CHÍNH HÃNG', 60, 560);
       x.fillStyle = ink; x.font = F(800, 116); x.fillText('Âm thanh CAVS', 60, 690);
@@ -447,25 +513,44 @@ R['dl-ap'] = guard(() => {
       x.fillStyle = '#f26b1d'; x.font = F(800, 36); x.fillText('ĐẠI LÝ CHÍNH HÃNG', 60, 400);
       x.fillStyle = ink; x.font = F(800, 92); x.fillText('Âm thanh CAVS', 60, 494);
       x.globalAlpha = .85; x.font = F(500, 32); x.fillText(HEADS[0] + ' · ' + HEADS[1], 60, 552); x.globalAlpha = 1;
-      shopBox(x, s, W - 780, H - 280, 720, 220);
+      shopBox(x, s, W - 780, H - 280, 720, 220, !!ph);
     } else {
       logo(60, 60, 96);
       x.textAlign = 'center'; x.fillStyle = '#f26b1d'; x.font = F(800, 52); x.fillText('C H Ú C   M Ừ N G', W / 2, 400);
       x.fillStyle = ink; x.font = F(800, 124); x.fillText('NĂM MỚI 2027', W / 2, 530);
       x.globalAlpha = .88; x.font = F(500, 36); x.fillText('Cảm ơn quý khách đã tin dùng âm thanh CAVS.', W / 2, 620); x.fillText('Chúc một năm an khang, thịnh vượng!', W / 2, 672); x.globalAlpha = 1;
-      shopBox(x, s, 60, H - 280, W - 120, 220);
+      shopBox(x, s, 60, H - 280, W - 120, 220, !!ph);
     }
   }
   const seg = (k, opts) => `<div class="chips" style="flex-wrap:wrap" data-seg="${k}">${opts.map(([v, l]) => `<button class="chip ${st[k] === v ? 'on' : ''}" data-v="${v}">${esc(l)}</button>`).join('')}</div>`;
+  const photoHtml = () => photo
+    ? `<div class="row" style="gap:10px;align-items:center;margin:8px 0"><img src="${photo}" alt="" style="width:96px;height:68px;object-fit:cover;border-radius:10px"><button class="btn alt" id="appick">Đổi ảnh</button><button class="btn alt" id="apdel">Xóa ảnh</button></div>
+       <label class="row small" style="margin:8px 0"><input type="checkbox" id="apon" ${st.photo ? 'checked' : ''}> Đưa ảnh cửa hàng lên ấn phẩm</label>
+       <span class="small mut">Căn ảnh</span>${seg('align', [['top', 'Phần trên'], ['center', 'Giữa'], ['bottom', 'Phần dưới']])}`
+    : `<p class="small mut">Thêm ảnh mặt tiền hoặc showroom để khách nhận ra cửa hàng. Ảnh chỉ lưu trên máy này.</p><button class="btn full" id="appick">Tải ảnh cửa hàng lên</button>`;
   return {
     title: 'Ấn phẩm cửa hàng', tab: 'dai-ly',
     html: `${needShop('điền vào ấn phẩm')}<p class="small mut">Thông tin cửa hàng tự điền vào ô cố định trên ấn phẩm. <a href="#dl-shop">Sửa thông tin cửa hàng</a></p><canvas class="banner" id="apc"></canvas>
       <div class="row" style="justify-content:center;margin:12px 0"><button class="btn" id="apsv">Lưu vào máy</button><button class="btn alt" id="apsh">Đăng / chia sẻ</button></div>
-      <div class="card"><b>Loại ấn phẩm</b>${seg('kind', Object.entries(PRINTS).map(([k, v]) => [k, v[0]]))}<b>Màu nền</b>${seg('bg', [['navy', 'Xanh navy'], ['black', 'Đen'], ['white', 'Trắng']])}
+      <div class="card"><b>Loại ấn phẩm</b>${seg('kind', Object.entries(PRINTS).map(([k, v]) => [k, v[0]]))}
+        <b>Ảnh thật cửa hàng</b><div id="apph">${photoHtml()}</div><input type="file" id="apfile" accept="image/*" hidden>
+        <b>Màu nền</b>${seg('bg', [['navy', 'Xanh navy'], ['black', 'Đen'], ['white', 'Trắng']])}
         <label class="row small" style="margin:8px 0"><input type="checkbox" id="apqr" ${st.qr ? 'checked' : ''}> QR cửa hàng trên ấn phẩm</label></div>`,
     after() {
       paint();
-      $('#main').querySelectorAll('[data-seg]').forEach(box => box.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; st[box.dataset.seg] = b.dataset.v; box.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); store.set('prints', st); paint(); });
+      const card = $('#apc').parentNode.querySelector('.card');
+      card.onclick = e => { const b = e.target.closest('[data-seg] [data-v]'); if (!b) return; const box = b.closest('[data-seg]'); st[box.dataset.seg] = b.dataset.v; box.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); store.set('prints', st); paint(); };
+      const bindPhoto = () => {
+        $('#appick').onclick = () => $('#apfile').click();
+        if ($('#apdel')) $('#apdel').onclick = () => { photo = null; try { localStorage.removeItem('cavs-connect-shopPhoto'); } catch (_) {} $('#apph').innerHTML = photoHtml(); bindPhoto(); paint(); };
+        if ($('#apon')) $('#apon').onchange = e => { st.photo = e.target.checked; store.set('prints', st); paint(); };
+      };
+      bindPhoto();
+      $('#apfile').onchange = async e => {
+        const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+        try { photo = await shopPhotoFrom(f); st.photo = true; store.set('prints', st); store.set('shopPhoto', photo); $('#apph').innerHTML = photoHtml(); bindPhoto(); paint(); }
+        catch (err) { C.toast(err.message || 'Không đọc được ảnh'); }
+      };
       $('#apqr').onchange = e => { st.qr = e.target.checked; store.set('prints', st); paint(); };
       const blob = () => new Promise(ok => $('#apc').toBlob(ok, 'image/jpeg', .92));
       $('#apsv').onclick = async () => C.download(await blob(), `CAVS-${st.kind}.jpg`);

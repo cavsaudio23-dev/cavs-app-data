@@ -1,5 +1,5 @@
 /* Cho phép mở CAVS Connect khi mất mạng: luôn lấy bản mới từ mạng, mất mạng thì dùng bản đã lưu. */
-const CACHE = 'connect-v7';
+const CACHE = 'connect-v8';
 /* Thông báo đẩy (Firebase): khi có khóa Web Push, Firebase tự hiện thông báo lúc trang đang đóng */
 try {
   importScripts('push-config.js');
