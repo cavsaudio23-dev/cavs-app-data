@@ -131,8 +131,8 @@ R['dl'] = guard(() => {
       ${on ? tile('#dl-mbh', '⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa') : soon('⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa')}
       ${on ? tile('#dl-ht', '☏', 'Khách cần hỗ trợ', 'Khách mua tại cửa hàng gửi yêu cầu qua CAVS Connect') : ''}
       ${tile('#dl-bh', '✓', 'Bảo hành điện tử', 'Kích hoạt khi bán, sổ bảo hành khách', ws.length ? ws.length + ' máy' : '')}
-      ${soon('₫', 'Công nợ', 'Số dư công nợ, hạn thanh toán với CAVS')}
-      ${soon('≡', 'Lịch sử mua hàng', 'Các đơn đã mua từ CAVS, ngày giao, giá trị')}
+      ${on ? tile('#dl-cn', '₫', 'Công nợ', 'Số dư công nợ, quá hạn, thanh toán gần đây') : soon('₫', 'Công nợ', 'Số dư công nợ, hạn thanh toán với CAVS')}
+      ${on ? tile('#dl-ls', '≡', 'Lịch sử mua hàng', 'Hàng đã lấy từ CAVS, ngày, giá trị') : soon('≡', 'Lịch sử mua hàng', 'Các đơn đã mua từ CAVS, ngày giao, giá trị')}
       <div class="warn">${on ? 'Trạng thái đơn, máy bảo hành, thông báo lấy từ hệ thống CAVS. ' : ''}Báo giá, đơn hàng, sổ bảo hành lưu trong trình duyệt của máy này. Đổi máy, xóa dữ liệu trình duyệt sẽ mất: xuất hoặc gửi những gì cần giữ.</div>
       <div class="row"><button class="btn alt" id="bk">Sao lưu dữ liệu</button><button class="btn alt" id="rs">Khôi phục</button><button class="btn red" id="out">Thoát khu vực đại lý</button></div>
       <input type="file" id="rsf" accept=".json,application/json" hidden>`,

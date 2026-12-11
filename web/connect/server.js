@@ -165,6 +165,45 @@ R['dl-ht-'] = id => {
   };
 };
 
+/* ---------- Công nợ, lịch sử mua hàng (số MISA) ---------- */
+const dText = v => v ? C.dmy(v) : '';
+const money = v => Math.round(+v || 0).toLocaleString('vi-VN') + ' đ';
+R['dl-cn'] = () => {
+  if (!S.dealer()) { C.go('dl'); return { html: '' }; }
+  return {
+    title: 'Công nợ', tab: 'dai-ly', html: '<div id="sv"><div class="load">Đang tải…</div></div>',
+    async after() {
+      const box = $('#sv');
+      try {
+        const r = await S.portal('GET', '/debt');
+        if (r.linked === false) { box.innerHTML = notLinked; return; }
+        const x = r.data;
+        box.innerHTML = `<div class="card"><div class="mut small">Số dư công nợ</div><div style="font-size:28px;font-weight:800;color:var(--navy)">${money(x.balance)}</div>
+            ${x.overdue > 0 ? `<div style="color:#b2470c;font-weight:700">Quá hạn: ${money(x.overdue)}</div>${x.oldest_due_date ? `<div class="tiny mut">Khoản quá hạn sớm nhất: ${dText(x.oldest_due_date)}</div>` : ''}` : ''}
+            <div class="tiny mut" style="margin-top:6px">Số liệu kế toán (MISA) cập nhật ${when(x.as_of)}. Cần đối chiếu, liên hệ nhân viên phụ trách.</div></div>
+          ${x.entities.length > 1 ? '<h3>Theo công ty</h3>' + x.entities.map(e => `<div class="card row"><span class="grow small">${esc(e.entity)}</span><b>${money(e.balance)}</b></div>`).join('') : ''}
+          ${x.payments.length ? '<h3>Thanh toán gần đây</h3><div class="card">' + x.payments.map(p => `<div class="row small" style="padding:3px 0"><span class="grow">${dText(p.line_date)} · ${esc(p.voucher_no || '')}</span><b style="color:#1f6b3f">${money(p.amount)}</b></div>`).join('') + '</div>' : ''}`;
+      } catch (e) { box.innerHTML = errBox(e); }
+    },
+  };
+};
+R['dl-ls'] = () => {
+  if (!S.dealer()) { C.go('dl'); return { html: '' }; }
+  return {
+    title: 'Lịch sử mua hàng', tab: 'dai-ly', html: '<div id="sv"><div class="load">Đang tải…</div></div>',
+    async after() {
+      const box = $('#sv');
+      try {
+        const r = await S.portal('GET', '/purchases?months=6');
+        if (r.linked === false) { box.innerHTML = notLinked; return; }
+        box.innerHTML = `<p class="small mut">Hàng anh/chị lấy từ CAVS trong 6 tháng gần đây, theo sổ bán hàng của kế toán (giá trị đã trừ chiết khấu, hàng trả lại).</p>
+          ${r.data.length ? r.data.map(v => `<div class="card"><div class="row"><b class="grow">${dText(v.date)}${v.voucher_no ? ' · ' + esc(v.voucher_no) : ''}</b><b>${money(v.total)}</b></div>
+            ${v.items.map(it => `<div class="small">• ${esc(it.name || it.code || '')} – ${Math.round(it.qty)} ${esc(it.unit || '')}${it.is_return ? ' (trả lại)' : ''}</div>`).join('')}</div>`).join('') : '<div class="load">Chưa có dữ liệu mua hàng</div>'}`;
+      } catch (e) { box.innerHTML = errBox(e); }
+    },
+  };
+};
+
 /* ---------- Thông báo ---------- */
 const NOTI_GO = { order: 'dl-tt', order_request: 'dl-tt', warranty: 'dl-mbh', support: 'dl-ht' };
 R['dl-tb'] = () => {
