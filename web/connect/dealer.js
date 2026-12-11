@@ -127,6 +127,7 @@ R['dl'] = guard(() => {
       ${on && C.srv.pushAvailable() && !C.srv.pushOn() ? '<button class="card li" id="pushOn" style="width:100%;text-align:left;border-color:var(--navy)"><span class="grow"><b>🔔 Bật thông báo trên máy này</b><br><span class="small mut">Báo ngay khi đơn được duyệt, đang giao, máy bảo hành sửa xong</span></span></button>' : ''}
       ${on ? tile('#dl-tb', '✉', 'Thông báo', 'Đơn hàng, bảo hành, khách hỗ trợ, tin từ CAVS', store.get('srv-unread', 0) ? store.get('srv-unread', 0) + ' mới' : '') : ''}
       ${on ? `<span id="mmTile">${tile('#dl-mm', '🎡', 'Chương trình may mắn', 'Vòng quay, phong bao may mắn: quà từ CAVS', store.get('lucky-turns', 0) ? store.get('lucky-turns', 0) + ' lượt' : '')}</span>` : ''}
+      ${on ? tile('#dl-th', '🏆', 'Chương trình thưởng', 'Đạt mốc doanh số, cộng dồn sản phẩm: nhận quà từ CAVS') : ''}
       ${tile('#dl-dh', '⇢', 'Đặt hàng', on ? 'Gửi thẳng cho nhân viên phụ trách, có trạng thái' : 'Gửi đơn cho nhân viên phụ trách, chờ xác nhận', os.length ? os.length + ' đơn' : '')}
       ${on ? tile('#dl-tt', '☑', 'Trạng thái đơn hàng', 'Đã duyệt, đã xuất kho, đang giao, đã giao') : soon('☑', 'Trạng thái đơn hàng', 'Đã duyệt, đang giao, đã giao xong')}
       ${on ? tile('#dl-mbh', '⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa') : soon('⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa')}

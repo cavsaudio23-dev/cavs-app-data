@@ -10,7 +10,7 @@ const vnd = v => Math.round(+v || 0).toLocaleString('vi-VN') + ' đ';
 
 /* ---------- Liên kết trong bài đăng → trang ---------- */
 const TAB = { products: 'san-pham', config: 'cau-hinh', dealers: 'dai-ly', support: 'ho-tro', contact: 'lien-he' };
-const DL = { home: 'dl', order: 'dl-dh', orders: 'dl-tt', debt: 'dl-cn', purchases: 'dl-ls', files: 'dl-file', warranty: 'dl-mbh', support: 'dl-ht', notifications: 'dl-tb', lucky: 'dl-mm' };
+const DL = { home: 'dl', order: 'dl-dh', orders: 'dl-tt', debt: 'dl-cn', purchases: 'dl-ls', files: 'dl-file', warranty: 'dl-mbh', support: 'dl-ht', notifications: 'dl-tb', lucky: 'dl-mm', targets: 'dl-th' };
 C.linkHash = link => {
   if (!link) return null;
   const i = link.indexOf(':'); if (i < 0) return null;
@@ -19,6 +19,7 @@ C.linkHash = link => {
   if (k === 'product') return 'p-' + v;
   if (k === 'dealer') return DL[v] || null;
   if (k === 'lucky') return 'dl-mm-' + v;
+  if (k === 'target') return 'dl-th-' + v;
   return null;
 };
 C.openLink = link => {
@@ -251,4 +252,40 @@ async function playPage(id) {
   }
   draw();
 }
+
+/* ---------- Chương trình thưởng (đại lý): đạt mốc doanh số / cộng dồn sản phẩm → quà ---------- */
+const tFmt = (p, v) => p.metric === 'sales' ? vnd(v) : Math.round(v) + ' sp';
+const targetCard = (p, hi) => {
+  const top = p.tiers.length ? p.tiers[p.tiers.length - 1].threshold : 1;
+  const st = p.live ? 'Đang chạy' : p.status === 'paused' ? 'Tạm dừng' : new Date(p.starts_at) > new Date() ? 'Sắp bắt đầu' : 'Đã kết thúc';
+  const what = p.metric === 'sales' ? 'Doanh số' + (p.product_label ? ' ' + p.product_label : '') : 'Cộng dồn ' + (p.product_label || 'sản phẩm');
+  return `<div class="card" style="${hi ? 'border-color:var(--navy);border-width:2px' : ''}">
+    <div class="row"><span style="font-size:24px">${p.metric === 'sales' ? '🏆' : '📦'}</span><b class="grow" style="font-size:16.5px">${esc(p.name)}</b><span class="pill" style="${p.live ? 'background:#ffe9dc;color:#b2470c' : ''}">${st}</span></div>
+    ${p.intro ? `<div class="small" style="margin-top:4px">${esc(p.intro)}</div>` : ''}
+    <div class="tiny mut">${esc(what)} · ${C.dmy(p.starts_at)} – ${C.dmy(p.ends_at)}</div>
+    ${!p.linked ? '<p class="small mut">Tài khoản đại lý chưa nối dữ liệu bán hàng của CAVS: nhờ nhân viên phụ trách nối để xem tiến độ.</p>' : `
+      <div class="row" style="margin-top:10px"><span class="small mut grow">Đã đạt</span><b style="font-size:17px;color:var(--navy)">${tFmt(p, p.value)}</b></div>
+      <div style="height:10px;border-radius:6px;background:var(--bg);overflow:hidden;margin:6px 0"><div style="height:100%;width:${Math.min(100, p.value / top * 100)}%;background:var(--navy)"></div></div>
+      <b class="small" style="color:var(--navy)">${p.next ? `Còn ${tFmt(p, p.next.remaining)} nữa để nhận: ${esc(p.next.gift)}` : p.tiers.length ? 'Đã đạt mốc cao nhất 🎉' : ''}</b>`}
+    <div style="margin-top:8px">${p.tiers.map(t => `<div class="row small" style="padding:3px 0"><span style="color:${t.earned || t.delivered ? 'var(--ok)' : 'var(--mut)'}">${t.delivered ? '✔' : t.earned ? '🎁' : t.reached ? '✓' : '○'}</span>
+      <span class="grow"><b style="color:var(--navy)">${tFmt(p, t.threshold)}</b> ${esc(t.gift)}</span><span class="tiny" style="font-weight:700;color:${t.earned || t.delivered ? 'var(--ok)' : 'var(--mut)'}">${t.delivered ? 'Đã trao' : t.earned ? 'Được quà' : t.reached ? 'Đã vượt' : ''}</span></div>`).join('')}</div>
+    <div class="tiny mut">${p.stack ? 'Đạt mốc nào nhận quà mốc đó.' : 'Nhận quà của mốc cao nhất đạt được.'}</div>
+    ${p.rules ? `<details style="margin-top:6px"><summary class="small" style="font-weight:700;color:var(--navy);cursor:pointer">Thể lệ</summary><div class="small" style="white-space:pre-wrap;margin-top:4px">${esc(p.rules)}</div></details>` : ''}</div>`;
+};
+const targetsRoute = id => {
+  if (!S.dealer()) { C.go('dl'); return { html: '' }; }
+  return {
+    title: 'Chương trình thưởng', tab: 'dai-ly', html: '<div id="th"><div class="load">Đang tải…</div></div>',
+    async after() {
+      const box = $('#th');
+      try {
+        const l = (await S.portal('GET', '/targets')).data;
+        if (id) l.sort((a, b) => (a.id === id ? 0 : 1) - (b.id === id ? 0 : 1));
+        box.innerHTML = l.length ? l.map(p => targetCard(p, p.id === id)).join('') : '<div class="load">Hiện chưa có chương trình thưởng. CAVS sẽ báo khi có chương trình mới.</div>';
+      } catch (e) { box.innerHTML = `<div class="card" style="color:var(--red)">${esc(e.message)}</div>`; }
+    },
+  };
+};
+R['dl-th'] = () => targetsRoute(null);
+R['dl-th-'] = id => targetsRoute(id);
 }
