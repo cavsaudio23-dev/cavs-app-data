@@ -1,6 +1,6 @@
 /* Cho phép mở CAVS Tool khi mất mạng: luôn lấy bản mới từ mạng, mất mạng thì dùng bản đã lưu. */
-const CACHE = 'tool-v3';
-const SHELL = ["./", "index.html", "engine.js", "tool.js", "../swguide.js", "../assets/tool-192.png", "../assets/cavs-logo-white.png", "../assets/cavs-logo-black.png"];
+const CACHE = 'tool-v4';
+const SHELL = ["./", "index.html", "engine.js", "tool.js", "../search.js", "../swguide.js", "../assets/tool-192.png", "../assets/cavs-logo-white.png", "../assets/cavs-logo-black.png"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('tool-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

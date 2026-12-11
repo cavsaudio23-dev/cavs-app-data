@@ -25,6 +25,7 @@ async function checkCode(code) {
 }
 const MSG = { ok: 'Đã mở khóa khu vực đại lý', wrong: 'Mã không đúng. Kiểm tra lại hoặc liên hệ phòng kinh doanh CAVS.', revoked: 'Mã này đã bị thu hồi. Liên hệ phòng kinh doanh CAVS để được cấp mã mới.', expired: 'Mã này đã hết hạn. Liên hệ phòng kinh doanh CAVS để gia hạn.', short: 'Mã gồm 12 ký tự, dạng CAVS-XXXX-XXXX-XXXX.' };
 const unlocked = () => { if (C.srv?.on()) { const d = C.srv.dealer(); return d ? { id: d.code, name: d.name, exp: d.expires_on || null } : null; } const u = store.get('dealer', null); if (!u) return null; const k = (D.keys?.keys || []).find(x => x.id === u.id); if (k && (k.active === false || (k.exp && new Date() > new Date(new Date(k.exp).getTime() + 864e5)))) return null; return u; };
+C.unlocked = unlocked;
 const shop = () => store.get('shop', { name: '', phone: '', zalo: '', address: '', web: '', qrTarget: 'zalo' });
 
 /* ---------- tiền thành chữ ---------- */
