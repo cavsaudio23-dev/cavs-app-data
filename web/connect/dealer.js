@@ -123,7 +123,6 @@ R['dl'] = guard(() => {
       ${tile('#dl-kit', '❐', 'Tài liệu bán hàng', 'Ảnh thật, mô tả, caption mẫu')}
       ${tile('#dl-file', '⇩', 'Preset & tài liệu', 'Preset vang số, catalogue, hướng dẫn, CQ')}
       ${tile('#dl-ap', '✎', 'Ấn phẩm cửa hàng', 'Ảnh bìa Facebook, poster đại lý, thiệp chúc mừng: tự điền thông tin cửa hàng')}
-      ${soon('％', 'Bảng giá & chiết khấu', 'Giá nhập, chiết khấu theo hạng đại lý')}
       <h3>Với CAVS</h3>
       ${on && C.srv.pushAvailable() && !C.srv.pushOn() ? '<button class="card li" id="pushOn" style="width:100%;text-align:left;border-color:var(--navy)"><span class="grow"><b>🔔 Bật thông báo trên máy này</b><br><span class="small mut">Báo ngay khi đơn được duyệt, đang giao, máy bảo hành sửa xong</span></span></button>' : ''}
       ${on ? tile('#dl-tb', '✉', 'Thông báo', 'Đơn hàng, bảo hành, khách hỗ trợ, tin từ CAVS', store.get('srv-unread', 0) ? store.get('srv-unread', 0) + ' mới' : '') : ''}
