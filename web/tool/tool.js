@@ -434,6 +434,38 @@ R['hoc-'] = i => {
   return { title: n.title, sub: true, html: `<h2>${esc(n.title)}</h2><p class="mut">${esc(n.sub || '')}</p>${(n.sections || []).map(s => `<div class="card"><h3>${esc(s.h)}</h3><ul>${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}` };
 };
 R['do-'] = () => R['do-rta']();
+/* ---------- Tìm kiếm (kính lúp trên đầu các tab) ---------- */
+function searchEntries() {
+  const T = (t, sub, h, ic, keys = '', rank = 0, kind = 'Công cụ') => ({ t, sub, href: '#' + h, ic, keys, rank, kind, tool: true });
+  const out = [
+    T('Quy trình căn chỉnh 7 bước', 'Mic chuẩn → phân cực → RT60 → delay → EQ → chống hú → SPL', 'quy-trinh', '✓', 'quy trinh can chinh tung buoc ban giao nghiem thu', 6),
+    T('RTA · phân tích phổ', 'Đo phổ, SPL dBA', 'do-rta', 'dB', 'rta pho do eq spl dba db am luong nhieu diem duong chuan', 6, 'Đo'),
+    T('FFT', 'Phổ chi tiết', 'do-fft', 'F', 'fft pho chi tiet tan so', 0, 'Đo'),
+    T('Quang phổ', 'Phổ theo thời gian', 'do-pho', '≋', 'quang pho spectrogram thac nuoc', 0, 'Đo'),
+    T('Chống hú', 'Tìm tần số hú, gợi ý cắt EQ', 'do-hu', '!', 'hu rit feedback cat hu mic hu notch', 6, 'Đo'),
+    T('Đo pha · delay · căn sub', 'Tìm độ trễ giữa sub và loa full', 'do-pha', 'φ', 'pha phase delay tre can sub crossover thoi gian', 4, 'Đo'),
+    T('Auto EQ', 'Tự tính EQ theo đường chuẩn karaoke / hội trường', 'do-autoeq', 'EQ', 'eq tu dong can bang am karaoke hoi truong duong chuan', 5, 'Đo'),
+    T('Phát tín hiệu', 'Pink noise, sine, sweep', 'do-phat', '∿', 'tin hieu pink noise white noise sine sweep tone phat thu loa', 0, 'Đo'),
+    ...TOOLS.map(([h, t, sub]) => T(t, sub, h, h.startsWith('cc-') && ['cc-hieu-chuan', 'cc-phan-cuc', 'cc-rt60'].includes(h) ? '◎' : '∑', {
+      'cc-hieu-chuan': 'hieu chuan micro mic do cal spl chuan', 'cc-phan-cuc': 'phan cuc nguoc day dao day polarity am duong', 'cc-rt60': 'rt60 vang phong tieng vong hoi am',
+      'cc-delay': 'delay tre khoang cach ms toc do am', 'cc-tro-khang': 'tro khang ohm dau loa song song noi tiep', 'cc-cong-suat': 'cong suat watt do nhay main ampli',
+      'cc-day': 'day loa tiet dien cap mm2', 'cc-mode': 'mode phong u bass dung' }[h] || '', 0, ['cc-hieu-chuan', 'cc-phan-cuc', 'cc-rt60'].includes(h) ? 'Đo' : 'Tính nhanh')),
+    T('Vang số CAVS', 'Model hỗ trợ, thư viện preset', 'vang', '≡', 'vang so preset dieu khien ket noi x600 x900 x500 z1000 af38 fx480', 4, 'Vang số'),
+    T('Hướng dẫn phần mềm vang số', 'Từng tính năng của phần mềm trên máy tính', 'pm', 'PC', 'phan mem may tinh huong dan', 0, 'Vang số'),
+    T('Học kỹ thuật', 'Ghi chú kỹ thuật, video Hiểu âm thanh', 'hoc', '▶', 'hoc video series ky thuat ghi chu'),
+  ];
+  for (const g of (window.SWG?.guides?.() || [])) out.push({ t: 'Phần mềm ' + g.model, sub: g.kind || 'Hướng dẫn từng tính năng', kind: 'Hướng dẫn phần mềm', href: '#pm-' + g.id, ic: 'PC', keys: [...(g.match || []), ...(g.sections || []).map(s => s.h + ' ' + (s.feats || []).map(f => f[0]).join(' '))].join(' ').slice(0, 800) });
+  (D.notes?.notes || []).forEach((n, i) => out.push({ t: n.title, sub: n.sub || '', kind: 'Ghi chú kỹ thuật', href: '#hoc-' + i, ic: '✎', keys: (n.sections || []).map(s => s.h + ' ' + s.items.join(' ')).join(' ').slice(0, 600) }));
+  for (const e of D.series || []) out.push({ t: `Tập ${e.ep}: ${e.title}`, sub: e.done ? e.about : 'Sắp ra mắt', kind: 'Video Hiểu âm thanh', href: e.done && e.url ? e.url : '#hoc', ext: !!(e.done && e.url), ic: '▶', keys: e.about });
+  for (const x of D.presets?.items || []) out.push({ t: x.name || x.title || 'Preset', sub: x.model || '', kind: 'Preset', href: '#vang', ic: '≡', keys: `preset ${x.note || ''}` });
+  return out;
+}
+const sRow = e => `<div class="card" style="padding:10px 14px;margin-bottom:8px"><a class="li" href="${esc(e.href)}"${e.ext ? ' target="_blank" rel="noopener"' : ''}><span class="ic"${e.tool ? ' style="background:var(--gold);color:#16130b"' : ''}>${esc(e.ic || '•')}</span><span class="grow"><b>${esc(e.t)}</b><br><span class="small mut">${esc(e.sub ? e.kind + ' · ' + e.sub : e.kind)}</span></span><span class="go">›</span></a></div>`;
+R['tim'] = () => {
+  const v = CS.view({ entries: searchEntries, suggest: ['Quy trình căn chỉnh 7 bước', 'RTA · phân tích phổ', 'Chống hú', 'Auto EQ', 'Vang số CAVS'], key: 'cavs-tool-search', row: sRow, head: t => `<h3>${esc(t)}</h3>`, esc, inputClass: 'f' });
+  return { title: 'Tìm kiếm', sub: true, html: v.html, after: v.after };
+};
+
 
 new ResizeObserver(() => { if (!E.running) view?.idle?.(); }).observe(document.body);
 render();

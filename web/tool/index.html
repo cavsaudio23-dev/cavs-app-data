@@ -28,7 +28,9 @@ header.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(8p
 header.top img{height:26px}.logo-d{display:none}@media (prefers-color-scheme:dark){.logo-l{display:none}.logo-d{display:inline}}
 header.top h1{font-size:17px;margin:0;flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header.top .back{display:none;background:none;border:0;min-width:40px;min-height:40px;font-size:22px;cursor:pointer;color:var(--ink)}
-body.sub header.top .back{display:block}body.sub header.top img{display:none}
+body.sub header.top .back{display:block}body.sub #hsrch{display:none}
+#hsrch{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;flex:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chip{flex:none;border:1px solid var(--line);background:var(--card2);border-radius:20px;padding:7px 14px;font-size:14.5px;cursor:pointer;min-height:38px}.chip.on{background:var(--gold);color:#16130b;border-color:var(--gold);font-weight:600}body.sub header.top img{display:none}
 .web{font-size:12px;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:2px 9px;white-space:nowrap}
 main{max-width:1100px;margin:0 auto;padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
 .card{background:var(--card);border-radius:18px;padding:14px 16px;margin:0 0 14px;box-shadow:var(--sh),var(--sh2)}
@@ -82,6 +84,7 @@ details.nt{background:var(--card);border-radius:16px;margin:0 0 12px;padding:0 1
   <button class="back" id="back" aria-label="Quay lại">←</button>
   <img class="logo-l" src="../assets/cavs-logo-black.png" alt="CAVS"><img class="logo-d" src="../assets/cavs-logo-white.png" alt="CAVS">
   <h1 id="ttl">CAVS Tool</h1><span class="web">Bản web</span>
+  <a id="hsrch" href="#tim" aria-label="Tìm kiếm" title="Tìm kiếm"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
 </header>
 <main id="main"></main>
 <nav class="tabs" id="tabs">
@@ -94,6 +97,7 @@ details.nt{background:var(--card);border-radius:16px;margin:0 0 12px;padding:0 1
 <div class="toast" id="toast"></div>
 <script src="engine.js"></script>
 <script src="../swguide.js"></script>
+<script src="../search.js"></script>
 <script src="tool.js"></script>
 </body>
 </html>

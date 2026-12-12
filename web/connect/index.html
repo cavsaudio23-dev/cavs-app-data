@@ -24,7 +24,7 @@ header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;pa
 header.top img{height:28px;margin-left:4px}
 header.top h1{font-size:17px;font-weight:600;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header.top .back{background:none;border:0;color:#fff;min-width:44px;min-height:44px;font-size:22px;cursor:pointer;display:none}
-body.sub header.top .back{display:block}body.sub header.top img{display:none}
+body.sub header.top .back{display:block}body.sub #hsrch{display:none}body.sub header.top img{display:none}
 header.top .act{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:7px 12px;font-size:14px;cursor:pointer;min-height:38px;text-decoration:none;display:inline-flex;align-items:center}
 main{max-width:980px;margin:0 auto;padding:14px 14px calc(110px + env(safe-area-inset-bottom))}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,1fr) 84px repeat(3,1fr);align-items:end;padding-bottom:env(safe-area-inset-bottom)}
@@ -130,6 +130,7 @@ canvas.banner{width:100%;max-width:420px;border-radius:12px;box-shadow:0 6px 20p
   <button class="back" id="back" aria-label="Quay lại">←</button>
   <img src="../assets/cavs-logo-white.png" alt="CAVS">
   <h1 id="ttl">Sản phẩm</h1>
+  <a class="act" id="hsrch" href="#tim" aria-label="Tìm kiếm" title="Tìm kiếm"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
   <span id="hact"></span>
 </header>
 <main id="main"><div class="load">Đang tải…</div></main>
@@ -152,5 +153,8 @@ canvas.banner{width:100%;max-width:420px;border-radius:12px;box-shadow:0 6px 20p
 <script src="news.js"></script>
 <script src="dealer.js"></script>
 <script src="cauhinh.js"></script>
+<script src="dot1.js"></script>
+<script src="../search.js"></script>
+<script src="tim.js"></script>
 </body>
 </html>

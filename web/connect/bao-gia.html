@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Báo giá · CAVS</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#13294b">
+<link rel="icon" href="../assets/connect-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#13294b;--bg:#f3f5f9;--ink:#121a26;--mut:#556173;--line:#e1e6ee;--ok:#1f6b3f;--org:#f26b1d;--red:#c0392b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px}
+header .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+header img{height:30px}header .sh{flex:1;text-align:right;font-size:13px;opacity:.9}
+header .sh b{display:block;font-size:15px;opacity:1}
+main{max-width:760px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom))}
+h1{font-size:22px;margin:6px 0 2px;color:var(--navy)}
+.mut{color:var(--mut)}.small{font-size:14px}.tiny{font-size:12.5px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.opt{border-width:2px}.opt.rec{border-color:var(--ok)}.opt.picked{border-color:var(--navy);box-shadow:0 0 0 3px #13294b22}
+.opt h2{margin:0;font-size:18px;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;background:#e6f4ec;color:var(--ok);border-radius:20px;padding:2px 10px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}td.r{text-align:right;white-space:nowrap;padding-left:8px}
+.tot{display:flex;justify-content:space-between;padding:3px 0;font-size:14px}.tot.big{font-size:19px;font-weight:800;color:var(--navy);border-top:2px solid var(--navy);margin-top:6px;padding-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15.5px;text-decoration:none;cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}.btn.ok{background:var(--ok)}.btn.full{width:100%}
+.btn:disabled{opacity:.6}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.pick{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer}
+.pick input{width:auto}
+.done{background:#e6f4ec;border-color:#bfe3cc;color:var(--ok)}
+.load{padding:40px 0;text-align:center;color:var(--mut)}
+img.dg{width:100%;border-radius:12px;background:#f2f5fa}
+</style>
+</head>
+<body>
+<header><div class="in"><img src="../assets/cavs-logo-white.png" alt="CAVS"><div class="sh" id="shop"></div></div></header>
+<main id="main"><div class="load">Đang mở báo giá…</div></main>
+<script>
+'use strict';
+(() => {
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = v => Math.round(+v || 0).toLocaleString('vi-VN') + 'đ';
+  const qty = v => String(Math.round((+v || 0) * 100) / 100).replace('.', ',');
+  const tel = p => String(p || '').replace(/[^\d+]/g, '');
+  const token = (location.hash.slice(1) || new URLSearchParams(location.search).get('t') || '').trim();
+  const main = $('#main');
+  const fail = m => { main.innerHTML = `<div class="card"><b>${esc(m)}</b><p class="small mut">Liên hệ cửa hàng đã gửi báo giá để nhận link mới.</p></div>`; };
+  let api = null, d = null;
+
+  async function load() {
+    if (!/^[A-Za-z0-9_-]{20,40}$/.test(token)) return fail('Link báo giá không đúng.');
+    try { const r = await fetch('../../server.json', { cache: 'no-cache' }); const j = await r.json(); api = String(j.api || '').replace(/\/$/, ''); } catch (_) {}
+    if (!api.startsWith('https://')) return fail('Không kết nối được hệ thống CAVS.');
+    let r;
+    try { r = await fetch(`${api}/public/connect/q/${token}`); } catch (_) { return fail('Không kết nối được. Kiểm tra mạng rồi mở lại link.'); }
+    const j = await r.json().catch(() => null);
+    if (!r.ok) return fail(j?.error?.message || 'Báo giá không còn hiệu lực.');
+    d = j.data; render();
+  }
+
+  function render() {
+    const q = d.snapshot, opts = q.options || [], acc = d.accepted_option;
+    const dealer = Object.assign({}, q.dealer || {});
+    const name = dealer.name || d.dealer_name, phone = d.shop_phone || dealer.phone, addr = d.shop_address || dealer.address;
+    document.title = (q.title || 'Báo giá') + ' · ' + (name || 'CAVS');
+    $('#shop').innerHTML = `<b>${esc(name || '')}</b>${esc(phone || '')}`;
+    const exp = new Date(new Date(d.created_at).getTime() + (q.valid_days || 15) * 864e5);
+    const optHtml = (o, i) => {
+      const lines = o.lines || [], sub = lines.reduce((s, l) => s + Math.round(l.qty * l.price), 0);
+      return `<div class="card opt ${o.id === q.recommended ? 'rec' : ''} ${o.id === acc ? 'picked' : ''}" id="o-${esc(o.id)}">
+        <h2>${opts.length > 1 ? esc(o.name) : 'Chi tiết'}${o.id === q.recommended ? '<span class="badge">Khuyên dùng</span>' : ''}${o.id === acc ? '<span class="badge" style="background:#13294b;color:#fff">Đã chọn</span>' : ''}</h2>
+        <table>${lines.map(l => `<tr><td>${esc(l.name)}${l.note ? `<br><span class="tiny mut">${esc(l.note)}</span>` : ''}<br><span class="tiny mut">${qty(l.qty)} ${esc(l.unit || '')} × ${money(l.price)}</span></td><td class="r"><b>${money(l.qty * l.price)}</b></td></tr>`).join('')}</table>
+        <div style="margin-top:6px"><div class="tot"><span>Cộng hàng</span><span>${money(sub)}</span></div>
+        ${o.discount ? `<div class="tot"><span>Chiết khấu</span><span>-${money(o.discount)}</span></div>` : ''}
+        ${o.install ? `<div class="tot"><span>Lắp đặt, chi phí khác</span><span>${money(o.install)}</span></div>` : ''}
+        <div class="tot big"><span>Tổng${opts.length > 1 ? ' ' + esc(o.name) : ''}</span><span>${money(o.total)}</span></div></div></div>`;
+    };
+    main.innerHTML = `<h1>${esc(q.title || 'Báo giá')}</h1>
+      <div class="small mut">${q.number ? 'Số ' + esc(q.number) + ' · ' : ''}${esc(q.date || '')} · hiệu lực đến ${exp.toLocaleDateString('vi-VN')}</div>
+      ${q.customer?.name || q.room ? `<div class="card small">${q.customer?.name ? `Kính gửi: <b>${esc(q.customer.name)}</b>` : ''}${q.customer?.address ? `<br>Địa chỉ: ${esc(q.customer.address)}` : ''}${q.room ? `<br>${esc(q.room)}` : ''}</div>` : ''}
+      ${opts.length > 1 ? `<p class="small">Cửa hàng gửi ${opts.length} phương án để anh/chị so sánh. Chọn một phương án rồi bấm <b>Đồng ý</b> ở cuối trang.</p>` : ''}
+      ${opts.map(optHtml).join('')}
+      ${q.diagram ? `<div class="card"><b>Sơ đồ bố trí loa</b><img class="dg" src="${esc(q.diagram)}" alt="Sơ đồ bố trí loa" style="margin-top:8px"></div>` : ''}
+      ${q.note ? `<div class="card small" style="white-space:pre-wrap">${esc(q.note)}</div>` : ''}
+      <div class="card" id="ok">${acc ? `<div class="done card" style="margin:0"><b>Anh/chị đã đồng ý ${opts.length > 1 ? 'phương án ' + esc((opts.find(o => o.id === acc) || {}).name || '') : 'báo giá này'}.</b><br><span class="small">Cửa hàng sẽ liên hệ để chốt lịch lắp đặt.</span></div>` : `
+        <b style="font-size:17px">Đồng ý báo giá</b>
+        ${opts.length > 1 ? opts.map(o => `<label class="pick"><input type="radio" name="op" value="${esc(o.id)}" ${o.id === q.recommended ? 'checked' : ''}><span><b>${esc(o.name)}</b> · ${money(o.total)}</span></label>`).join('') : `<input type="hidden" name="op" value="${esc(opts[0]?.id || '')}">`}
+        <label for="nm">Tên anh/chị</label><input id="nm" value="${esc(q.customer?.name || '')}" autocomplete="name">
+        <label for="nt">Ghi chú cho cửa hàng (không bắt buộc)</label><textarea id="nt" rows="2" placeholder="VD: lắp vào thứ 7, gọi trước khi đến"></textarea>
+        <button class="btn ok full" id="go" style="margin-top:12px">Đồng ý${opts.length > 1 ? ' phương án đã chọn' : ''}</button>`}</div>
+      <div class="card"><b>${esc(name || 'Cửa hàng')}</b>${addr ? `<div class="small mut">${esc(addr)}</div>` : ''}
+        <div class="row" style="margin-top:10px">${phone ? `<a class="btn" href="tel:${esc(tel(phone))}">Gọi ${esc(phone)}</a>` : ''}${d.shop_zalo || phone ? `<a class="btn alt" href="https://zalo.me/${esc(tel(d.shop_zalo || phone).replace(/^\+84/, '0'))}" target="_blank" rel="noopener">Zalo</a>` : ''}</div></div>
+      <p class="tiny mut" style="text-align:center">Thiết bị chính hãng CAVS Professional Audio · bảo hành theo chính sách CAVS · tra cứu tại baohanh.nhathoang.vn</p>`;
+    const go = $('#go'); if (!go) return;
+    go.onclick = async () => {
+      const op = (document.querySelector('input[name="op"]:checked') || document.querySelector('input[name="op"]'))?.value;
+      if (!op) return alert('Chọn một phương án');
+      go.disabled = true; go.textContent = 'Đang gửi…';
+      try {
+        const r = await fetch(`${api}/public/connect/q/${token}/accept`, { method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ option: op, ...($('#nm').value.trim() ? { name: $('#nm').value.trim().slice(0, 120) } : {}), ...($('#nt').value.trim() ? { note: $('#nt').value.trim().slice(0, 1000) } : {}) }) });
+        const j = await r.json().catch(() => null);
+        if (!r.ok) throw new Error(j?.error?.message || 'Chưa gửi được, thử lại.');
+        d.accepted_option = op; render(); $('#ok').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (e) { alert(e.message); go.disabled = false; go.textContent = 'Đồng ý'; }
+    };
+  }
+  load();
+})();
+</script>
+</body>
+</html>

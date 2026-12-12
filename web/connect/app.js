@@ -209,6 +209,8 @@ R['dai-ly'] = () => ({
   after() { $('#dq').oninput = e => { dq = e.target.value; $('#dlist').innerHTML = dealerList(); }; },
 });
 
+R['dai-ly-'] = q => { dq = decodeURIComponent(q || ''); return Object.assign(R['dai-ly'](), { tab: 'dai-ly' }); };
+
 /* ---------- Hỗ trợ ---------- */
 /* Tab "Hỗ trợ" gộp Bảo hành (trên) + Hỗ trợ (dưới). #bao-hanh mở cùng trang. */
 R['ho-tro'] = () => {

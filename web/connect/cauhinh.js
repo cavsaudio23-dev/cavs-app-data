@@ -77,12 +77,15 @@ function results(G) {
     <div class="ctot"><span class="small">Tổng giá bán lẻ${o.miss ? ` (chưa gồm ${o.miss} sản phẩm giá Liên hệ)` : ''}</span><b>${o.total ? C.money(o.total) : 'Liên hệ'}</b></div>
     <p class="tiny mut" style="margin:6px 0 10px">${esc(G.extra || '')}</p>
     <ul class="why">${reasons(o, use, area).map(r => `<li>${esc(r)}</li>`).join('')}</ul>
-    <div class="g2" style="margin-top:12px"><button class="btn alt" id="cfgCopy" type="button">Sao chép cấu hình</button><a class="btn" href="#dai-ly">Nhờ đại lý tư vấn</a></div></div>
+    <div class="g2" style="margin-top:12px"><button class="btn alt" id="cfgCopy" type="button">Sao chép cấu hình</button><a class="btn" href="#dai-ly">Nhờ đại lý tư vấn</a></div>
+    ${C.unlocked?.() && C.newQuoteOptions ? `<button class="btn full" id="cfgQuote" type="button" style="margin-top:8px;background:#1f8a4c">Tạo báo giá ${opts.length} phương án</button>` : ''}</div>
     <div class="card cfgsim"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a1a" stroke-width="2" stroke-linejoin="round"><path d="M4 16 12 20 20 16 20 8 12 4 4 8Z"/><path d="M4 8 12 12 20 8M12 12v8"/></svg></span>
       <div><h3 style="margin:0 0 4px">Xem cấu hình này trong phòng của bạn</h3><p class="small" style="margin:0 0 10px">Mở Mô phỏng 3D, nhập phòng ${fmt(L)} × ${fmt(W)} m${spk ? ' và chọn loa ' + esc(spk.name) : ''} để xem âm thanh phủ tới từng chỗ ngồi trước khi mua.</p>
       <a class="btn org" href="../sim/">Mở Mô phỏng 3D</a></div></div>`;
   box.innerHTML = h;
   $('#cfgOpts').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { sel = +b.dataset.i; results(G); } };
+  const cq = $('#cfgQuote'); if (cq) cq.onclick = () => C.newQuoteOptions(opts.map(x => ({ name: x.lv, items: x.lines.map(l => ({ name: l.it.name, qty: l.q, price: l.price || 0, unit: l.it.unit || 'cái', note: '', pid: l.id })), accessories: [], discountKind: 'percent', discountValue: 0 })),
+    sel, `Phòng ${fmt(L)} × ${fmt(W)} m (${fmt(area)} m²) · ${use.label}`);
   $('#cfgCopy').onclick = () => C.copy([
     'CẤU HÌNH KARAOKE CAVS – THAM KHẢO',
     `Phòng ${fmt(L)} × ${fmt(W)} m (${fmt(area)} m²) · ${use.label} · Phương án ${o.lv}`,

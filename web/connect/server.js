@@ -55,8 +55,9 @@ const errBox = e => `<div class="card" style="color:var(--red)">${esc(e.message 
 
 /* ---------- Đơn hàng & trạng thái ---------- */
 const DONE = ['delivered', 'completed'];
-const REQ = { submitted: ['Chờ tiếp nhận', 'hot'], accepted: ['Đã tiếp nhận', 'ok'], rejected: ['Chưa nhận', 'hot'], cancelled: ['Đã hủy', ''] };
-const reqCard = r => `<div class="card"><div class="row"><b class="grow">Yêu cầu ${esc(r.code)}</b>${pill(...REQ[r.status] || [r.status])}</div>
+const REQ = { submitted: ['Đã gửi KD', 'hot'], seen: ['KD đã xem', ''], linked: ['Đã lên đơn', 'ok'], closed: ['KD đã đóng', ''], cancelled: ['Đã hủy', ''] };
+const isOpenReq = r => r.status === 'submitted' || r.status === 'seen';
+const reqCard = r => `<div class="card"><div class="row"><b class="grow">Đơn gửi ${esc(r.code)}</b>${pill(r.status_label || (REQ[r.status] || [r.status])[0], (REQ[r.status] || [])[1])}</div>
   <div class="tiny mut">${when(r.created_at)}</div>${r.lines.map(l => `<div class="small">• ${esc(l.name)} – SL ${l.qty}</div>`).join('')}
   ${r.reply ? `<div class="small" style="margin-top:4px"><b>CAVS: ${esc(r.reply)}</b></div>` : ''}${r.order_code ? `<div class="tiny mut">Thành đơn ${esc(r.order_code)}</div>` : ''}
   ${r.status === 'submitted' ? `<div style="text-align:right"><button class="btn sm alt" data-cancel="${esc(r.id)}" data-code="${esc(r.code)}">Hủy yêu cầu</button></div>` : ''}</div>`;
@@ -68,11 +69,11 @@ R['dl-tt'] = () => {
       const box = $('#sv');
       try {
         const [r, o] = await Promise.all([S.portal('GET', '/order-requests'), S.portal('GET', '/orders')]);
-        const open = r.data.filter(x => x.status === 'submitted'), rest = r.data.filter(x => x.status !== 'submitted');
-        box.innerHTML = `<p class="small mut">Đơn do kinh doanh lên (kể cả khi đặt qua điện thoại, Zalo) tự hiện ở đây, cập nhật theo kho và vận chuyển.</p>
-          ${open.length ? '<h3>Đang chờ kinh doanh tiếp nhận</h3>' + open.map(reqCard).join('') : ''}
-          <h3>Đơn hàng</h3>${o.linked === false ? notLinked : o.data.length ? o.data.map(x => `<a class="card li" href="#dl-tt-${esc(x.id)}"><span class="grow"><b>Đơn ${esc(x.code)}</b><br><span class="small mut">${x.line_count} mặt hàng · ${Math.round(x.qty_total)} sp · ${when(x.created_at)}</span></span>${pill(x.status_label, DONE.includes(x.status) ? 'ok' : x.status === 'cancelled' ? 'hot' : '')}</a>`).join('') : '<div class="load">Chưa có đơn hàng</div>'}
-          ${rest.length ? '<h3>Yêu cầu đặt hàng đã gửi</h3>' + rest.map(reqCard).join('') : ''}`;
+        const open = r.data.filter(isOpenReq), rest = r.data.filter(x => !isOpenReq(x));
+        box.innerHTML = `<p class="small mut">Đơn anh/chị gửi là thông tin cho nhân viên kinh doanh. Kinh doanh lên đơn thật trên hệ thống CAVS; đơn thật (kể cả khi đặt qua điện thoại, Zalo) tự hiện ở đây với ngày giao dự kiến, nhà xe, trạng thái kho và vận chuyển.</p>
+          ${open.length ? '<h3>Đã gửi kinh doanh, chưa lên đơn</h3>' + open.map(reqCard).join('') : ''}
+          <h3>Đơn hàng</h3>${o.linked === false ? notLinked : o.data.length ? o.data.map(x => `<a class="card li" href="#dl-tt-${esc(x.id)}"><span class="grow"><b>Đơn ${esc(x.code)}</b><br><span class="small mut">${x.line_count} mặt hàng · ${Math.round(x.qty_total)} sp · ${when(x.created_at)}</span>${x.expected_date && !DONE.includes(x.status) && x.status !== 'cancelled' ? `<br><b class="small">Dự kiến giao ${C.dmy(x.expected_date)}</b>` : ''}</span>${pill(x.status_label, DONE.includes(x.status) ? 'ok' : x.status === 'cancelled' ? 'hot' : '')}</a>`).join('') : '<div class="load">Chưa có đơn hàng</div>'}
+          ${rest.length ? '<h3>Đơn đã gửi trước đây</h3>' + rest.map(reqCard).join('') : ''}`;
         box.querySelectorAll('[data-cancel]').forEach(b => b.onclick = async () => {
           if (!confirm(`Hủy yêu cầu ${b.dataset.code}?`)) return;
           try { await S.portal('POST', `/order-requests/${b.dataset.cancel}/cancel`, {}); toast('Đã hủy yêu cầu'); C.render(); } catch (e) { toast(e.message); }
@@ -90,9 +91,16 @@ R['dl-tt-'] = id => {
       try {
         const d = (await S.portal('GET', '/orders/' + encodeURIComponent(id))).data;
         $('#ttl').textContent = 'Đơn ' + d.code;
-        box.innerHTML = `<div class="card row"><span class="grow mut">Trạng thái</span>${pill(d.status_label, DONE.includes(d.status) ? 'ok' : d.status === 'cancelled' ? 'hot' : '')}</div>
+        const live = !DONE.includes(d.status) && d.status !== 'cancelled';
+        box.innerHTML = `<div class="card"><div class="row"><span class="grow mut">Trạng thái</span>${pill(d.status_label, DONE.includes(d.status) ? 'ok' : d.status === 'cancelled' ? 'hot' : '')}</div>
+            ${d.expected_date && live ? `<div style="margin-top:6px;font-size:16px;font-weight:800;color:var(--navy)">Dự kiến giao: ${C.dmy(d.expected_date)}</div>` : ''}${d.request_code ? `<div class="tiny mut">Theo đơn anh/chị gửi ${esc(d.request_code)}</div>` : ''}</div>
+          ${(d.shipments || []).length ? '<h3>Giao hàng</h3>' + d.shipments.map(sh => `<div class="card"><div class="row"><b class="grow">${esc(sh.label)}</b><span class="tiny mut">${when(sh.delivered_at || sh.handed_at)}</span></div>
+            ${sh.bus_name ? `<div class="small">Nhà xe: ${esc(sh.bus_name)}</div>` : ''}${sh.receiver_name ? `<div class="small mut">Người nhận: ${esc(sh.receiver_name)}</div>` : ''}
+            ${(sh.photos || []).length ? `<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px">${sh.photos.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:8px"></a>`).join('')}</div>` : ''}</div>`).join('') : ''}
           <h3>Hàng trong đơn</h3><div class="card">${d.lines.map(l => `<div class="row" style="padding:4px 0"><span class="grow">${esc(l.name)}</span><b>${Math.round(l.qty)} ${esc(l.unit || '')}</b>${l.qty_issued > 0 && l.qty_issued < l.qty ? `<span class="tiny mut">&nbsp;(đã xuất ${Math.round(l.qty_issued)})</span>` : ''}</div>`).join('')}</div>
-          <h3>Tiến trình</h3>${d.events.map(e => `<div class="row small" style="padding:4px 2px"><span style="color:var(--navy)">✓</span><b class="grow">${esc(e.label)}</b><span class="tiny mut">${when(e.at)}</span></div>`).join('')}`;
+          <h3>Tiến trình</h3>${d.events.map(e => `<div class="row small" style="padding:4px 2px"><span style="color:var(--navy)">✓</span><b class="grow">${esc(e.label)}</b><span class="tiny mut">${when(e.at)}</span></div>`).join('')}
+          <button class="btn full alt" id="reord" style="margin-top:12px">↻ Đặt lại đơn này</button>`;
+        $('#reord').onclick = () => C.reorder && C.reorder(d);
       } catch (e) { box.innerHTML = errBox(e); }
     },
   };
@@ -103,7 +111,8 @@ S.sendOrder = async o => {
   const note = [o.receiver || o.phone ? `Người nhận: ${[o.receiver, o.phone].filter(Boolean).join(' – ')}` : '', o.address ? `Giao tới: ${o.address}` : '',
     o.wantDate ? `Cần trước: ${C.dmy(o.wantDate)}` : '', o.note || '', `Số đơn trên máy đại lý: ${o.number}`].filter(Boolean).join('\n').slice(0, 1000);
   const units = o.lines.reduce((t, l) => t + (+l.qty || 1), 0);
-  const j = await S.portal('POST', '/order-requests', { client_ref: `web-${o.number}-${o.lines.length}-${units}`, lines: o.lines.map(l => ({ name: l.name, qty: Math.max(1, +l.qty || 1) })), note });
+  const j = await S.portal('POST', '/order-requests', { client_ref: `web-${o.number}-${o.lines.length}-${units}`, lines: o.lines.map(l => ({ name: l.name, qty: Math.max(1, +l.qty || 1) })), note,
+    ...(o.source === 'reorder' || o.source === 'quote' ? { source: o.source } : {}) });
   return j.data.code;
 };
 
@@ -116,9 +125,9 @@ R['dl-mbh'] = () => {
       const box = $('#sv');
       try {
         const d = await S.portal('GET', '/warranty');
-        box.innerHTML = `<p class="small mut">Máy anh/chị gửi về CAVS bảo hành: đã nhận, đang sửa, đã gửi trả. Có thay đổi sẽ có thông báo.</p>
-          ${d.linked === false ? notLinked : d.data.length ? d.data.map(t => `<div class="card"><div class="row"><b class="grow">${esc(t.product_name)}</b>${pill(t.status_label, ['returned', 'replaced', 'done'].includes(t.status) ? 'ok' : t.status === 'rejected' ? 'hot' : '')}</div>
-            <div class="small mut">Serial ${esc(t.serial)} · nhận ${t.received_at ? C.dmy(t.received_at) : ''}</div>
+        box.innerHTML = `<a class="btn full" href="#dl-gbh" style="margin-bottom:10px">⇢ Gửi máy bảo hành</a><p class="small mut">Máy anh/chị gửi về CAVS bảo hành: đã báo gửi, CAVS lấy máy, đang sửa, đã gửi trả. Có thay đổi sẽ có thông báo.</p>
+          ${d.data.length ? d.data.map(t => `<div class="card"><div class="row"><b class="grow">${esc(t.product_name)}</b>${pill(t.status_label, ['returned', 'replaced', 'done'].includes(t.status) ? 'ok' : t.status === 'rejected' ? 'hot' : '')}</div>
+            <div class="small mut">${['requested', 'picked_up'].includes(t.status) ? `${t.serial ? 'Serial ' + esc(t.serial) + ' · ' : ''}báo gửi ${when(t.created_at)}${t.carrier ? ' · ' + esc(t.carrier) : ''}` : `Serial ${esc(t.serial || '—')} · nhận ${t.received_at ? C.dmy(t.received_at) : ''}`}</div>
             ${t.promised_date && !['returned', 'replaced', 'rejected'].includes(t.status) ? `<div class="small"><b>Hẹn xong: ${C.dmy(t.promised_date)}</b></div>` : ''}
             <div class="small">Lỗi: ${esc(t.issue)}</div>${(t.events || []).map(e => `<div class="tiny mut">· ${esc(e.label)} – ${when(e.at)}</div>`).join('')}</div>`).join('') : '<div class="load">Chưa có máy gửi bảo hành</div>'}`;
       } catch (e) { box.innerHTML = errBox(e); }
@@ -205,7 +214,7 @@ R['dl-ls'] = () => {
 };
 
 /* ---------- Thông báo ---------- */
-const NOTI_GO = { order: 'dl-tt', order_request: 'dl-tt', warranty: 'dl-mbh', support: 'dl-ht', lucky: 'dl-mm' };
+const NOTI_GO = { order: 'dl-tt', order_request: 'dl-tt', warranty: 'dl-mbh', support: 'dl-ht', lucky: 'dl-mm', lead: 'dl-kh', quote: 'dl-bg', tech: 'dl-kt', part: 'dl-lk', profile: 'dl-ch' };
 R['dl-tb'] = () => {
   if (!S.dealer()) { C.go('dl'); return { html: '' }; }
   return {

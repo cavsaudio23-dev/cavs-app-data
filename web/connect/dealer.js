@@ -25,6 +25,7 @@ async function checkCode(code) {
 }
 const MSG = { ok: 'Đã mở khóa khu vực đại lý', wrong: 'Mã không đúng. Kiểm tra lại hoặc liên hệ phòng kinh doanh CAVS.', revoked: 'Mã này đã bị thu hồi. Liên hệ phòng kinh doanh CAVS để được cấp mã mới.', expired: 'Mã này đã hết hạn. Liên hệ phòng kinh doanh CAVS để gia hạn.', short: 'Mã gồm 12 ký tự, dạng CAVS-XXXX-XXXX-XXXX.' };
 const unlocked = () => { if (C.srv?.on()) { const d = C.srv.dealer(); return d ? { id: d.code, name: d.name, exp: d.expires_on || null } : null; } const u = store.get('dealer', null); if (!u) return null; const k = (D.keys?.keys || []).find(x => x.id === u.id); if (k && (k.active === false || (k.exp && new Date() > new Date(new Date(k.exp).getTime() + 864e5)))) return null; return u; };
+C.unlocked = unlocked;
 const shop = () => store.get('shop', { name: '', phone: '', zalo: '', address: '', web: '', qrTarget: 'zalo' });
 
 /* ---------- tiền thành chữ ---------- */
@@ -113,7 +114,9 @@ R['dl'] = guard(() => {
     title: 'Khu vực đại lý', tab: 'dai-ly',
     html: `<div class="card" style="background:var(--navy);color:#fff;border:0"><div class="tiny" style="opacity:.8">Mã đại lý ${esc(u.id)}${u.exp ? ' · hiệu lực đến ' + C.dmy(u.exp) : ''}</div><b style="font-size:18px">${esc(s.name || u.name)}</b>
         <div><a href="#dl-shop" style="color:#fff;font-size:14px">${s.phone ? esc(s.phone) + ' · ' : ''}Sửa thông tin cửa hàng</a></div></div>
+      ${on && C.srv.isStaff?.() ? `<div class="tiny mut" style="margin:-4px 2px 8px">Đăng nhập: nhân viên ${esc(C.srv.dealer().me_name || '')}</div>` : ''}
       ${kdCard()}
+      ${on ? '<h3>Khách hàng</h3>' + tile('#dl-kh', '☎', 'Khách hỏi mua', 'CAVS chuyển khách gần cửa hàng: nhận trong 4 giờ') : ''}
       <h3>Bán hàng</h3>
       ${tile('#dl-bg', '₫', 'Tạo báo giá', 'Thiết bị, chiết khấu, lắp đặt, phụ kiện, chi phí khác', qs.length ? qs.length + ' báo giá' : '')}
       ${tile('#dl-gy', '✦', 'Gợi ý cấu hình', 'Theo nhu cầu và diện tích phòng')}
@@ -122,7 +125,6 @@ R['dl'] = guard(() => {
       ${tile('#dl-kit', '❐', 'Tài liệu bán hàng', 'Ảnh thật, mô tả, caption mẫu')}
       ${tile('#dl-file', '⇩', 'Preset & tài liệu', 'Preset vang số, catalogue, hướng dẫn, CQ')}
       ${tile('#dl-ap', '✎', 'Ấn phẩm cửa hàng', 'Ảnh bìa Facebook, poster đại lý, thiệp chúc mừng: tự điền thông tin cửa hàng')}
-      ${soon('％', 'Bảng giá & chiết khấu', 'Giá nhập, chiết khấu theo hạng đại lý')}
       <h3>Với CAVS</h3>
       ${on && C.srv.pushAvailable() && !C.srv.pushOn() ? '<button class="card li" id="pushOn" style="width:100%;text-align:left;border-color:var(--navy)"><span class="grow"><b>🔔 Bật thông báo trên máy này</b><br><span class="small mut">Báo ngay khi đơn được duyệt, đang giao, máy bảo hành sửa xong</span></span></button>' : ''}
       ${on ? tile('#dl-tb', '✉', 'Thông báo', 'Đơn hàng, bảo hành, khách hỗ trợ, tin từ CAVS', store.get('srv-unread', 0) ? store.get('srv-unread', 0) + ' mới' : '') : ''}
@@ -130,12 +132,15 @@ R['dl'] = guard(() => {
       ${on ? tile('#dl-th', '🏆', 'Chương trình thưởng', 'Đạt mốc doanh số, cộng dồn sản phẩm: nhận quà từ CAVS') : ''}
       ${tile('#dl-dh', '⇢', 'Đặt hàng', on ? 'Gửi thẳng cho nhân viên phụ trách, có trạng thái' : 'Gửi đơn cho nhân viên phụ trách, chờ xác nhận', os.length ? os.length + ' đơn' : '')}
       ${on ? tile('#dl-tt', '☑', 'Trạng thái đơn hàng', 'Đã duyệt, đã xuất kho, đang giao, đã giao') : soon('☑', 'Trạng thái đơn hàng', 'Đã duyệt, đang giao, đã giao xong')}
-      ${on ? tile('#dl-mbh', '⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa') : soon('⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa')}
+      ${on ? tile('#dl-mbh', '⚒', 'Máy gửi bảo hành', 'Báo gửi máy qua nhà xe, theo dõi đang sửa, đã trả') : soon('⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa')}
+      ${on ? tile('#dl-kt', '?', 'Hỏi kỹ thuật CAVS', 'Chỉnh vang, phối ghép, lỗi khi lắp: kèm ảnh, video') : ''}
+      ${on ? tile('#dl-lk', '⚙', 'Đặt linh kiện', 'Chiết áp, núm, IC, củ loa thay thế') : ''}
       ${on ? tile('#dl-ht', '☏', 'Khách cần hỗ trợ', 'Khách mua tại cửa hàng gửi yêu cầu qua CAVS Connect') : ''}
       ${tile('#dl-bh', '✓', 'Bảo hành điện tử', 'Kích hoạt khi bán, sổ bảo hành khách', ws.length ? ws.length + ' máy' : '')}
-      ${on ? tile('#dl-cn', '₫', 'Công nợ', 'Số dư công nợ, quá hạn, thanh toán gần đây') : soon('₫', 'Công nợ', 'Số dư công nợ, hạn thanh toán với CAVS')}
-      ${on ? tile('#dl-ls', '≡', 'Lịch sử mua hàng', 'Hàng đã lấy từ CAVS, ngày, giá trị') : soon('≡', 'Lịch sử mua hàng', 'Các đơn đã mua từ CAVS, ngày giao, giá trị')}
-      <div class="warn">${on ? 'Trạng thái đơn, máy bảo hành, thông báo lấy từ hệ thống CAVS. ' : ''}Báo giá, đơn hàng, sổ bảo hành lưu trong trình duyệt của máy này. Đổi máy, xóa dữ liệu trình duyệt sẽ mất: xuất hoặc gửi những gì cần giữ.</div>
+      ${on && C.srv.isStaff?.() ? '' : `${on ? tile('#dl-cn', '₫', 'Công nợ', 'Số dư công nợ, quá hạn, thanh toán gần đây') : soon('₫', 'Công nợ', 'Số dư công nợ, hạn thanh toán với CAVS')}
+      ${on ? tile('#dl-ls', '≡', 'Lịch sử mua hàng', 'Hàng đã lấy từ CAVS, ngày, giá trị') : soon('≡', 'Lịch sử mua hàng', 'Các đơn đã mua từ CAVS, ngày giao, giá trị')}`}
+      ${on ? '<h3>Cửa hàng</h3>' + tile('#dl-ch', '⌂', 'Cửa hàng trên Tìm đại lý', 'Địa chỉ, giờ mở cửa, ảnh: CAVS duyệt rồi hiện cho khách') + (C.srv.isStaff?.() ? '' : tile('#dl-nv', '☺', 'Nhân viên cửa hàng', 'Tối đa 3 tài khoản, mỗi người một mã')) : ''}
+      <div class="warn">${on ? 'Báo giá, đơn tự lập, sổ bảo hành tự lưu lên hệ thống CAVS: đổi máy, cài app hay mở trình duyệt khác vẫn còn. Trạng thái đơn, máy bảo hành, thông báo lấy từ hệ thống CAVS.' : 'Báo giá, đơn hàng, sổ bảo hành lưu trong trình duyệt của máy này. Đổi máy, xóa dữ liệu trình duyệt sẽ mất: xuất hoặc gửi những gì cần giữ.'}</div>
       <div class="row"><button class="btn alt" id="bk">Sao lưu dữ liệu</button><button class="btn alt" id="rs">Khôi phục</button><button class="btn red" id="out">Thoát khu vực đại lý</button></div>
       <input type="file" id="rsf" accept=".json,application/json" hidden>`,
     after() {
@@ -143,6 +148,7 @@ R['dl'] = guard(() => {
       const pb = $('#pushOn'); if (pb) pb.onclick = async () => { try { await C.srv.enablePush(); toast('Đã bật thông báo'); C.render(); } catch (e) { toast(e.message); } };
       if (on) {   // cập nhật NV phụ trách, số thông báo; mã bị khóa / hết hạn thì thoát
         const before = JSON.stringify([store.get('srv-dealer', null), store.get('srv-unread', 0)]);
+        C.srv.sync?.();
         Promise.all([C.srv.me(), C.srv.unread()]).then(() => { if (JSON.stringify([store.get('srv-dealer', null), store.get('srv-unread', 0)]) !== before && location.hash === '#dl') C.render(); },
           e => { if (e.status === 401 || e.status === 403) { C.srv.signOut(); store.set('dealer', null); toast(e.message); C.render(); } });
       }
@@ -181,7 +187,23 @@ function pickProduct(cb, filter) {
   setTimeout(() => $('#pps')?.focus(), 50);
 }
 
-/* ---------- Báo giá ---------- */
+/* ---------- Báo giá ----------
+   Nhiều phương án (tối đa 3): q.options[{name, items, accessories, discountKind, discountValue}], q.sel đang sửa, q.recommended khuyên dùng.
+   Trường ngoài (items, accessories, discount…) là phương án đang sửa, để màn soạn cũ dùng nguyên. Công lắp, chi phí khác dùng chung. */
+const OPT_KEYS = ['items', 'accessories', 'discountKind', 'discountValue'];
+const OPT_NAMES = ['Tiết kiệm', 'Tiêu chuẩn', 'Cao cấp'];
+const cloneOpt = o => JSON.parse(JSON.stringify({ name: o.name || '', items: o.items || [], accessories: o.accessories || [], discountKind: o.discountKind || 'percent', discountValue: o.discountValue || 0 }));
+const normQ = q => {
+  if (!Array.isArray(q.options) || !q.options.length) q.options = [cloneOpt(q)];
+  if (!(q.sel >= 0 && q.sel < q.options.length)) q.sel = 0;
+  if (q.recommended == null) q.recommended = -1;
+  Object.assign(q, cloneOpt(q.options[q.sel]), { name: undefined });
+  delete q.name;
+  return q;
+};
+const keepOpt = q => { if (Array.isArray(q.options) && q.options[q.sel]) { const n = q.options[q.sel].name; q.options[q.sel] = Object.assign(cloneOpt(q), { name: n }); } };
+const optName = (q, i) => q.options?.[i]?.name || (q.options?.length > 1 ? 'Phương án ' + (i + 1) : '');
+const qTotalsOf = (q, i) => qTotals(Object.assign({}, q, cloneOpt(q.options[i])));
 const qTotals = q => {
   const eq = q.items.reduce((s, l) => s + Math.round(l.qty * l.price), 0);
   let disc = 0; if (q.discountValue > 0) disc = q.discountKind === 'amount' ? Math.round(q.discountValue) : Math.round(eq * Math.min(100, q.discountValue) / 100); disc = Math.min(disc, eq);
@@ -193,6 +215,8 @@ function quoteText(q) {
   const t = qTotals(q), s = shop(); const b = [`BÁO GIÁ ${q.number} – ${s.name}`];
   if (q.customer) b.push(`Khách hàng: ${q.customer}${q.customerPhone ? ' · ' + q.customerPhone : ''}`);
   b.push(`Ngày: ${C.dmy(q.created)} · hiệu lực ${q.validDays} ngày`);
+  if (q.room) b.push(q.room);
+  if (q.options?.length > 1) { keepOpt(q); q.options.forEach((o, i) => { const t2 = qTotalsOf(q, i); b.push('', `▶ ${optName(q, i).toUpperCase()}${i === q.recommended ? ' (khuyên dùng)' : ''}`); [...o.items, ...o.accessories].forEach(l => b.push(`• ${l.name} × ${l.qty} = ${vnd(l.qty * l.price)}đ`)); if (t2.disc) b.push(`Chiết khấu: -${vnd(t2.disc)}đ`); b.push(`Tổng ${optName(q, i)}: ${vnd(t2.total)}đ`); }); if (q.install.amount) b.push(`${q.install.name}: ${vnd(q.install.amount)}đ (đã cộng vào tổng)`); if (q.shareUrl) b.push('Xem và đồng ý báo giá: ' + q.shareUrl); if (s.phone) b.push(`Liên hệ: ${s.phone}`); return b.join('\n'); }
   q.items.forEach((l, i) => b.push(`${i + 1}. ${l.name} × ${l.qty} = ${vnd(l.qty * l.price)}đ`));
   if (t.disc) b.push(`${discLabel(q)}: -${vnd(t.disc)}đ`);
   q.accessories.forEach(l => b.push(`${l.name} × ${l.qty} = ${vnd(l.qty * l.price)}đ`));
@@ -207,8 +231,8 @@ function quotePaper(q) {
   const t = qTotals(q), s = shop(); let i = 0;
   const rows = ls => ls.map(l => `<tr><td>${++i}</td><td>${esc(l.name)}${l.note ? `<br><small>${esc(l.note)}</small>` : ''}</td><td class="r">${String(l.qty).replace('.', ',')} ${esc(l.unit || 'cái')}</td><td class="r">${vnd(l.price)}</td><td class="r">${vnd(l.qty * l.price)}</td></tr>`).join('');
   return `<div class="paper"><table style="border:0;margin:0"><tr><td style="border:0;padding:0"><img src="../assets/cavs-logo-black.png" style="height:44px" alt="CAVS"></td><td style="border:0;text-align:right;padding:0"><b style="font-size:16px">${esc(s.name)}</b><br>${esc(s.address)}<br>${esc(s.phone)}</td></tr></table>
-    <h1 style="text-align:center;font-size:24px;margin:16px 0 4px">BÁO GIÁ</h1><p style="text-align:center;margin:0">Số ${esc(q.number)} · Ngày ${C.dmy(q.created)} · Hiệu lực đến ${C.dmy(new Date(q.created).getTime() + q.validDays * 864e5)}</p>
-    <p><b>Khách hàng:</b> ${esc(q.customer || '…')}${q.customerPhone ? ' · ' + esc(q.customerPhone) : ''}<br><b>Địa chỉ lắp đặt:</b> ${esc(q.customerAddress || '…')}</p>
+    <h1 style="text-align:center;font-size:24px;margin:16px 0 4px">BÁO GIÁ</h1>${q.options?.length > 1 ? `<p style="text-align:center;margin:0;font-weight:700">Phương án ${esc(optName(q, q.sel))}${q.recommended === q.sel ? ' (khuyên dùng)' : ''}</p>` : ''}<p style="text-align:center;margin:0">Số ${esc(q.number)} · Ngày ${C.dmy(q.created)} · Hiệu lực đến ${C.dmy(new Date(q.created).getTime() + q.validDays * 864e5)}</p>
+    <p><b>Khách hàng:</b> ${esc(q.customer || '…')}${q.customerPhone ? ' · ' + esc(q.customerPhone) : ''}<br><b>Địa chỉ lắp đặt:</b> ${esc(q.customerAddress || '…')}${q.room ? '<br>' + esc(q.room) : ''}</p>
     <table><tr><th>STT</th><th>Thiết bị</th><th class="r">SL</th><th class="r">Đơn giá</th><th class="r">Thành tiền</th></tr>${rows(q.items)}
     <tr><td colspan="4" class="r"><b>Tiền thiết bị</b></td><td class="r"><b>${vnd(t.eq)}</b></td></tr>
     ${t.disc ? `<tr><td colspan="4" class="r">${esc(discLabel(q))}</td><td class="r">-${vnd(t.disc)}</td></tr>` : ''}
@@ -217,25 +241,47 @@ function quotePaper(q) {
     ${q.others.filter(f => f.amount).map(f => `<tr><td colspan="4" class="r">${esc(f.name)}</td><td class="r">${vnd(f.amount)}</td></tr>`).join('')}
     <tr><td colspan="4" class="r"><b style="font-size:15px">TỔNG CỘNG</b></td><td class="r"><b style="font-size:15px">${vnd(t.total)}</b></td></tr></table>
     <p><i>(${esc(inWords(t.total))})</i></p>${q.vatNote ? `<p>${esc(q.vatNote)}</p>` : ''}${q.note ? `<p><b>Ghi chú:</b> ${esc(q.note)}</p>` : ''}
+    ${q.diagramData ? `<p><b>Sơ đồ bố trí</b><br><img src="${q.diagramData}" alt="" style="max-width:100%;max-height:420px"></p>` : ''}
     <p style="font-size:12px;color:#555">Thiết bị chính hãng CAVS Professional Audio, bảo hành theo chính sách CAVS, tra cứu tại baohanh.nhathoang.vn.</p>
     <table style="border:0;margin-top:30px"><tr><td style="border:0;text-align:center">Khách hàng</td><td style="border:0;text-align:center">${esc(s.name || 'Cửa hàng')}</td></tr></table></div>`;
 }
-const newQuote = items => { const qs = store.get('quotes', []); return { number: docNo('BG', qs), created: new Date().toISOString(), customer: '', customerPhone: '', customerAddress: '', items: items || [], accessories: [], install: { name: 'Công lắp đặt', amount: 0 }, others: [], discountKind: 'percent', discountValue: 0, validDays: 15, vatNote: 'Giá chưa gồm VAT', note: '' }; };
-const saveQuote = q => { const qs = store.get('quotes', []); const i = qs.findIndex(x => x.number === q.number); if (i >= 0) qs[i] = q; else qs.unshift(q); store.set('quotes', qs); };
+const newQuote = items => { const qs = store.get('quotes', []); return normQ({ number: docNo('BG', qs), created: new Date().toISOString(), customer: '', customerPhone: '', customerAddress: '', items: items || [], accessories: [], install: { name: 'Công lắp đặt', amount: 0 }, others: [], discountKind: 'percent', discountValue: 0, validDays: 15, vatNote: 'Giá chưa gồm VAT', note: '', room: '' }); };
+const saveQuote = q => { keepOpt(q); q.updated = Date.now(); const qs = store.get('quotes', []); const i = qs.findIndex(x => x.number === q.number); if (i >= 0) qs[i] = q; else qs.unshift(q); store.set('quotes', qs); };
 C.newQuoteWith = items => { const q = newQuote(items); saveQuote(q); C.go('dl-bg-' + q.number); };
+/* Từ Cấu hình dàn karaoke: báo giá đủ các phương án, đánh dấu phương án đang chọn là khuyên dùng */
+C.newQuoteOptions = (opts, rec, room) => {
+  const q = newQuote([]); q.options = opts.slice(0, 3).map(o => cloneOpt(o)); q.recommended = rec; q.sel = rec >= 0 && rec < q.options.length ? rec : 0; q.room = room || '';
+  normQ(q); saveQuote(q); C.go('dl-bg-' + q.number);
+};
+/* Đặt hàng CAVS theo phương án đang xem / đặt lại đơn cũ: mở đơn mới điền sẵn hàng */
+C.orderWith = (lines, note, source) => {
+  const s = shop(); const o = { number: docNo('DH', store.get('orders', [])), created: new Date().toISOString(), lines, receiver: s.name, phone: s.phone, address: s.address, wantDate: '', note: note || '', status: 'Đã gửi', draft: true, source };
+  const os = store.get('orders', []); os.unshift(o); store.set('orders', os); C.go('dl-dh-' + o.number);
+};
+C.reorder = d => C.orderWith(d.lines.filter(l => l.qty > 0).map(l => ({ name: l.name, qty: Math.max(1, Math.round(l.qty)) })), 'Đặt lại theo đơn ' + d.code, 'reorder');
 R['dl-bg'] = guard(() => {
   const qs = store.get('quotes', []);
   return {
     title: 'Báo giá', tab: 'dai-ly',
     html: `${needShop('in báo giá')}<button class="btn full" id="nq">+ Tạo báo giá mới</button><h3>Đã lưu</h3>
-      ${qs.map(q => `<a class="card li" href="#dl-bg-${esc(q.number)}"><span class="grow"><b>${esc(q.customer || 'Khách lẻ')}</b><br><span class="small mut">${esc(q.number)} · ${C.dmy(q.created)} · ${q.items.length} thiết bị</span></span><b style="color:var(--navy);white-space:nowrap">${vnd(qTotals(q).total)}đ</b></a>`).join('') || '<p class="mut small">Chưa có báo giá nào.</p>'}`,
-    after() { $('#nq').onclick = () => C.newQuoteWith([]); },
+      ${qs.map(q => { normQ(q); const n = q.options.length; const tot = n > 1 ? 'từ ' + vnd(Math.min(...q.options.map((_, i) => qTotalsOf(q, i).total))) : vnd(qTotals(q).total);
+        return `<a class="card li" href="#dl-bg-${esc(q.number)}"><span class="grow"><b>${esc(q.customer || 'Khách lẻ')}</b><br><span class="small mut">${esc(q.number)} · ${C.dmy(q.created)} · ${n > 1 ? n + ' phương án' : q.items.length + ' thiết bị'}</span>${q.accepted ? `<br><b class="small" style="color:#1f6b3f">Khách đã đồng ý: ${esc(q.accepted)}</b>` : q.shareUrl ? '<br><span class="tiny mut">Đã gửi link cho khách</span>' : ''}</span><b style="color:var(--navy);white-space:nowrap">${tot}đ</b></a>`; }).join('') || '<p class="mut small">Chưa có báo giá nào.</p>'}`,
+    after() { $('#nq').onclick = () => C.newQuoteWith([]); C.srv?.refreshShares?.().then(ch => { if (ch && location.hash === '#dl-bg') C.render(); }); },
   };
 });
 R['dl-bg-'] = guard(numb => {
   const q = store.get('quotes', []).find(x => x.number === numb); if (!q) return { title: 'Báo giá', html: '<div class="load">Không thấy báo giá.</div>' };
+  normQ(q);
+  const multi = q.options.length > 1;
+  const optBar = () => `<div class="chips" style="flex-wrap:wrap">${multi ? q.options.map((o, i) => `<button class="chip ${i === q.sel ? 'on' : ''}" data-opt="${i}">${i === q.recommended ? '★ ' : ''}${esc(optName(q, i))} · ${vnd(qTotalsOf(q, i).total)}</button>`).join('') : ''}${q.options.length < 3 ? `<button class="chip" id="addOpt">+ ${multi ? 'Phương án' : 'Thêm phương án để khách so sánh'}</button>` : ''}</div>
+    ${multi ? `<div class="row" style="margin-top:6px"><span class="tiny mut grow">Đang sửa: <b>${esc(optName(q, q.sel))}</b></span><button class="btn sm alt" id="renOpt">Đổi tên</button><button class="btn sm alt" id="recOpt">${q.recommended === q.sel ? 'Bỏ khuyên dùng' : '★ Khuyên dùng'}</button><button class="btn sm alt" id="delOpt">Xóa</button></div>` : ''}`;
   const kit = D.kit || {};
   const lineRow = (l, i, kind) => `<div class="line"><input class="f" data-k="${kind}" data-i="${i}" data-f="name" value="${esc(l.name)}" placeholder="Tên thiết bị"><input class="f" data-k="${kind}" data-i="${i}" data-f="qty" inputmode="decimal" value="${l.qty}" aria-label="Số lượng"><input class="f" data-k="${kind}" data-i="${i}" data-f="price" inputmode="numeric" value="${l.price ? vnd(l.price) : ''}" placeholder="Đơn giá" aria-label="Đơn giá"><button class="xbtn" data-del="${kind}" data-i="${i}" aria-label="Xóa dòng">×</button></div>`;
+  const drawSum = () => {
+    const t = qTotals(q);
+    $('#qSum').innerHTML = `<div class="tot"><span>Tiền thiết bị</span><b>${vnd(t.eq)}đ</b></div>${t.disc ? `<div class="tot"><span>${esc(discLabel(q))}</span><b>-${vnd(t.disc)}đ</b></div>` : ''}<div class="tot"><span>Tiền phụ kiện</span><b>${vnd(t.acc)}đ</b></div><div class="tot"><span>${esc(q.install.name)}</span><b>${vnd(q.install.amount)}đ</b></div><div class="tot"><span>Chi phí khác</span><b>${vnd(t.oth)}đ</b></div><div class="tot big"><span>TỔNG CỘNG</span><span>${vnd(t.total)}đ</span></div><div class="small mut">(${esc(inWords(t.total))})</div>`;
+    if (q.options?.length > 1) { keepOpt(q); document.querySelectorAll('[data-opt]').forEach(b => { const i = +b.dataset.opt; b.textContent = `${i === q.recommended ? '★ ' : ''}${optName(q, i)} · ${vnd(qTotalsOf(q, i).total)}`; }); }
+  };
   const draw = () => {
     const t = qTotals(q);
     $('#qItems').innerHTML = q.items.map((l, i) => lineRow(l, i, 'items')).join('') || '<p class="mut small">Chưa có thiết bị.</p>';
@@ -248,8 +294,10 @@ R['dl-bg-'] = guard(numb => {
     title: 'Báo giá ' + q.number, tab: 'dai-ly',
     html: `${needShop('in báo giá')}<div class="card"><b>Khách hàng</b><label class="l" for="qc">Tên khách hàng</label><input class="f" id="qc" value="${esc(q.customer)}">
         <div class="g2"><div><label class="l" for="qp">Số điện thoại</label><input class="f" id="qp" inputmode="tel" value="${esc(q.customerPhone)}"></div><div><label class="l" for="qv">Hiệu lực (ngày)</label><input class="f" id="qv" type="number" value="${q.validDays}"></div></div>
-        <label class="l" for="qa">Địa chỉ lắp đặt</label><input class="f" id="qa" value="${esc(q.customerAddress)}"></div>
-      <div class="card"><div class="row"><b class="grow">Thiết bị</b><button class="btn sm" id="addP">+ Chọn từ danh mục</button><button class="btn sm alt" id="addL">+ Thiết bị khác</button></div>
+        <label class="l" for="qa">Địa chỉ lắp đặt</label><input class="f" id="qa" value="${esc(q.customerAddress)}">
+        <label class="l" for="qr">Phòng, nhu cầu (không bắt buộc)</label><input class="f" id="qr" value="${esc(q.room || '')}" placeholder="VD: Phòng 5×4 m, karaoke gia đình"></div>
+      <div class="card"><b>Phương án</b><div style="margin-top:8px">${optBar()}</div></div>
+      <div class="card"><div class="row"><b class="grow">Thiết bị${multi ? ' · ' + esc(optName(q, q.sel)) : ''}</b><button class="btn sm" id="addP">+ Chọn từ danh mục</button><button class="btn sm alt" id="addL">+ Thiết bị khác</button></div>
         <div class="tiny mut" style="margin:8px 0 4px">Tên thiết bị · số lượng · đơn giá (đ)</div><div id="qItems"></div>
         <label class="l">Chiết khấu cho khách</label><div class="row"><select class="f" id="dk" style="width:auto"><option value="percent">%</option><option value="amount">Số tiền</option></select><input class="f grow" id="dv" inputmode="decimal" value="${q.discountValue || ''}" placeholder="0"></div></div>
       <div class="card"><b>Phụ kiện</b><div id="qAcc" style="margin-top:8px"></div><div class="chips" style="flex-wrap:wrap">${(kit.accessories || []).map(a => `<button class="chip" data-acc="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div></div>
@@ -257,7 +305,12 @@ R['dl-bg-'] = guard(numb => {
         <b style="display:block;margin-top:12px">Chi phí khác</b><div id="qOth" style="margin-top:8px"></div><div class="chips" style="flex-wrap:wrap">${[...(kit.fees || []), 'Khoản khác'].map(a => `<button class="chip" data-fee="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div></div>
       <div class="card"><b>Điều khoản</b><select class="f" id="vat" style="margin-top:8px"><option>Giá chưa gồm VAT</option><option>Giá đã gồm VAT</option><option value="">Không ghi VAT</option></select>
         <label class="l" for="qn">Ghi chú</label><textarea class="f" id="qn">${esc(q.note)}</textarea></div>
-      <div class="card"><b>Tóm tắt</b><div id="qSum" style="margin-top:6px"></div></div>
+      <div class="card"><b>Sơ đồ bố trí loa</b><p class="tiny mut" style="margin:6px 0">Chụp màn hình sơ đồ trong <a href="../sim/">Mô phỏng 3D</a> rồi chọn ảnh: in kèm báo giá, hiện trên link gửi khách.</p>
+        ${q.diagramData ? `<img src="${q.diagramData}" alt="Sơ đồ" style="width:100%;max-height:220px;object-fit:contain;border-radius:8px;background:#f2f5fa">` : ''}
+        <div class="row"><button class="btn sm alt" id="dgPick">${q.diagramData ? 'Đổi ảnh' : 'Chọn ảnh sơ đồ'}</button>${q.diagramData ? '<button class="btn sm alt" id="dgDel">Bỏ sơ đồ</button>' : ''}</div><input type="file" id="dgFile" accept="image/*" hidden></div>
+      <div class="card"><b>Tóm tắt${multi ? ' · ' + esc(optName(q, q.sel)) : ''}</b><div id="qSum" style="margin-top:6px"></div></div>
+      ${q.accepted ? `<div class="warn" style="border-color:#1f6b3f;color:#1f6b3f"><b>Khách đã bấm Đồng ý: ${esc(q.accepted)}</b></div>` : ''}
+      ${C.srv?.dealer() ? `<div class="g2" style="margin-bottom:8px"><button class="btn org" id="qlink">${q.shareUrl ? 'Gửi lại link cho khách' : 'Gửi link cho khách'}</button><button class="btn alt" id="qord">Đặt hàng CAVS</button></div>` : ''}
       <div class="row"><button class="btn" id="pr">In / lưu PDF</button><button class="btn alt" id="sh">Gửi khách</button><button class="btn alt" id="cp">Copy nội dung</button><button class="btn red" id="dq">Xóa</button></div>`,
     after() {
       $('#dk').value = q.discountKind; $('#vat').value = q.vatNote;
@@ -266,8 +319,24 @@ R['dl-bg-'] = guard(numb => {
       bind('#qc', v => q.customer = v); bind('#qp', v => q.customerPhone = v); bind('#qa', v => q.customerAddress = v); bind('#qv', v => q.validDays = Math.max(1, parseInt(v) || 15));
       bind('#dv', v => q.discountValue = dec(v)); $('#dk').onchange = e => { q.discountKind = e.target.value; save(); draw(); };
       bind('#qi', v => q.install.amount = Math.round(num(v))); $('#vat').onchange = e => { q.vatNote = e.target.value; save(); };
-      bind('#qn', v => q.note = v);
-      $('#main').addEventListener('change', e => { const t = e.target; if (!t.dataset.k) return; const o = q[t.dataset.k][+t.dataset.i]; const f = t.dataset.f; o[f === 'fname' ? 'name' : f] = (f === 'name' || f === 'fname') ? t.value : f === 'qty' ? (dec(t.value) || 1) : Math.round(num(t.value)); save(); draw(); });
+      bind('#qn', v => q.note = v); bind('#qr', v => q.room = v);
+      const pickOpt = i => { keepOpt(q); q.sel = i; normQ(q); saveQuote(q); C.render(); };
+      document.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => pickOpt(+b.dataset.opt));
+      const ao = $('#addOpt'); if (ao) ao.onclick = () => {
+        const copy = confirm('Chép phương án đang xem sang phương án mới?\nOK = chép · Hủy = phương án trống');
+        keepOpt(q); if (q.options.length === 1 && !q.options[0].name) q.options[0].name = OPT_NAMES[0];
+        const n = cloneOpt(copy ? q.options[q.sel] : {}); n.name = OPT_NAMES[Math.min(q.options.length, 2)]; q.options.push(n); pickOpt(q.options.length - 1);
+      };
+      const ro = $('#renOpt'); if (ro) ro.onclick = () => { const n = prompt('Tên phương án', optName(q, q.sel)); if (n && n.trim()) { keepOpt(q); q.options[q.sel].name = n.trim().slice(0, 60); saveQuote(q); C.render(); } };
+      const rc = $('#recOpt'); if (rc) rc.onclick = () => { q.recommended = q.recommended === q.sel ? -1 : q.sel; saveQuote(q); C.render(); };
+      const dd = $('#delOpt'); if (dd) dd.onclick = () => { if (!confirm(`Xóa phương án ${optName(q, q.sel)}?`)) return; const i = q.sel; q.options.splice(i, 1); if (q.recommended === i) q.recommended = -1; else if (q.recommended > i) q.recommended--; if (q.options.length === 1 && q.options[0].name === OPT_NAMES[0]) q.options[0].name = ''; q.sel = 0; normQ(q); saveQuote(q); C.render(); };
+      $('#dgPick').onclick = () => $('#dgFile').click();
+      $('#dgFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const img = await createImageBitmap(f); const k = Math.min(1, 1400 / Math.max(img.width, img.height)); const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); q.diagramData = cv.toDataURL('image/jpeg', 0.82); saveQuote(q); C.render(); } catch (_) { toast('Không đọc được ảnh'); } };
+      const dgd = $('#dgDel'); if (dgd) dgd.onclick = () => { delete q.diagramData; saveQuote(q); C.render(); };
+      const ql = $('#qlink'); if (ql) ql.onclick = async () => { ql.disabled = true; try { const url = await C.srv.shareQuote(q, shop()); saveQuote(q); C.share(`Báo giá ${q.number}${q.customer ? ' gửi ' + q.customer : ''}: ${url}\nAnh/chị xem và bấm "Đồng ý" phương án chọn ngay trên trang.`, null, 'Báo giá ' + q.number); C.render(); } catch (e) { toast(e.message); ql.disabled = false; } };
+      const qo = $('#qord'); if (qo) qo.onclick = () => { keepOpt(q); const lines = q.items.filter(l => l.name && l.qty > 0).map(l => ({ name: l.name, qty: Math.max(1, Math.ceil(l.qty)) })); if (!lines.length) return toast('Phương án này chưa có thiết bị'); C.orderWith(lines, `Theo báo giá ${q.number}${multi ? ' (' + optName(q, q.sel) + ')' : ''}${q.customer ? ' – khách ' + q.customer : ''}`, 'quote'); };
+      // Sửa một ô: chỉ tính lại tổng, không vẽ lại các dòng (giữ con trỏ ở ô kế tiếp đang bấm)
+      $('#main').addEventListener('change', e => { const t = e.target; if (!t.dataset.k) return; const o = q[t.dataset.k][+t.dataset.i]; const f = t.dataset.f; o[f === 'fname' ? 'name' : f] = (f === 'name' || f === 'fname') ? t.value : f === 'qty' ? (dec(t.value) || 1) : Math.round(num(t.value)); if (f === 'price' || f === 'amount') t.value = o[f] ? vnd(o[f]) : ''; save(); drawSum(); });
       $('#main').addEventListener('click', e => {
         const d = e.target.closest('[data-del]'); if (d) { q[d.dataset.del].splice(+d.dataset.i, 1); save(); draw(); return; }
         const a = e.target.closest('[data-acc]'); if (a) { q.accessories.push({ name: a.dataset.acc, qty: 1, price: 0, unit: 'bộ', note: '' }); save(); draw(); return; }
@@ -367,11 +436,25 @@ R['dl-anh'] = guard(() => ({
   },
 }));
 const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const imgsOf = id => { const g = D.guideById[id]; return g ? [...(g.views || []).map(v => v.img), g.img].filter(Boolean) : []; };
+const modelOf = p => (/CAVS\s+([A-Z0-9][\w.+\-]*)/i.exec(p.name) || [])[1] || p.name;
+/* Chia vùng ảnh (x, y, w, h) thành 1–4 ô; khổ story xếp dọc. */
+const cells = (n, X, Y, W, H, tall) => {
+  const g = 18, r = (x, y, w, h) => ({ x, y, w, h });
+  if (n === 2) return tall ? [r(X, Y, W, (H - g) / 2), r(X, Y + (H + g) / 2, W, (H - g) / 2)] : [r(X, Y, (W - g) / 2, H), r(X + (W + g) / 2, Y, (W - g) / 2, H)];
+  if (n === 3) {
+    if (tall) { const h1 = (H - g) * .6, h2 = H - g - h1; return [r(X, Y, W, h1), r(X, Y + h1 + g, (W - g) / 2, h2), r(X + (W + g) / 2, Y + h1 + g, (W - g) / 2, h2)]; }
+    const w1 = (W - g) * .6, w2 = W - g - w1; return [r(X, Y, w1, H), r(X + w1 + g, Y, w2, (H - g) / 2), r(X + w1 + g, Y + (H + g) / 2, w2, (H - g) / 2)];
+  }
+  if (n === 4) { const w = (W - g) / 2, h = (H - g) / 2; return [r(X, Y, w, h), r(X + w + g, Y, w, h), r(X, Y + h + g, w, h), r(X + w + g, Y + h + g, w, h)]; }
+  return [r(X, Y, W, H)];
+};
 R['dl-anh-'] = guard(id => {
-  const p = C.prodById(id), g = D.guideById[id]; if (!p || !g) return { title: 'Ảnh quảng cáo', html: '<div class="load">Chưa có ảnh cho sản phẩm này.</div>' };
+  const p = C.prodById(id); if (!p || !imgsOf(id).length) return { title: 'Ảnh quảng cáo', html: '<div class="load">Chưa có ảnh cho sản phẩm này.</div>' };
   const st = Object.assign({ size: 'p45', bg: 'navy', head: 0, price: false, priceText: C.money(p.price).replace(' đ', 'đ'), qr: true }, store.get('banner', {}));
-  const imgs = [...(g.views || []).map(v => v.img), g.img];
-  let imgI = 0;
+  const slots = [{ id, i: 0 }]; let sel = 0;
+  const prods = () => [...new Set(slots.map(s => s.id))].map(C.prodById).filter(Boolean);
+  const nextImg = pid => { const used = new Set(slots.filter(s => s.id === pid).map(s => s.i)), n = imgsOf(pid).length; for (let i = 0; i < n; i++) if (!used.has(i)) return i; return used.size % n; };
   async function paint() {
     const [, W, H] = SIZES[st.size], [c1, c2, ink] = BGS[st.bg], s = shop(), cv = $('#bn');
     cv.width = W; cv.height = H; const x = cv.getContext('2d');
@@ -379,51 +462,86 @@ R['dl-anh-'] = guard(id => {
     try { const lg = await loadImg(st.bg === 'white' ? '../assets/cavs-logo-black.png' : '../assets/cavs-logo-white.png'); const lh = 92; x.drawImage(lg, 60, 56, lg.width * lh / lg.height, lh); } catch (_) {}
     x.fillStyle = '#f26b1d'; const bw = 330; x.beginPath(); x.roundRect(W - bw - 60, 70, bw, 64, 32); x.fill(); x.fillStyle = '#fff'; x.font = '700 30px "Be Vietnam Pro",sans-serif'; x.textAlign = 'center'; x.fillText('ĐẠI LÝ CHÍNH HÃNG', W - bw / 2 - 60, 113);
     const footH = 230, top = 190, areaH = H - top - footH - (st.size === 'st' ? 380 : 230);
-    try {
-      const im = await loadImg('../../guides/' + imgs[imgI]); const sc = Math.min((W - 120) / im.width, areaH / im.height); const iw = im.width * sc, ih = im.height * sc;
-      x.save(); x.fillStyle = st.bg === 'white' ? '#fff' : '#ffffff'; x.globalAlpha = st.bg === 'white' ? 0 : 1; x.beginPath(); x.roundRect((W - iw) / 2 - 24, top + (areaH - ih) / 2 - 24, iw + 48, ih + 48, 28); x.fill(); x.restore();
-      x.drawImage(im, (W - iw) / 2, top + (areaH - ih) / 2, iw, ih);
-    } catch (_) {}
+    const multi = prods().length > 1, many = slots.length > 1;
+    const cs = cells(slots.length, 60, top, W - 120, areaH, st.size === 'st');
+    const ims = await Promise.all(slots.map(sl => loadImg('../../guides/' + imgsOf(sl.id)[sl.i]).catch(() => null)));
+    cs.forEach((c, k) => {
+      const im = ims[k], pad = many ? 22 : 24;
+      if (many || st.bg !== 'white') { x.fillStyle = '#fff'; x.beginPath(); x.roundRect(c.x, c.y, c.w, c.h, many ? 22 : 28); x.fill(); }
+      if (im) { const sc = Math.min((c.w - pad * 2) / im.width, (c.h - pad * 2) / im.height), iw = im.width * sc, ih = im.height * sc; x.drawImage(im, c.x + (c.w - iw) / 2, c.y + (c.h - ih) / 2, iw, ih); }
+      if (multi) { const t = modelOf(C.prodById(slots[k].id)); x.font = '800 28px "Be Vietnam Pro",sans-serif'; const tw = x.measureText(t).width; x.fillStyle = '#13294b'; x.beginPath(); x.roundRect(c.x + 14, c.y + 14, tw + 28, 46, 12); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText(t, c.x + 28, c.y + 47); }
+    });
+    const name = multi ? 'Bộ âm thanh CAVS ' + prods().map(modelOf).join(' + ') : p.name;
     let y = top + areaH + 90; x.textAlign = 'left'; x.fillStyle = ink;
     x.font = '800 62px "Be Vietnam Pro",sans-serif'; x.fillText(HEADS[st.head], 60, y);
-    y += 62; x.font = '500 38px "Be Vietnam Pro",sans-serif'; x.globalAlpha = .9; x.fillText(p.name.length > 46 ? p.name.slice(0, 45) + '…' : p.name, 60, y); x.globalAlpha = 1;
+    y += 62; x.font = '500 38px "Be Vietnam Pro",sans-serif'; x.globalAlpha = .9; x.fillText(name.length > 46 ? name.slice(0, 45) + '…' : name, 60, y); x.globalAlpha = 1;
     if (st.price && st.priceText) { y += 70; x.fillStyle = '#f26b1d'; x.font = '800 54px "Be Vietnam Pro",sans-serif'; x.fillText(st.priceText, 60, y); }
     x.fillStyle = st.bg === 'white' ? '#13294b' : '#ffffff'; x.globalAlpha = st.bg === 'white' ? 1 : .12; x.fillRect(0, H - footH, W, footH); x.globalAlpha = 1;
-    x.fillStyle = st.bg === 'white' ? '#fff' : '#fff'; x.font = '800 44px "Be Vietnam Pro",sans-serif'; x.fillText((s.name || 'Tên cửa hàng').slice(0, 32), 60, H - footH + 72);
+    x.fillStyle = '#fff'; x.font = '800 44px "Be Vietnam Pro",sans-serif'; x.fillText((s.name || 'Tên cửa hàng').slice(0, 32), 60, H - footH + 72);
     x.font = '500 34px "Be Vietnam Pro",sans-serif'; if (s.phone) x.fillText('☎ ' + s.phone, 60, H - footH + 126);
     if (s.address) { x.font = '400 28px "Be Vietnam Pro",sans-serif'; x.fillText(s.address.slice(0, 48), 60, H - footH + 176); }
     const qt = shopQrText(s); if (st.qr && qt) x.drawImage(qrCanvas(qt, 190), W - 230, H - footH + 20);
     x.font = '600 24px "Be Vietnam Pro",sans-serif'; x.textAlign = 'right'; x.globalAlpha = .75; x.fillStyle = st.bg === 'white' ? '#13294b' : '#fff'; x.fillText('CHÍNH HÃNG · cavsaudio.vn', W - 60, H - footH - 24); x.globalAlpha = 1;
   }
-  const seg = (k, opts) => `<div class="chips" style="flex-wrap:wrap" data-seg="${k}">${opts.map(([v, l]) => `<button class="chip ${String(st[k]) === String(v) ? 'on' : ''}" data-v="${v}">${esc(l)}</button>`).join('')}</div>`;
+  const seg = (k, opts, cur) => `<div class="chips" style="flex-wrap:wrap" data-seg="${k}">${opts.map(([v, l]) => `<button class="chip ${String(cur ?? st[k]) === String(v) ? 'on' : ''}" data-v="${v}">${esc(l)}</button>`).join('')}</div>`;
+  const withImg = D.products.filter(q => imgsOf(q.id).length);
+  const frameHtml = () => {
+    const sl = slots[sel], imgs = imgsOf(sl.id);
+    return `<b>Khung ảnh</b>${seg('frame', [1, 2, 3, 4].map(n => [n, n + ' hình']), slots.length)}
+      ${slots.length > 1 ? `<b>Ô đang chọn</b>${seg('sel', slots.map((s, k) => [k, 'Ô ' + (k + 1) + ' · ' + modelOf(C.prodById(s.id))]), sel)}` : ''}
+      <b>${slots.length > 1 ? 'Sản phẩm ô ' + (sel + 1) : 'Sản phẩm'}</b><select class="f" id="bprod">${withImg.map(q => `<option value="${q.id}" ${q.id === sl.id ? 'selected' : ''}>${esc(q.name)}</option>`).join('')}</select>
+      ${imgs.length > 1 ? `<b>Ảnh</b>${seg('img', imgs.map((_, k) => [k, 'Ảnh ' + (k + 1)]), sl.i)}` : ''}`;
+  };
   return {
     title: 'Ảnh quảng cáo cho sản phẩm', tab: 'dai-ly',
     html: `${needShop('in lên ảnh')}<canvas class="banner" id="bn"></canvas>
       <div class="row" style="justify-content:center;margin:12px 0"><button class="btn" id="bsv">Lưu vào máy</button><button class="btn alt" id="bsh">Đăng / chia sẻ</button></div>
+      <div class="card" id="bfr">${frameHtml()}</div>
       <div class="card"><b>Khổ ảnh</b>${seg('size', Object.entries(SIZES).map(([k, v]) => [k, v[0]]))}<b>Màu nền</b>${seg('bg', [['navy', 'Xanh navy'], ['black', 'Đen'], ['white', 'Trắng']])}
-        <b>Tiêu đề</b>${seg('head', HEADS.map((h, i) => [i, h]))}${imgs.length > 1 ? `<b>Ảnh</b>${seg('img', imgs.map((_, i) => [i, 'Ảnh ' + (i + 1)]))}` : ''}
-        <b>Hiển thị</b><label class="row small" style="margin:8px 0"><input type="checkbox" id="bpr" ${st.price ? 'checked' : ''}> Hiện giá <span class="mut tiny">(mặc định tắt vì giá mỗi nơi khác nhau)</span></label>
+        <b>Tiêu đề</b>${seg('head', HEADS.map((h, i) => [i, h]))}
+        <b>Hiển thị</b><label class="row small" style="margin:8px 0"><input type="checkbox" id="bpr" ${st.price ? 'checked' : ''}> Hiện giá <span class="mut tiny">(mặc định tắt vì giá mỗi nơi khác nhau; nhiều sản phẩm = giá cả bộ)</span></label>
         <input class="f" id="bpt" value="${esc(st.priceText)}" placeholder="VD: 11.000.000đ hoặc Liên hệ">
         <label class="row small" style="margin:8px 0"><input type="checkbox" id="bqr" ${st.qr ? 'checked' : ''}> QR cửa hàng trên ảnh</label></div>`,
     after() {
       paint();
-      $('#main').addEventListener('click', e => { const b = e.target.closest('[data-seg] [data-v]'); if (!b) return; const k = b.closest('[data-seg]').dataset.seg; if (k === 'img') imgI = +b.dataset.v; else st[k] = k === 'head' ? +b.dataset.v : b.dataset.v; b.parentNode.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); store.set('banner', { size: st.size, bg: st.bg, head: st.head, price: st.price, qr: st.qr }); paint(); });
+      const redrawFrame = () => { $('#bfr').innerHTML = frameHtml(); $('#bprod').onchange = onProd; };
+      const onProd = e => { const sl = slots[sel]; sl.id = e.target.value; sl.i = -1; sl.i = nextImg(sl.id); redrawFrame(); paint(); };
+      $('#bprod').onchange = onProd;
+      const onSeg = e => {
+        const b = e.target.closest('[data-seg] [data-v]'); if (!b) return; const k = b.closest('[data-seg]').dataset.seg, v = b.dataset.v;
+        if (k === 'frame') { const n = +v; while (slots.length < n) { const pid = slots[sel].id; slots.push({ id: pid, i: nextImg(pid) }); } slots.length = n; sel = Math.min(sel, n - 1); return redrawFrame(), paint(); }
+        if (k === 'sel') { sel = +v; return redrawFrame(); }
+        if (k === 'img') { slots[sel].i = +v; return redrawFrame(), paint(); }
+        st[k] = k === 'head' ? +v : v; b.parentNode.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); store.set('banner', { size: st.size, bg: st.bg, head: st.head, price: st.price, qr: st.qr }); paint();
+      };
+      $('#main').querySelectorAll('.card').forEach(c => c.onclick = onSeg);
       $('#bpr').onchange = e => { st.price = e.target.checked; paint(); }; $('#bpt').oninput = e => { st.priceText = e.target.value; paint(); }; $('#bqr').onchange = e => { st.qr = e.target.checked; paint(); };
+      const fname = () => `CAVS-${prods().map(q => q.id).join('-')}-${st.size}.jpg`;
       const blob = () => new Promise(ok => $('#bn').toBlob(ok, 'image/jpeg', .92));
-      $('#bsv').onclick = async () => C.download(await blob(), `CAVS-${p.id}-${st.size}.jpg`);
-      $('#bsh').onclick = async () => C.share(p.name, [new File([await blob()], `CAVS-${p.id}.jpg`, { type: 'image/jpeg' })]);
+      $('#bsv').onclick = async () => C.download(await blob(), fname());
+      $('#bsh').onclick = async () => C.share(prods().map(q => q.name).join(' + '), [new File([await blob()], fname(), { type: 'image/jpeg' })]);
     },
   };
 });
 
 /* ---------- Ấn phẩm cửa hàng: thông tin cửa hàng tự điền vào ô cố định ---------- */
 const PRINTS = { poster: ['Poster đại lý chính hãng', 1080, 1440], cover: ['Ảnh bìa Facebook', 1640, 624], tet: ['Thiệp chúc mừng năm mới', 1080, 1080] };
+/* Ảnh thật cửa hàng: thu nhỏ còn tối đa 1600 px, lưu trong trình duyệt của máy này. */
+const shopPhotoFrom = file => new Promise((ok, no) => {
+  const u = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { const sc = Math.min(1, 1600 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .82)); };
+  im.onerror = () => { URL.revokeObjectURL(u); no(new Error('Không đọc được ảnh')); }; im.src = u;
+});
+const drawCover = (x, im, X, Y, W, H, al) => { const sc = Math.max(W / im.width, H / im.height), w = W / sc, h = H / sc, sx = (im.width - w) / 2, sy = (im.height - h) * (al === 'top' ? 0 : al === 'bottom' ? 1 : .5); x.drawImage(im, sx, sy, w, h, X, Y, W, H); };
 R['dl-ap'] = guard(() => {
-  const st = Object.assign({ kind: 'poster', bg: 'navy', qr: true }, store.get('prints', {}));
+  const st = Object.assign({ kind: 'poster', bg: 'navy', qr: true, photo: true, align: 'center' }, store.get('prints', {}));
+  let photo = store.get('shopPhoto', null);
   const F = (w, px) => `${w} ${px}px "Be Vietnam Pro",sans-serif`;
   const fit = (x, t, w) => { let r = String(t); while (r.length > 4 && x.measureText(r).width > w) r = r.slice(0, -2); return r === String(t) ? r : r.trimEnd() + '…'; };
-  function shopBox(x, s, bx, by, bw, bh) {
-    x.save(); x.fillStyle = st.bg === 'white' ? '#13294b' : '#ffffff'; x.globalAlpha = st.bg === 'white' ? 1 : .12; x.beginPath(); x.roundRect(bx, by, bw, bh, 28); x.fill(); x.restore();
+  function shopBox(x, s, bx, by, bw, bh, onPhoto) {
+    x.save(); x.beginPath(); x.roundRect(bx, by, bw, bh, 28);
+    if (st.bg === 'white') { x.fillStyle = '#13294b'; x.fill(); } else { if (onPhoto) { x.fillStyle = BGS[st.bg][1]; x.globalAlpha = .88; x.fill(); } x.fillStyle = '#ffffff'; x.globalAlpha = .12; x.fill(); }
+    x.restore();
     const qt = shopQrText(s), q = st.qr && qt ? bh - 40 : 0, tw = bw - 72 - (q ? q + 24 : 0);
     x.textAlign = 'left'; x.fillStyle = '#fff';
     x.font = F(800, 46); x.fillText(fit(x, s.name || 'Tên cửa hàng', tw), bx + 36, by + bh / 2 - 34);
@@ -431,15 +549,32 @@ R['dl-ap'] = guard(() => {
     x.fillStyle = '#fff'; x.globalAlpha = .85; x.font = F(400, 28); if (s.address) x.fillText(fit(x, s.address, tw), bx + 36, by + bh / 2 + 68); x.globalAlpha = 1;
     if (q) x.drawImage(qrCanvas(qt, q), bx + bw - q - 20, by + 20);
   }
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
   async function paint() {
     const [, W, H] = PRINTS[st.kind], [c1, c2, ink] = BGS[st.bg], s = shop(), cv = $('#apc');
     cv.width = W; cv.height = H; const x = cv.getContext('2d');
     const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, c1); gr.addColorStop(1, c2); x.fillStyle = gr; x.fillRect(0, 0, W, H);
     let lg = null; try { lg = await loadImg(st.bg === 'white' ? '../assets/cavs-logo-black.png' : '../assets/cavs-logo-white.png'); } catch (_) {}
+    let ph = null; if (photo && st.photo) try { ph = await loadImg(photo); } catch (_) {}
     const logo = (lx, ly, lh) => lg && x.drawImage(lg, lx, ly, lg.width * lh / lg.height, lh);
     const check = (t, y) => { x.fillStyle = '#f26b1d'; x.font = F(800, 40); x.fillText('✓', 60, y); x.fillStyle = ink; x.font = F(600, 40); x.fillText(t, 116, y); };
+    // Ảnh bìa và thiệp: ảnh cửa hàng làm nền, phủ màu nền để chữ vẫn rõ.
+    if (ph && st.kind !== 'poster') {
+      drawCover(x, ph, 0, 0, W, H, st.align);
+      const o = st.kind === 'cover' ? x.createLinearGradient(0, 0, W, 0) : x.createLinearGradient(0, 0, 0, H);
+      if (st.kind === 'cover') { o.addColorStop(0, rgba(c2, 1)); o.addColorStop(.42, rgba(c2, .85)); o.addColorStop(1, rgba(c2, .1)); }
+      else { o.addColorStop(0, rgba(c2, .35)); o.addColorStop(.45, rgba(c2, .85)); o.addColorStop(1, rgba(c2, .95)); }
+      x.fillStyle = o; x.fillRect(0, 0, W, H);
+    }
     x.textAlign = 'left';
-    if (st.kind === 'poster') {
+    if (st.kind === 'poster' && ph) {
+      logo(60, 56, 96);
+      x.save(); x.beginPath(); x.roundRect(60, 190, W - 120, 560, 36); x.clip(); drawCover(x, ph, 60, 190, W - 120, 560, st.align); x.restore();
+      x.fillStyle = '#f26b1d'; x.font = F(800, 42); x.fillText('ĐẠI LÝ CHÍNH HÃNG', 60, 830);
+      x.fillStyle = ink; x.font = F(800, 96); x.fillText('Âm thanh CAVS', 60, 930);
+      HEADS.slice(0, 2).forEach((t, i) => check(t, 1010 + i * 60));
+      shopBox(x, s, 60, H - 290, W - 120, 230);
+    } else if (st.kind === 'poster') {
       logo(60, 64, 120);
       x.fillStyle = '#f26b1d'; x.font = F(800, 48); x.fillText('ĐẠI LÝ CHÍNH HÃNG', 60, 560);
       x.fillStyle = ink; x.font = F(800, 116); x.fillText('Âm thanh CAVS', 60, 690);
@@ -450,25 +585,44 @@ R['dl-ap'] = guard(() => {
       x.fillStyle = '#f26b1d'; x.font = F(800, 36); x.fillText('ĐẠI LÝ CHÍNH HÃNG', 60, 400);
       x.fillStyle = ink; x.font = F(800, 92); x.fillText('Âm thanh CAVS', 60, 494);
       x.globalAlpha = .85; x.font = F(500, 32); x.fillText(HEADS[0] + ' · ' + HEADS[1], 60, 552); x.globalAlpha = 1;
-      shopBox(x, s, W - 780, H - 280, 720, 220);
+      shopBox(x, s, W - 780, H - 280, 720, 220, !!ph);
     } else {
       logo(60, 60, 96);
       x.textAlign = 'center'; x.fillStyle = '#f26b1d'; x.font = F(800, 52); x.fillText('C H Ú C   M Ừ N G', W / 2, 400);
       x.fillStyle = ink; x.font = F(800, 124); x.fillText('NĂM MỚI 2027', W / 2, 530);
       x.globalAlpha = .88; x.font = F(500, 36); x.fillText('Cảm ơn quý khách đã tin dùng âm thanh CAVS.', W / 2, 620); x.fillText('Chúc một năm an khang, thịnh vượng!', W / 2, 672); x.globalAlpha = 1;
-      shopBox(x, s, 60, H - 280, W - 120, 220);
+      shopBox(x, s, 60, H - 280, W - 120, 220, !!ph);
     }
   }
   const seg = (k, opts) => `<div class="chips" style="flex-wrap:wrap" data-seg="${k}">${opts.map(([v, l]) => `<button class="chip ${st[k] === v ? 'on' : ''}" data-v="${v}">${esc(l)}</button>`).join('')}</div>`;
+  const photoHtml = () => photo
+    ? `<div class="row" style="gap:10px;align-items:center;margin:8px 0"><img src="${photo}" alt="" style="width:96px;height:68px;object-fit:cover;border-radius:10px"><button class="btn alt" id="appick">Đổi ảnh</button><button class="btn alt" id="apdel">Xóa ảnh</button></div>
+       <label class="row small" style="margin:8px 0"><input type="checkbox" id="apon" ${st.photo ? 'checked' : ''}> Đưa ảnh cửa hàng lên ấn phẩm</label>
+       <span class="small mut">Căn ảnh</span>${seg('align', [['top', 'Phần trên'], ['center', 'Giữa'], ['bottom', 'Phần dưới']])}`
+    : `<p class="small mut">Thêm ảnh mặt tiền hoặc showroom để khách nhận ra cửa hàng. Ảnh chỉ lưu trên máy này.</p><button class="btn full" id="appick">Tải ảnh cửa hàng lên</button>`;
   return {
     title: 'Ấn phẩm cửa hàng', tab: 'dai-ly',
     html: `${needShop('điền vào ấn phẩm')}<p class="small mut">Thông tin cửa hàng tự điền vào ô cố định trên ấn phẩm. <a href="#dl-shop">Sửa thông tin cửa hàng</a></p><canvas class="banner" id="apc"></canvas>
       <div class="row" style="justify-content:center;margin:12px 0"><button class="btn" id="apsv">Lưu vào máy</button><button class="btn alt" id="apsh">Đăng / chia sẻ</button></div>
-      <div class="card"><b>Loại ấn phẩm</b>${seg('kind', Object.entries(PRINTS).map(([k, v]) => [k, v[0]]))}<b>Màu nền</b>${seg('bg', [['navy', 'Xanh navy'], ['black', 'Đen'], ['white', 'Trắng']])}
+      <div class="card"><b>Loại ấn phẩm</b>${seg('kind', Object.entries(PRINTS).map(([k, v]) => [k, v[0]]))}
+        <b>Ảnh thật cửa hàng</b><div id="apph">${photoHtml()}</div><input type="file" id="apfile" accept="image/*" hidden>
+        <b>Màu nền</b>${seg('bg', [['navy', 'Xanh navy'], ['black', 'Đen'], ['white', 'Trắng']])}
         <label class="row small" style="margin:8px 0"><input type="checkbox" id="apqr" ${st.qr ? 'checked' : ''}> QR cửa hàng trên ấn phẩm</label></div>`,
     after() {
       paint();
-      $('#main').querySelectorAll('[data-seg]').forEach(box => box.onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; st[box.dataset.seg] = b.dataset.v; box.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); store.set('prints', st); paint(); });
+      const card = $('#apc').parentNode.querySelector('.card');
+      card.onclick = e => { const b = e.target.closest('[data-seg] [data-v]'); if (!b) return; const box = b.closest('[data-seg]'); st[box.dataset.seg] = b.dataset.v; box.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); store.set('prints', st); paint(); };
+      const bindPhoto = () => {
+        $('#appick').onclick = () => $('#apfile').click();
+        if ($('#apdel')) $('#apdel').onclick = () => { photo = null; try { localStorage.removeItem('cavs-connect-shopPhoto'); } catch (_) {} $('#apph').innerHTML = photoHtml(); bindPhoto(); paint(); };
+        if ($('#apon')) $('#apon').onchange = e => { st.photo = e.target.checked; store.set('prints', st); paint(); };
+      };
+      bindPhoto();
+      $('#apfile').onchange = async e => {
+        const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+        try { photo = await shopPhotoFrom(f); st.photo = true; store.set('prints', st); store.set('shopPhoto', photo); $('#apph').innerHTML = photoHtml(); bindPhoto(); paint(); }
+        catch (err) { C.toast(err.message || 'Không đọc được ảnh'); }
+      };
       $('#apqr').onchange = e => { st.qr = e.target.checked; store.set('prints', st); paint(); };
       const blob = () => new Promise(ok => $('#apc').toBlob(ok, 'image/jpeg', .92));
       $('#apsv').onclick = async () => C.download(await blob(), `CAVS-${st.kind}.jpg`);
