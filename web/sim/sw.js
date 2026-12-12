@@ -1,10 +1,1 @@
-/* Cho phép mở CAVS Mô phỏng 3D khi mất mạng: luôn lấy bản mới từ mạng, mất mạng thì dùng bản đã lưu. */
-const CACHE = 'sim-v2';
-const SHELL = ["./", "index.html", "sim.js", "../tool/engine.js", "../assets/sim-192.png", "../assets/cavs-logo-white.png", "../assets/cavs-logo-black.png"];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('sim-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener('fetch', e => {
-  const r = e.request; if (r.method !== 'GET' || !r.url.startsWith('http')) return;
-  e.respondWith(fetch(r).then(res => { if (res.ok && (res.type === 'basic' || res.type === 'cors')) { const cp = res.clone(); caches.open(CACHE).then(c => c.put(r, cp)); } return res; })
-    .catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || (r.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
-});
+const CACHE="sim-v2",SHELL=["./","index.html","sim.js","../tool/engine.js","../assets/sim-192.png","../assets/cavs-logo-white.png","../assets/cavs-logo-black.png"];self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(e=>e.addAll(SHELL)).catch(()=>{})),self.skipWaiting()}),self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(e=>Promise.all(e.filter(e=>e.startsWith("sim-")&&e!==CACHE).map(e=>caches.delete(e)))).then(()=>self.clients.claim()))}),self.addEventListener("fetch",e=>{const t=e.request;"GET"===t.method&&t.url.startsWith("http")&&e.respondWith(fetch(t).then(e=>{if(e.ok&&("basic"===e.type||"cors"===e.type)){const s=e.clone();caches.open(CACHE).then(e=>e.put(t,s))}return e}).catch(()=>caches.match(t,{ignoreSearch:!0}).then(e=>e||("navigate"===t.mode?caches.match("index.html"):Response.error()))))});
