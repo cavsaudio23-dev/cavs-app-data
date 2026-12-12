@@ -1,5 +1,5 @@
 /* Cho phép mở CAVS Connect khi mất mạng: luôn lấy bản mới từ mạng, mất mạng thì dùng bản đã lưu. */
-const CACHE = 'connect-v8';
+const CACHE = 'connect-v9';
 /* Thông báo đẩy (Firebase): khi có khóa Web Push, Firebase tự hiện thông báo lúc trang đang đóng */
 try {
   importScripts('push-config.js');
@@ -9,7 +9,7 @@ try {
     firebase.initializeApp(F.config); firebase.messaging();
   }
 } catch (_) {}
-const SHELL = ["./", "index.html", "app.js", "server.js", "push-config.js", "dealer.js", "cauhinh.js", "../search.js", "tim.js", "../swguide.js", "../assets/connect-192.png", "../assets/cavs-logo-white.png", "../assets/cavs-logo-black.png"];
+const SHELL = ["./", "index.html", "app.js", "server.js", "push-config.js", "dealer.js", "cauhinh.js", "dot1.js", "../search.js", "tim.js", "../swguide.js", "../assets/connect-192.png", "../assets/cavs-logo-white.png", "../assets/cavs-logo-black.png"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('connect-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

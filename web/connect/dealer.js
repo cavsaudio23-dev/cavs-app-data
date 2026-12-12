@@ -114,7 +114,9 @@ R['dl'] = guard(() => {
     title: 'Khu vực đại lý', tab: 'dai-ly',
     html: `<div class="card" style="background:var(--navy);color:#fff;border:0"><div class="tiny" style="opacity:.8">Mã đại lý ${esc(u.id)}${u.exp ? ' · hiệu lực đến ' + C.dmy(u.exp) : ''}</div><b style="font-size:18px">${esc(s.name || u.name)}</b>
         <div><a href="#dl-shop" style="color:#fff;font-size:14px">${s.phone ? esc(s.phone) + ' · ' : ''}Sửa thông tin cửa hàng</a></div></div>
+      ${on && C.srv.isStaff?.() ? `<div class="tiny mut" style="margin:-4px 2px 8px">Đăng nhập: nhân viên ${esc(C.srv.dealer().me_name || '')}</div>` : ''}
       ${kdCard()}
+      ${on ? '<h3>Khách hàng</h3>' + tile('#dl-kh', '☎', 'Khách hỏi mua', 'CAVS chuyển khách gần cửa hàng: nhận trong 4 giờ') : ''}
       <h3>Bán hàng</h3>
       ${tile('#dl-bg', '₫', 'Tạo báo giá', 'Thiết bị, chiết khấu, lắp đặt, phụ kiện, chi phí khác', qs.length ? qs.length + ' báo giá' : '')}
       ${tile('#dl-gy', '✦', 'Gợi ý cấu hình', 'Theo nhu cầu và diện tích phòng')}
@@ -128,18 +130,22 @@ R['dl'] = guard(() => {
       ${on ? tile('#dl-tb', '✉', 'Thông báo', 'Đơn hàng, bảo hành, khách hỗ trợ, tin từ CAVS', store.get('srv-unread', 0) ? store.get('srv-unread', 0) + ' mới' : '') : ''}
       ${tile('#dl-dh', '⇢', 'Đặt hàng', on ? 'Gửi thẳng cho nhân viên phụ trách, có trạng thái' : 'Gửi đơn cho nhân viên phụ trách, chờ xác nhận', os.length ? os.length + ' đơn' : '')}
       ${on ? tile('#dl-tt', '☑', 'Trạng thái đơn hàng', 'Đã duyệt, đã xuất kho, đang giao, đã giao') : soon('☑', 'Trạng thái đơn hàng', 'Đã duyệt, đang giao, đã giao xong')}
-      ${on ? tile('#dl-mbh', '⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa') : soon('⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa')}
+      ${on ? tile('#dl-mbh', '⚒', 'Máy gửi bảo hành', 'Báo gửi máy qua nhà xe, theo dõi đang sửa, đã trả') : soon('⚒', 'Máy gửi bảo hành', 'Máy đang sửa, đã trả về đại lý chưa')}
+      ${on ? tile('#dl-kt', '?', 'Hỏi kỹ thuật CAVS', 'Chỉnh vang, phối ghép, lỗi khi lắp: kèm ảnh, video') : ''}
+      ${on ? tile('#dl-lk', '⚙', 'Đặt linh kiện', 'Chiết áp, núm, IC, củ loa thay thế') : ''}
       ${on ? tile('#dl-ht', '☏', 'Khách cần hỗ trợ', 'Khách mua tại cửa hàng gửi yêu cầu qua CAVS Connect') : ''}
       ${tile('#dl-bh', '✓', 'Bảo hành điện tử', 'Kích hoạt khi bán, sổ bảo hành khách', ws.length ? ws.length + ' máy' : '')}
-      ${on ? tile('#dl-cn', '₫', 'Công nợ', 'Số dư công nợ, quá hạn, thanh toán gần đây') : soon('₫', 'Công nợ', 'Số dư công nợ, hạn thanh toán với CAVS')}
-      ${on ? tile('#dl-ls', '≡', 'Lịch sử mua hàng', 'Hàng đã lấy từ CAVS, ngày, giá trị') : soon('≡', 'Lịch sử mua hàng', 'Các đơn đã mua từ CAVS, ngày giao, giá trị')}
-      <div class="warn">${on ? 'Trạng thái đơn, máy bảo hành, thông báo lấy từ hệ thống CAVS. ' : ''}Báo giá, đơn hàng, sổ bảo hành lưu trong trình duyệt của máy này. Đổi máy, xóa dữ liệu trình duyệt sẽ mất: xuất hoặc gửi những gì cần giữ.</div>
+      ${on && C.srv.isStaff?.() ? '' : `${on ? tile('#dl-cn', '₫', 'Công nợ', 'Số dư công nợ, quá hạn, thanh toán gần đây') : soon('₫', 'Công nợ', 'Số dư công nợ, hạn thanh toán với CAVS')}
+      ${on ? tile('#dl-ls', '≡', 'Lịch sử mua hàng', 'Hàng đã lấy từ CAVS, ngày, giá trị') : soon('≡', 'Lịch sử mua hàng', 'Các đơn đã mua từ CAVS, ngày giao, giá trị')}`}
+      ${on ? '<h3>Cửa hàng</h3>' + tile('#dl-ch', '⌂', 'Cửa hàng trên Tìm đại lý', 'Địa chỉ, giờ mở cửa, ảnh: CAVS duyệt rồi hiện cho khách') + (C.srv.isStaff?.() ? '' : tile('#dl-nv', '☺', 'Nhân viên cửa hàng', 'Tối đa 3 tài khoản, mỗi người một mã')) : ''}
+      <div class="warn">${on ? 'Báo giá, đơn tự lập, sổ bảo hành tự lưu lên hệ thống CAVS: đổi máy, cài app hay mở trình duyệt khác vẫn còn. Trạng thái đơn, máy bảo hành, thông báo lấy từ hệ thống CAVS.' : 'Báo giá, đơn hàng, sổ bảo hành lưu trong trình duyệt của máy này. Đổi máy, xóa dữ liệu trình duyệt sẽ mất: xuất hoặc gửi những gì cần giữ.'}</div>
       <div class="row"><button class="btn alt" id="bk">Sao lưu dữ liệu</button><button class="btn alt" id="rs">Khôi phục</button><button class="btn red" id="out">Thoát khu vực đại lý</button></div>
       <input type="file" id="rsf" accept=".json,application/json" hidden>`,
     after() {
       const pb = $('#pushOn'); if (pb) pb.onclick = async () => { try { await C.srv.enablePush(); toast('Đã bật thông báo'); C.render(); } catch (e) { toast(e.message); } };
       if (on) {   // cập nhật NV phụ trách, số thông báo; mã bị khóa / hết hạn thì thoát
         const before = JSON.stringify([store.get('srv-dealer', null), store.get('srv-unread', 0)]);
+        C.srv.sync?.();
         Promise.all([C.srv.me(), C.srv.unread()]).then(() => { if (JSON.stringify([store.get('srv-dealer', null), store.get('srv-unread', 0)]) !== before && location.hash === '#dl') C.render(); },
           e => { if (e.status === 401 || e.status === 403) { C.srv.signOut(); store.set('dealer', null); toast(e.message); C.render(); } });
       }
@@ -178,7 +184,23 @@ function pickProduct(cb, filter) {
   setTimeout(() => $('#pps')?.focus(), 50);
 }
 
-/* ---------- Báo giá ---------- */
+/* ---------- Báo giá ----------
+   Nhiều phương án (tối đa 3): q.options[{name, items, accessories, discountKind, discountValue}], q.sel đang sửa, q.recommended khuyên dùng.
+   Trường ngoài (items, accessories, discount…) là phương án đang sửa, để màn soạn cũ dùng nguyên. Công lắp, chi phí khác dùng chung. */
+const OPT_KEYS = ['items', 'accessories', 'discountKind', 'discountValue'];
+const OPT_NAMES = ['Tiết kiệm', 'Tiêu chuẩn', 'Cao cấp'];
+const cloneOpt = o => JSON.parse(JSON.stringify({ name: o.name || '', items: o.items || [], accessories: o.accessories || [], discountKind: o.discountKind || 'percent', discountValue: o.discountValue || 0 }));
+const normQ = q => {
+  if (!Array.isArray(q.options) || !q.options.length) q.options = [cloneOpt(q)];
+  if (!(q.sel >= 0 && q.sel < q.options.length)) q.sel = 0;
+  if (q.recommended == null) q.recommended = -1;
+  Object.assign(q, cloneOpt(q.options[q.sel]), { name: undefined });
+  delete q.name;
+  return q;
+};
+const keepOpt = q => { if (Array.isArray(q.options) && q.options[q.sel]) { const n = q.options[q.sel].name; q.options[q.sel] = Object.assign(cloneOpt(q), { name: n }); } };
+const optName = (q, i) => q.options?.[i]?.name || (q.options?.length > 1 ? 'Phương án ' + (i + 1) : '');
+const qTotalsOf = (q, i) => qTotals(Object.assign({}, q, cloneOpt(q.options[i])));
 const qTotals = q => {
   const eq = q.items.reduce((s, l) => s + Math.round(l.qty * l.price), 0);
   let disc = 0; if (q.discountValue > 0) disc = q.discountKind === 'amount' ? Math.round(q.discountValue) : Math.round(eq * Math.min(100, q.discountValue) / 100); disc = Math.min(disc, eq);
@@ -190,6 +212,8 @@ function quoteText(q) {
   const t = qTotals(q), s = shop(); const b = [`BÁO GIÁ ${q.number} – ${s.name}`];
   if (q.customer) b.push(`Khách hàng: ${q.customer}${q.customerPhone ? ' · ' + q.customerPhone : ''}`);
   b.push(`Ngày: ${C.dmy(q.created)} · hiệu lực ${q.validDays} ngày`);
+  if (q.room) b.push(q.room);
+  if (q.options?.length > 1) { keepOpt(q); q.options.forEach((o, i) => { const t2 = qTotalsOf(q, i); b.push('', `▶ ${optName(q, i).toUpperCase()}${i === q.recommended ? ' (khuyên dùng)' : ''}`); [...o.items, ...o.accessories].forEach(l => b.push(`• ${l.name} × ${l.qty} = ${vnd(l.qty * l.price)}đ`)); if (t2.disc) b.push(`Chiết khấu: -${vnd(t2.disc)}đ`); b.push(`Tổng ${optName(q, i)}: ${vnd(t2.total)}đ`); }); if (q.install.amount) b.push(`${q.install.name}: ${vnd(q.install.amount)}đ (đã cộng vào tổng)`); if (q.shareUrl) b.push('Xem và đồng ý báo giá: ' + q.shareUrl); if (s.phone) b.push(`Liên hệ: ${s.phone}`); return b.join('\n'); }
   q.items.forEach((l, i) => b.push(`${i + 1}. ${l.name} × ${l.qty} = ${vnd(l.qty * l.price)}đ`));
   if (t.disc) b.push(`${discLabel(q)}: -${vnd(t.disc)}đ`);
   q.accessories.forEach(l => b.push(`${l.name} × ${l.qty} = ${vnd(l.qty * l.price)}đ`));
@@ -204,8 +228,8 @@ function quotePaper(q) {
   const t = qTotals(q), s = shop(); let i = 0;
   const rows = ls => ls.map(l => `<tr><td>${++i}</td><td>${esc(l.name)}${l.note ? `<br><small>${esc(l.note)}</small>` : ''}</td><td class="r">${String(l.qty).replace('.', ',')} ${esc(l.unit || 'cái')}</td><td class="r">${vnd(l.price)}</td><td class="r">${vnd(l.qty * l.price)}</td></tr>`).join('');
   return `<div class="paper"><table style="border:0;margin:0"><tr><td style="border:0;padding:0"><img src="../assets/cavs-logo-black.png" style="height:44px" alt="CAVS"></td><td style="border:0;text-align:right;padding:0"><b style="font-size:16px">${esc(s.name)}</b><br>${esc(s.address)}<br>${esc(s.phone)}</td></tr></table>
-    <h1 style="text-align:center;font-size:24px;margin:16px 0 4px">BÁO GIÁ</h1><p style="text-align:center;margin:0">Số ${esc(q.number)} · Ngày ${C.dmy(q.created)} · Hiệu lực đến ${C.dmy(new Date(q.created).getTime() + q.validDays * 864e5)}</p>
-    <p><b>Khách hàng:</b> ${esc(q.customer || '…')}${q.customerPhone ? ' · ' + esc(q.customerPhone) : ''}<br><b>Địa chỉ lắp đặt:</b> ${esc(q.customerAddress || '…')}</p>
+    <h1 style="text-align:center;font-size:24px;margin:16px 0 4px">BÁO GIÁ</h1>${q.options?.length > 1 ? `<p style="text-align:center;margin:0;font-weight:700">Phương án ${esc(optName(q, q.sel))}${q.recommended === q.sel ? ' (khuyên dùng)' : ''}</p>` : ''}<p style="text-align:center;margin:0">Số ${esc(q.number)} · Ngày ${C.dmy(q.created)} · Hiệu lực đến ${C.dmy(new Date(q.created).getTime() + q.validDays * 864e5)}</p>
+    <p><b>Khách hàng:</b> ${esc(q.customer || '…')}${q.customerPhone ? ' · ' + esc(q.customerPhone) : ''}<br><b>Địa chỉ lắp đặt:</b> ${esc(q.customerAddress || '…')}${q.room ? '<br>' + esc(q.room) : ''}</p>
     <table><tr><th>STT</th><th>Thiết bị</th><th class="r">SL</th><th class="r">Đơn giá</th><th class="r">Thành tiền</th></tr>${rows(q.items)}
     <tr><td colspan="4" class="r"><b>Tiền thiết bị</b></td><td class="r"><b>${vnd(t.eq)}</b></td></tr>
     ${t.disc ? `<tr><td colspan="4" class="r">${esc(discLabel(q))}</td><td class="r">-${vnd(t.disc)}</td></tr>` : ''}
@@ -214,25 +238,47 @@ function quotePaper(q) {
     ${q.others.filter(f => f.amount).map(f => `<tr><td colspan="4" class="r">${esc(f.name)}</td><td class="r">${vnd(f.amount)}</td></tr>`).join('')}
     <tr><td colspan="4" class="r"><b style="font-size:15px">TỔNG CỘNG</b></td><td class="r"><b style="font-size:15px">${vnd(t.total)}</b></td></tr></table>
     <p><i>(${esc(inWords(t.total))})</i></p>${q.vatNote ? `<p>${esc(q.vatNote)}</p>` : ''}${q.note ? `<p><b>Ghi chú:</b> ${esc(q.note)}</p>` : ''}
+    ${q.diagramData ? `<p><b>Sơ đồ bố trí</b><br><img src="${q.diagramData}" alt="" style="max-width:100%;max-height:420px"></p>` : ''}
     <p style="font-size:12px;color:#555">Thiết bị chính hãng CAVS Professional Audio, bảo hành theo chính sách CAVS, tra cứu tại baohanh.nhathoang.vn.</p>
     <table style="border:0;margin-top:30px"><tr><td style="border:0;text-align:center">Khách hàng</td><td style="border:0;text-align:center">${esc(s.name || 'Cửa hàng')}</td></tr></table></div>`;
 }
-const newQuote = items => { const qs = store.get('quotes', []); return { number: docNo('BG', qs), created: new Date().toISOString(), customer: '', customerPhone: '', customerAddress: '', items: items || [], accessories: [], install: { name: 'Công lắp đặt', amount: 0 }, others: [], discountKind: 'percent', discountValue: 0, validDays: 15, vatNote: 'Giá chưa gồm VAT', note: '' }; };
-const saveQuote = q => { const qs = store.get('quotes', []); const i = qs.findIndex(x => x.number === q.number); if (i >= 0) qs[i] = q; else qs.unshift(q); store.set('quotes', qs); };
+const newQuote = items => { const qs = store.get('quotes', []); return normQ({ number: docNo('BG', qs), created: new Date().toISOString(), customer: '', customerPhone: '', customerAddress: '', items: items || [], accessories: [], install: { name: 'Công lắp đặt', amount: 0 }, others: [], discountKind: 'percent', discountValue: 0, validDays: 15, vatNote: 'Giá chưa gồm VAT', note: '', room: '' }); };
+const saveQuote = q => { keepOpt(q); q.updated = Date.now(); const qs = store.get('quotes', []); const i = qs.findIndex(x => x.number === q.number); if (i >= 0) qs[i] = q; else qs.unshift(q); store.set('quotes', qs); };
 C.newQuoteWith = items => { const q = newQuote(items); saveQuote(q); C.go('dl-bg-' + q.number); };
+/* Từ Cấu hình dàn karaoke: báo giá đủ các phương án, đánh dấu phương án đang chọn là khuyên dùng */
+C.newQuoteOptions = (opts, rec, room) => {
+  const q = newQuote([]); q.options = opts.slice(0, 3).map(o => cloneOpt(o)); q.recommended = rec; q.sel = rec >= 0 && rec < q.options.length ? rec : 0; q.room = room || '';
+  normQ(q); saveQuote(q); C.go('dl-bg-' + q.number);
+};
+/* Đặt hàng CAVS theo phương án đang xem / đặt lại đơn cũ: mở đơn mới điền sẵn hàng */
+C.orderWith = (lines, note, source) => {
+  const s = shop(); const o = { number: docNo('DH', store.get('orders', [])), created: new Date().toISOString(), lines, receiver: s.name, phone: s.phone, address: s.address, wantDate: '', note: note || '', status: 'Đã gửi', draft: true, source };
+  const os = store.get('orders', []); os.unshift(o); store.set('orders', os); C.go('dl-dh-' + o.number);
+};
+C.reorder = d => C.orderWith(d.lines.filter(l => l.qty > 0).map(l => ({ name: l.name, qty: Math.max(1, Math.round(l.qty)) })), 'Đặt lại theo đơn ' + d.code, 'reorder');
 R['dl-bg'] = guard(() => {
   const qs = store.get('quotes', []);
   return {
     title: 'Báo giá', tab: 'dai-ly',
     html: `${needShop('in báo giá')}<button class="btn full" id="nq">+ Tạo báo giá mới</button><h3>Đã lưu</h3>
-      ${qs.map(q => `<a class="card li" href="#dl-bg-${esc(q.number)}"><span class="grow"><b>${esc(q.customer || 'Khách lẻ')}</b><br><span class="small mut">${esc(q.number)} · ${C.dmy(q.created)} · ${q.items.length} thiết bị</span></span><b style="color:var(--navy);white-space:nowrap">${vnd(qTotals(q).total)}đ</b></a>`).join('') || '<p class="mut small">Chưa có báo giá nào.</p>'}`,
-    after() { $('#nq').onclick = () => C.newQuoteWith([]); },
+      ${qs.map(q => { normQ(q); const n = q.options.length; const tot = n > 1 ? 'từ ' + vnd(Math.min(...q.options.map((_, i) => qTotalsOf(q, i).total))) : vnd(qTotals(q).total);
+        return `<a class="card li" href="#dl-bg-${esc(q.number)}"><span class="grow"><b>${esc(q.customer || 'Khách lẻ')}</b><br><span class="small mut">${esc(q.number)} · ${C.dmy(q.created)} · ${n > 1 ? n + ' phương án' : q.items.length + ' thiết bị'}</span>${q.accepted ? `<br><b class="small" style="color:#1f6b3f">Khách đã đồng ý: ${esc(q.accepted)}</b>` : q.shareUrl ? '<br><span class="tiny mut">Đã gửi link cho khách</span>' : ''}</span><b style="color:var(--navy);white-space:nowrap">${tot}đ</b></a>`; }).join('') || '<p class="mut small">Chưa có báo giá nào.</p>'}`,
+    after() { $('#nq').onclick = () => C.newQuoteWith([]); C.srv?.refreshShares?.().then(ch => { if (ch && location.hash === '#dl-bg') C.render(); }); },
   };
 });
 R['dl-bg-'] = guard(numb => {
   const q = store.get('quotes', []).find(x => x.number === numb); if (!q) return { title: 'Báo giá', html: '<div class="load">Không thấy báo giá.</div>' };
+  normQ(q);
+  const multi = q.options.length > 1;
+  const optBar = () => `<div class="chips" style="flex-wrap:wrap">${multi ? q.options.map((o, i) => `<button class="chip ${i === q.sel ? 'on' : ''}" data-opt="${i}">${i === q.recommended ? '★ ' : ''}${esc(optName(q, i))} · ${vnd(qTotalsOf(q, i).total)}</button>`).join('') : ''}${q.options.length < 3 ? `<button class="chip" id="addOpt">+ ${multi ? 'Phương án' : 'Thêm phương án để khách so sánh'}</button>` : ''}</div>
+    ${multi ? `<div class="row" style="margin-top:6px"><span class="tiny mut grow">Đang sửa: <b>${esc(optName(q, q.sel))}</b></span><button class="btn sm alt" id="renOpt">Đổi tên</button><button class="btn sm alt" id="recOpt">${q.recommended === q.sel ? 'Bỏ khuyên dùng' : '★ Khuyên dùng'}</button><button class="btn sm alt" id="delOpt">Xóa</button></div>` : ''}`;
   const kit = D.kit || {};
   const lineRow = (l, i, kind) => `<div class="line"><input class="f" data-k="${kind}" data-i="${i}" data-f="name" value="${esc(l.name)}" placeholder="Tên thiết bị"><input class="f" data-k="${kind}" data-i="${i}" data-f="qty" inputmode="decimal" value="${l.qty}" aria-label="Số lượng"><input class="f" data-k="${kind}" data-i="${i}" data-f="price" inputmode="numeric" value="${l.price ? vnd(l.price) : ''}" placeholder="Đơn giá" aria-label="Đơn giá"><button class="xbtn" data-del="${kind}" data-i="${i}" aria-label="Xóa dòng">×</button></div>`;
+  const drawSum = () => {
+    const t = qTotals(q);
+    $('#qSum').innerHTML = `<div class="tot"><span>Tiền thiết bị</span><b>${vnd(t.eq)}đ</b></div>${t.disc ? `<div class="tot"><span>${esc(discLabel(q))}</span><b>-${vnd(t.disc)}đ</b></div>` : ''}<div class="tot"><span>Tiền phụ kiện</span><b>${vnd(t.acc)}đ</b></div><div class="tot"><span>${esc(q.install.name)}</span><b>${vnd(q.install.amount)}đ</b></div><div class="tot"><span>Chi phí khác</span><b>${vnd(t.oth)}đ</b></div><div class="tot big"><span>TỔNG CỘNG</span><span>${vnd(t.total)}đ</span></div><div class="small mut">(${esc(inWords(t.total))})</div>`;
+    if (q.options?.length > 1) { keepOpt(q); document.querySelectorAll('[data-opt]').forEach(b => { const i = +b.dataset.opt; b.textContent = `${i === q.recommended ? '★ ' : ''}${optName(q, i)} · ${vnd(qTotalsOf(q, i).total)}`; }); }
+  };
   const draw = () => {
     const t = qTotals(q);
     $('#qItems').innerHTML = q.items.map((l, i) => lineRow(l, i, 'items')).join('') || '<p class="mut small">Chưa có thiết bị.</p>';
@@ -245,8 +291,10 @@ R['dl-bg-'] = guard(numb => {
     title: 'Báo giá ' + q.number, tab: 'dai-ly',
     html: `${needShop('in báo giá')}<div class="card"><b>Khách hàng</b><label class="l" for="qc">Tên khách hàng</label><input class="f" id="qc" value="${esc(q.customer)}">
         <div class="g2"><div><label class="l" for="qp">Số điện thoại</label><input class="f" id="qp" inputmode="tel" value="${esc(q.customerPhone)}"></div><div><label class="l" for="qv">Hiệu lực (ngày)</label><input class="f" id="qv" type="number" value="${q.validDays}"></div></div>
-        <label class="l" for="qa">Địa chỉ lắp đặt</label><input class="f" id="qa" value="${esc(q.customerAddress)}"></div>
-      <div class="card"><div class="row"><b class="grow">Thiết bị</b><button class="btn sm" id="addP">+ Chọn từ danh mục</button><button class="btn sm alt" id="addL">+ Thiết bị khác</button></div>
+        <label class="l" for="qa">Địa chỉ lắp đặt</label><input class="f" id="qa" value="${esc(q.customerAddress)}">
+        <label class="l" for="qr">Phòng, nhu cầu (không bắt buộc)</label><input class="f" id="qr" value="${esc(q.room || '')}" placeholder="VD: Phòng 5×4 m, karaoke gia đình"></div>
+      <div class="card"><b>Phương án</b><div style="margin-top:8px">${optBar()}</div></div>
+      <div class="card"><div class="row"><b class="grow">Thiết bị${multi ? ' · ' + esc(optName(q, q.sel)) : ''}</b><button class="btn sm" id="addP">+ Chọn từ danh mục</button><button class="btn sm alt" id="addL">+ Thiết bị khác</button></div>
         <div class="tiny mut" style="margin:8px 0 4px">Tên thiết bị · số lượng · đơn giá (đ)</div><div id="qItems"></div>
         <label class="l">Chiết khấu cho khách</label><div class="row"><select class="f" id="dk" style="width:auto"><option value="percent">%</option><option value="amount">Số tiền</option></select><input class="f grow" id="dv" inputmode="decimal" value="${q.discountValue || ''}" placeholder="0"></div></div>
       <div class="card"><b>Phụ kiện</b><div id="qAcc" style="margin-top:8px"></div><div class="chips" style="flex-wrap:wrap">${(kit.accessories || []).map(a => `<button class="chip" data-acc="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div></div>
@@ -254,7 +302,12 @@ R['dl-bg-'] = guard(numb => {
         <b style="display:block;margin-top:12px">Chi phí khác</b><div id="qOth" style="margin-top:8px"></div><div class="chips" style="flex-wrap:wrap">${[...(kit.fees || []), 'Khoản khác'].map(a => `<button class="chip" data-fee="${esc(a)}">+ ${esc(a)}</button>`).join('')}</div></div>
       <div class="card"><b>Điều khoản</b><select class="f" id="vat" style="margin-top:8px"><option>Giá chưa gồm VAT</option><option>Giá đã gồm VAT</option><option value="">Không ghi VAT</option></select>
         <label class="l" for="qn">Ghi chú</label><textarea class="f" id="qn">${esc(q.note)}</textarea></div>
-      <div class="card"><b>Tóm tắt</b><div id="qSum" style="margin-top:6px"></div></div>
+      <div class="card"><b>Sơ đồ bố trí loa</b><p class="tiny mut" style="margin:6px 0">Chụp màn hình sơ đồ trong <a href="../sim/">Mô phỏng 3D</a> rồi chọn ảnh: in kèm báo giá, hiện trên link gửi khách.</p>
+        ${q.diagramData ? `<img src="${q.diagramData}" alt="Sơ đồ" style="width:100%;max-height:220px;object-fit:contain;border-radius:8px;background:#f2f5fa">` : ''}
+        <div class="row"><button class="btn sm alt" id="dgPick">${q.diagramData ? 'Đổi ảnh' : 'Chọn ảnh sơ đồ'}</button>${q.diagramData ? '<button class="btn sm alt" id="dgDel">Bỏ sơ đồ</button>' : ''}</div><input type="file" id="dgFile" accept="image/*" hidden></div>
+      <div class="card"><b>Tóm tắt${multi ? ' · ' + esc(optName(q, q.sel)) : ''}</b><div id="qSum" style="margin-top:6px"></div></div>
+      ${q.accepted ? `<div class="warn" style="border-color:#1f6b3f;color:#1f6b3f"><b>Khách đã bấm Đồng ý: ${esc(q.accepted)}</b></div>` : ''}
+      ${C.srv?.dealer() ? `<div class="g2" style="margin-bottom:8px"><button class="btn org" id="qlink">${q.shareUrl ? 'Gửi lại link cho khách' : 'Gửi link cho khách'}</button><button class="btn alt" id="qord">Đặt hàng CAVS</button></div>` : ''}
       <div class="row"><button class="btn" id="pr">In / lưu PDF</button><button class="btn alt" id="sh">Gửi khách</button><button class="btn alt" id="cp">Copy nội dung</button><button class="btn red" id="dq">Xóa</button></div>`,
     after() {
       $('#dk').value = q.discountKind; $('#vat').value = q.vatNote;
@@ -263,8 +316,24 @@ R['dl-bg-'] = guard(numb => {
       bind('#qc', v => q.customer = v); bind('#qp', v => q.customerPhone = v); bind('#qa', v => q.customerAddress = v); bind('#qv', v => q.validDays = Math.max(1, parseInt(v) || 15));
       bind('#dv', v => q.discountValue = dec(v)); $('#dk').onchange = e => { q.discountKind = e.target.value; save(); draw(); };
       bind('#qi', v => q.install.amount = Math.round(num(v))); $('#vat').onchange = e => { q.vatNote = e.target.value; save(); };
-      bind('#qn', v => q.note = v);
-      $('#main').addEventListener('change', e => { const t = e.target; if (!t.dataset.k) return; const o = q[t.dataset.k][+t.dataset.i]; const f = t.dataset.f; o[f === 'fname' ? 'name' : f] = (f === 'name' || f === 'fname') ? t.value : f === 'qty' ? (dec(t.value) || 1) : Math.round(num(t.value)); save(); draw(); });
+      bind('#qn', v => q.note = v); bind('#qr', v => q.room = v);
+      const pickOpt = i => { keepOpt(q); q.sel = i; normQ(q); saveQuote(q); C.render(); };
+      document.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => pickOpt(+b.dataset.opt));
+      const ao = $('#addOpt'); if (ao) ao.onclick = () => {
+        const copy = confirm('Chép phương án đang xem sang phương án mới?\nOK = chép · Hủy = phương án trống');
+        keepOpt(q); if (q.options.length === 1 && !q.options[0].name) q.options[0].name = OPT_NAMES[0];
+        const n = cloneOpt(copy ? q.options[q.sel] : {}); n.name = OPT_NAMES[Math.min(q.options.length, 2)]; q.options.push(n); pickOpt(q.options.length - 1);
+      };
+      const ro = $('#renOpt'); if (ro) ro.onclick = () => { const n = prompt('Tên phương án', optName(q, q.sel)); if (n && n.trim()) { keepOpt(q); q.options[q.sel].name = n.trim().slice(0, 60); saveQuote(q); C.render(); } };
+      const rc = $('#recOpt'); if (rc) rc.onclick = () => { q.recommended = q.recommended === q.sel ? -1 : q.sel; saveQuote(q); C.render(); };
+      const dd = $('#delOpt'); if (dd) dd.onclick = () => { if (!confirm(`Xóa phương án ${optName(q, q.sel)}?`)) return; const i = q.sel; q.options.splice(i, 1); if (q.recommended === i) q.recommended = -1; else if (q.recommended > i) q.recommended--; if (q.options.length === 1 && q.options[0].name === OPT_NAMES[0]) q.options[0].name = ''; q.sel = 0; normQ(q); saveQuote(q); C.render(); };
+      $('#dgPick').onclick = () => $('#dgFile').click();
+      $('#dgFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const img = await createImageBitmap(f); const k = Math.min(1, 1400 / Math.max(img.width, img.height)); const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); q.diagramData = cv.toDataURL('image/jpeg', 0.82); saveQuote(q); C.render(); } catch (_) { toast('Không đọc được ảnh'); } };
+      const dgd = $('#dgDel'); if (dgd) dgd.onclick = () => { delete q.diagramData; saveQuote(q); C.render(); };
+      const ql = $('#qlink'); if (ql) ql.onclick = async () => { ql.disabled = true; try { const url = await C.srv.shareQuote(q, shop()); saveQuote(q); C.share(`Báo giá ${q.number}${q.customer ? ' gửi ' + q.customer : ''}: ${url}\nAnh/chị xem và bấm "Đồng ý" phương án chọn ngay trên trang.`, null, 'Báo giá ' + q.number); C.render(); } catch (e) { toast(e.message); ql.disabled = false; } };
+      const qo = $('#qord'); if (qo) qo.onclick = () => { keepOpt(q); const lines = q.items.filter(l => l.name && l.qty > 0).map(l => ({ name: l.name, qty: Math.max(1, Math.ceil(l.qty)) })); if (!lines.length) return toast('Phương án này chưa có thiết bị'); C.orderWith(lines, `Theo báo giá ${q.number}${multi ? ' (' + optName(q, q.sel) + ')' : ''}${q.customer ? ' – khách ' + q.customer : ''}`, 'quote'); };
+      // Sửa một ô: chỉ tính lại tổng, không vẽ lại các dòng (giữ con trỏ ở ô kế tiếp đang bấm)
+      $('#main').addEventListener('change', e => { const t = e.target; if (!t.dataset.k) return; const o = q[t.dataset.k][+t.dataset.i]; const f = t.dataset.f; o[f === 'fname' ? 'name' : f] = (f === 'name' || f === 'fname') ? t.value : f === 'qty' ? (dec(t.value) || 1) : Math.round(num(t.value)); if (f === 'price' || f === 'amount') t.value = o[f] ? vnd(o[f]) : ''; save(); drawSum(); });
       $('#main').addEventListener('click', e => {
         const d = e.target.closest('[data-del]'); if (d) { q[d.dataset.del].splice(+d.dataset.i, 1); save(); draw(); return; }
         const a = e.target.closest('[data-acc]'); if (a) { q.accessories.push({ name: a.dataset.acc, qty: 1, price: 0, unit: 'bộ', note: '' }); save(); draw(); return; }

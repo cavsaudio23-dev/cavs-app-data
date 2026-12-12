@@ -14,6 +14,7 @@ function entries() {
     T('Gửi yêu cầu hỗ trợ', 'Máy lỗi, cần kỹ thuật hỗ trợ', '#yeu-cau', '✉', 'loi hong sua chua ky thuat goi ho tro bao loi', 5),
     T('Lỗi thường gặp', 'Tự xử lý lỗi hay gặp trước khi gọi kỹ thuật', '#ho-tro', '!', 'su co hong khong len tieng hu re'),
     T('Tìm đại lý gần bạn', 'Danh sách đại lý theo tỉnh', '#dai-ly', '⌖', 'mua o dau cua hang diem ban tinh thanh', 5),
+    ...(C.srv?.on?.() ? [T('Nhờ cửa hàng gần nhất gọi lại', 'Để lại số, cửa hàng CAVS gần bạn tư vấn', '#tim-cua-hang', '☎', 'tu van goi lai de lai so mua hang bao gia lap dat', 4)] : []),
     T('Liên hệ CAVS', 'Hotline, showroom, mạng xã hội', '#lien-he', '☎', 'hotline dien thoai zalo facebook tiktok youtube dia chi showroom'),
     T('Sản phẩm CAVS', 'Toàn bộ sản phẩm, sản phẩm mới', '#san-pham', '▦', 'catalogue danh muc san pham moi'),
     T('Hướng dẫn sử dụng sản phẩm', 'Chạm vào ảnh máy để xem từng phần', '#hd', '◎', 'cach dung huong dan su dung mat may cong ket noi'),
@@ -45,8 +46,14 @@ function entries() {
       dl('Trạng thái đơn hàng', 'Đã duyệt, xuất kho, đang giao', 'dl-tt', '⇢', 'don hang giao hang'),
       dl('Máy gửi bảo hành', 'Máy đang sửa, đã trả chưa', 'dl-mbh', '⚙', 'sua chua tra may'),
       dl('Khách cần hỗ trợ', 'Khách mua tại cửa hàng gửi yêu cầu', 'dl-ht', '✉'),
-      dl('Công nợ', 'Số dư, quá hạn, thanh toán', 'dl-cn', '₫', 'no thanh toan'),
-      dl('Lịch sử mua hàng', 'Hàng đã lấy từ CAVS', 'dl-ls', '▤', 'hang da mua'),
+      ...(C.srv.isStaff?.() ? [] : [dl('Công nợ', 'Số dư, quá hạn, thanh toán', 'dl-cn', '₫', 'no thanh toan'),
+        dl('Lịch sử mua hàng', 'Hàng đã lấy từ CAVS', 'dl-ls', '▤', 'hang da mua'),
+        dl('Nhân viên cửa hàng', 'Tối đa 3 tài khoản, mỗi người một mã', 'dl-nv', '☺', 'tai khoan nhan vien ma dang nhap')]),
+      dl('Khách hỏi mua', 'CAVS chuyển khách gần cửa hàng', 'dl-kh', '☎', 'khach moi khach le nhan khach'),
+      dl('Gửi máy bảo hành', 'Báo CAVS lấy máy ở nhà xe', 'dl-gbh', '⇢', 'gui may sua bao hanh nha xe chanh'),
+      dl('Hỏi kỹ thuật CAVS', 'Kèm ảnh, link video', 'dl-kt', '?', 'hoi ky thuat chinh vang loi'),
+      dl('Đặt linh kiện', 'Chiết áp, núm, IC, củ loa', 'dl-lk', '⚙', 'linh kien thay the chiet ap'),
+      dl('Cửa hàng trên Tìm đại lý', 'Địa chỉ, giờ mở cửa, ảnh cửa hàng', 'dl-ch', '⌂', 'dia chi gio mo cua anh cua hang'),
     );
   }
   // Thông tin
