@@ -50,6 +50,8 @@ function entries() {
         dl('Lịch sử mua hàng', 'Hàng đã lấy từ CAVS', 'dl-ls', '▤', 'hang da mua'),
         dl('Nhân viên cửa hàng', 'Tối đa 3 tài khoản, mỗi người một mã', 'dl-nv', '☺', 'tai khoan nhan vien ma dang nhap')]),
       dl('Khách hỏi mua', 'CAVS chuyển khách gần cửa hàng', 'dl-kh', '☎', 'khach moi khach le nhan khach'),
+      dl('Chương trình may mắn', 'Vòng quay, phong bao', 'dl-mm', '★', 'vong quay phong bao qua'),
+      dl('Chương trình thưởng', 'Đạt mốc doanh số, cộng dồn sản phẩm', 'dl-th', '★', 'thuong doanh so qua'),
       dl('Gửi máy bảo hành', 'Báo CAVS lấy máy ở nhà xe', 'dl-gbh', '⇢', 'gui may sua bao hanh nha xe chanh'),
       dl('Hỏi kỹ thuật CAVS', 'Kèm ảnh, link video', 'dl-kt', '?', 'hoi ky thuat chinh vang loi'),
       dl('Đặt linh kiện', 'Chiết áp, núm, IC, củ loa', 'dl-lk', '⚙', 'linh kien thay the chiet ap'),
