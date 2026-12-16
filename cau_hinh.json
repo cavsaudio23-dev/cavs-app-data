@@ -1,6 +1,6 @@
 {
  "version": 1,
- "_huong_dan": "Sửa combo trong 'sets' (mã sản phẩm = số ID bài trên cavsaudio.vn, kèm số lượng). Giá lấy tự động từ danh mục sản phẩm. 'items' ghi vai trò, thông số ngắn, đơn vị, công suất loa w, công suất main m, mức main khuyến nghị rec, diện tích phòng tối đa room.",
+ "_huong_dan": "Sửa combo trong 'sets' (mã sản phẩm = số ID bài trên cavsaudio.vn, kèm số lượng). Giá lấy tự động từ danh mục sản phẩm. 'items' ghi vai trò, thông số ngắn, đơn vị, công suất loa w, công suất main m, mức main khuyến nghị rec, diện tích phòng tối đa room, giá bán lẻ price (chỉ dùng khi web chưa có giá).",
  "title": "Xây dựng cấu hình dàn karaoke",
  "intro": "Nhập phòng, ngân sách và nhu cầu. CAVS gợi ý 3 phương án kèm giá bán lẻ.",
  "note": "Cấu hình chỉ mang tính tham khảo. Âm thanh thực tế còn phụ thuộc không gian phòng: tường, trần, kính, đồ đạc, cách âm và vị trí đặt loa. Nên nhờ đại lý CAVS khảo sát và cân chỉnh khi lắp đặt.",
@@ -125,6 +125,7 @@
    "name": "CAVS TJ112",
    "spec": "Sub Hi-Fi bass 30 cm (12 inch), 300W",
    "unit": "chiếc",
+   "price": 9000000,
    "sub": true
   },
   "10469": {
@@ -211,7 +212,7 @@
    {
     "max": 20,
     "title": "Phòng đến 20 m²",
-    "movieSub": "10139",
+    "movieSub": "11048",
     "options": [
      [
       [
@@ -459,7 +460,7 @@
        1
       ],
       [
-       "10139",
+       "11048",
        1
       ]
      ]
