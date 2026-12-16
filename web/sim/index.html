@@ -36,7 +36,7 @@ header.top h1{font-size:17px;margin:0;flex:1;font-weight:600}
 .seg{display:inline-flex;background:var(--card);border-radius:12px;padding:3px;gap:3px;box-shadow:var(--sh)}
 .seg button{border:0;background:none;border-radius:9px;padding:6px 11px;min-height:36px;cursor:pointer;font-size:14px;color:var(--mut)}
 .seg button.on{background:var(--btn);color:var(--btnink);font-weight:600}
-.legend{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}
+.legend{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#fff;background:#000a;border-radius:10px;padding:4px 10px;pointer-events:none}
 .legend i{flex:1;height:10px;border-radius:6px;background:linear-gradient(90deg,#1e288c,#146ee6,#00bec8,#3cc850,#fadc28,#e6281e)}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
 .st{background:var(--card2);border-radius:12px;padding:8px 10px}
@@ -46,6 +46,7 @@ header.top h1{font-size:17px;margin:0;flex:1;font-weight:600}
 h2{font-size:17px;margin:2px 0 10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;background:var(--btn);color:var(--btnink);font-weight:600;padding:10px 16px;min-height:44px;cursor:pointer}
 .btn.ghost{background:var(--card2);color:var(--ink);box-shadow:var(--sh)}
+.dk{margin-top:10px}.dk .btn{flex:1 1 auto;padding:8px 12px;color:var(--mut)}.dk .btn[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 0 0 2px var(--org)}.dk select{flex:2 1 180px;width:auto;min-height:44px}.dk :disabled{opacity:.45}
 .btn.org{background:var(--org);color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -95,6 +96,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14.5px}table.t td,table.t 
       </div>
       <div class="legend"><span id="lgLo">–</span><i></i><span id="lgHi">–</span></div>
     </div>
+    <div class="row dk"><button class="btn ghost" id="dkOn">Trang trí</button><select class="f" id="dkHeat" aria-label="Bản đồ âm"><option value="floor">Bản đồ âm: trên sàn</option><option value="ear">Bản đồ âm: ngang tai</option><option value="off">Bản đồ âm: tắt</option></select><button class="btn ghost" id="dkWave">Sóng âm</button><button class="btn ghost" id="dkLight">Đèn</button></div>
     <div class="stats">
       <div class="st"><div class="l">Cao nhất</div><div class="v" id="sMax">–</div></div>
       <div class="st"><div class="l">Thấp nhất</div><div class="v" id="sMin">–</div></div>
@@ -175,6 +177,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14.5px}table.t td,table.t 
 <div class="toast" id="toast"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../tool/engine.js"></script>
+<script src="decor.js"></script>
 <script src="sim.js"></script>
 </body>
 </html>
