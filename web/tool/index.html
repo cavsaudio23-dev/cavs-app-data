@@ -56,18 +56,14 @@ h2{font-size:21px;margin:4px 0 10px}h3{font-size:16.5px;margin:4px 0 8px}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%}
 .hint{font-size:13.5px;color:var(--mut);margin:8px 2px 0}
 .warn{background:var(--goldbg);border-radius:20px;padding:10px 14px;font-size:14.5px;margin-bottom:12px}
-nav.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;max-width:640px;margin:0 auto;background:var(--card);display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;border-radius:32px;box-shadow:0 0 0 1px var(--line),0 12px 30px light-dark(#3c4a3833,#000c)}
+nav.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;max-width:640px;margin:0 auto;background:var(--card);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:32px;box-shadow:0 0 0 1px var(--line),0 12px 30px light-dark(#3c4a3833,#000c)}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:var(--mut);text-decoration:none;min-height:54px;border-radius:26px}
 nav.tabs a svg{width:22px;height:22px}nav.tabs a.on{background:var(--fill2);color:var(--on);font-weight:600}
 .hero{position:relative;overflow:hidden;background:var(--lit);min-height:196px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 .hero>div{max-width:56%}.hero img{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:min(41%,250px);height:auto;filter:drop-shadow(0 14px 14px #0007)}
 .hero .big{font-size:52px;font-weight:300;letter-spacing:-.04em;line-height:1}.hero .big small{font-size:22px;color:light-dark(#3d4a39,#d3ddcf)}.hero .mut{color:light-dark(#36432f,#d3ddcf)}.hero .btn{position:relative;align-self:flex-start;background:#fff;color:#0b100a}
 .bar{height:6px;border-radius:3px;background:light-dark(#fff8,#0006);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;border-radius:3px;background:light-dark(#3f5838,#dfead9)}
-.devs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:14px}
-.dev{margin:0;padding:8px 8px 14px}.dev .ph{height:128px;border-radius:20px;background:linear-gradient(150deg,light-dark(#dfe8da,#a9bda2),light-dark(#a9bda2,#6e8968));display:grid;place-items:center;padding:12px 16px;color:#0b100a}
-.dev .ph img{max-width:100%;max-height:104px;filter:drop-shadow(0 8px 8px #0006)}.dev .ph b{font-size:40px;font-weight:300;letter-spacing:-.03em}.dev.off .ph{background:linear-gradient(150deg,light-dark(#e4e9e1,#66745f),light-dark(#c9d2c5,#3e4b3a))}.dev.off .ph img{opacity:.85}
-.dev .li{padding:12px 8px 0;justify-content:space-between}a.dev{display:block;text-decoration:none;color:inherit}a.dev:active{opacity:.75}.dev>.pill{margin:8px 8px 0}.dev.big{margin-bottom:12px}.dev.big .ph{height:170px}.dev.big .ph img{max-height:146px}
-.dl{display:grid;gap:10px;margin-bottom:16px}.step.vs{align-items:center;padding:7px 0}.wft{flex:1 1 100%}
+.wft{flex:1 1 100%}
 label.l{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
 .f{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:9px 12px;font-size:16px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
@@ -105,7 +101,6 @@ details.nt{background:var(--card);border-radius:24px;margin:0 0 12px;padding:0 1
 <nav class="tabs" id="tabs">
   <a href="#quy-trinh" data-t="quy-trinh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg>Quy trình</a>
   <a href="#do-rta" data-t="do"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M9 20V4M14 20v-8M19 20V7"/></svg>Đo</a>
-  <a href="#vang" data-t="vang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Vang số</a>
   <a href="#cong-cu" data-t="cong-cu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h4"/></svg>Công cụ</a>
   <a href="#hoc" data-t="hoc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Học</a>
 </nav>
