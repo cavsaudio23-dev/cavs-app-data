@@ -32,6 +32,62 @@
   [
    "(Dải điện áp(?: hoạt động)? )110–260V",
    "$1AC 180–260V"
+  ],
+  [
+   "treble kèn đường kính 34,5 mm, coil 44 mm",
+   "treble kèn đường kính 34,5 mm"
+  ],
+  [
+   "Treble họng kèn coil 44 mm – chịu tải cao, không chói",
+   "Treble họng kèn 34,5 mm – chịu tải cao, không chói"
+  ],
+  [
+   "họng kèn với cuộn dây 44 mm là yếu tố giúp TP208",
+   "họng kèn đường kính 34,5 mm là yếu tố giúp TP208"
+  ],
+  [
+   "Treble họng kèn coil 44 mm chịu tải cao, không vỡ tiếng khi micro",
+   "Treble họng kèn 34,5 mm chịu tải cao, không vỡ tiếng khi micro"
+  ],
+  [
+   "TL208 dùng treble họng kèn coil 44 mm",
+   "TL208 dùng treble họng kèn 34,5 mm"
+  ],
+  [
+   "(?:^|(?<=>))Thùng MDF 18 mm, sơn tĩnh điện(?=<|$)",
+   "Thùng MDF 18 mm, sơn bóng piano"
+  ],
+  [
+   "Bề mặt hoàn thiện bằng sơn tĩnh điện cao cấp màu trắng",
+   "Bề mặt hoàn thiện bằng sơn bóng piano màu trắng"
+  ],
+  [
+   "TJ112 có hình thức HiFi với sơn bóng cao cấp và lưới thép CNC,",
+   "TJ112 có hình thức HiFi với sơn bóng cao cấp và lưới vải,"
+  ],
+  [
+   "RCA Line Input / Output \\(AV\\)",
+   "RCA Line Input (L/R), XLR Audio Input"
+  ],
+  [
+   "Gỗ MDF dày 18 mm, sơn bóng cao cấp; lưới thép CNC dày 1,5 mm sơn tĩnh điện",
+   "Gỗ MDF dày 18 mm, sơn bóng cao cấp; lưới vải"
+  ],
+  [
+   "Kết nối RCA Line In/Out",
+   "Kết nối RCA Line Input và XLR"
+  ],
+  [
+   "TJ112 nhận tín hiệu qua cổng RCA Line Input từ ngõ Sub Out của vang số, vang cơ hoặc ampli 3 trong 1\\. Cổng Line Output cho phép nối tiếp tín hiệu sang thiết bị khác khi cần\\.",
+   "TJ112 nhận tín hiệu qua cổng RCA Line Input (L/R) hoặc cổng XLR Audio Input từ ngõ Sub Out của vang số, vang cơ hoặc ampli 3 trong 1."
+  ],
+  [
+   "Thiết kế HiFi: sơn bóng, lưới thép CNC 1,5 mm",
+   "Thiết kế HiFi: sơn bóng, lưới vải"
+  ],
+  [
+   "Bề mặt sơn bóng cao cấp tạo vẻ ngoài sang trọng; lưới thép CNC dày 1,5 mm sơn tĩnh điện bảo vệ củ loa khỏi va đập và bụi bẩn, kéo dài tuổi thọ loa\\.",
+   "Bề mặt sơn bóng cao cấp tạo vẻ ngoài sang trọng; lưới vải che mặt củ loa, giữ mặt trước gọn gàng."
   ]
  ],
  "lines": {
