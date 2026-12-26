@@ -1,0 +1,1 @@
+self.addEventListener("install",()=>self.skipWaiting()),self.addEventListener("activate",a=>a.waitUntil((async()=>{for(const a of await caches.keys())a.startsWith("sim-")&&await caches.delete(a);await self.clients.claim();const a=await self.clients.matchAll({type:"window"});await self.registration.unregister(),await Promise.all(a.map(a=>a.navigate(a.url).catch(()=>{})))})()));

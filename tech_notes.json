@@ -1,0 +1,278 @@
+{
+ "version": 1,
+ "title": "Ghi chú kỹ thuật",
+ "notes": [
+  {
+   "id": "phoi-ghep-main",
+   "icon": "match",
+   "title": "Phối ghép loa với main công suất",
+   "sub": "Công suất, trở kháng, chạy cầu",
+   "sections": [
+    {
+     "h": "1. Đọc đúng thông số",
+     "items": [
+      "Loa: xem công suất liên tục (RMS/Continuous) và trở kháng.",
+      "Main công suất: xem công suất theo từng mức trở kháng. Ví dụ DZ2.15: 2 × 1500W ở 8Ω, 2 × 3000W ở 4Ω.",
+      "Chỉ so loa với main ở cùng một mức trở kháng."
+     ]
+    },
+    {
+     "h": "2. Nhiều loa chung 1 kênh thì trở kháng giảm",
+     "items": [
+      "2 loa 8Ω mắc song song = 4Ω; 4 loa 8Ω song song = 2Ω.",
+      "Không để tải thấp hơn mức tối thiểu ghi trên main."
+     ]
+    },
+    {
+     "h": "3. Chọn main dư công suất",
+     "items": [
+      "Công suất main (ở đúng trở kháng) khoảng 1,5–2 lần công suất liên tục của loa.",
+      "Ví dụ loa 500W/8Ω → main khoảng 750–1.000W mỗi kênh ở 8Ω."
+     ]
+    },
+    {
+     "h": "4. Main thiếu công suất mới nguy hiểm",
+     "items": [
+      "Main yếu bị vặn to sẽ méo cắt đỉnh (clip), nguyên nhân hay gặp làm cháy treble.",
+      "Main dư công suất vẫn an toàn nếu cài limiter, chỉnh gain hợp lý và để ý đèn Clip/Limit."
+     ]
+    },
+    {
+     "h": "5. Chạy cầu và đấu dây",
+     "items": [
+      "Chỉ chạy cầu (bridge) đúng trở kháng hãng ghi, ví dụ DZ2.15 cầu 3000W ở 8Ω.",
+      "Đấu đúng cực +/–; ngược cực một loa sẽ hụt bass.",
+      "Bật main sau cùng, tắt main đầu tiên."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Mắc song song 2 loa 8Ω vào 1 kênh main, tải của kênh đó là bao nhiêu?",
+     "options": [
+      "16Ω",
+      "8Ω",
+      "4Ω",
+      "2Ω"
+     ],
+     "a": 2
+    },
+    {
+     "q": "Loa có công suất liên tục 400W/8Ω. Main nào hợp lý nhất (công suất mỗi kênh ở 8Ω)?",
+     "options": [
+      "200W",
+      "600–800W",
+      "2.000W",
+      "Càng nhỏ càng an toàn"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Nguyên nhân hay gặp làm cháy treble khi dùng main yếu?",
+     "options": [
+      "Main bị vặn quá to, méo cắt đỉnh (clip)",
+      "Đấu dây đúng cực",
+      "Đặt main nơi thoáng gió",
+      "Bật main sau cùng"
+     ],
+     "a": 0
+    }
+   ]
+  },
+  {
+   "id": "echo-reverb",
+   "icon": "echo",
+   "title": "Echo, Reverb tham khảo",
+   "sub": "Thông số khởi điểm cho vang số karaoke",
+   "sections": [
+    {
+     "h": "Dùng khi nào",
+     "items": [
+      "Karaoke cần cả Echo và Reverb; hội trường chỉ nên dùng Reverb.",
+      "Đây là thông số khởi điểm (tham khảo từ vang số Siso). Mỗi dòng vang có thang đo khác nhau: đặt theo đây rồi nghe hát thử và chỉnh theo phòng."
+     ]
+    },
+    {
+     "h": "Echo",
+     "items": [
+      "Level: 95%",
+      "Predelay: 30 ms",
+      "Time: 235–245 ms",
+      "Decay ratio: 59%"
+     ]
+    },
+    {
+     "h": "Reverb",
+     "items": [
+      "Level: 50–60%",
+      "Predelay: 40–60 ms",
+      "Time: 2.400–2.900 ms, tùy không gian phòng"
+     ]
+    }
+   ],
+   "quiz": []
+  },
+  {
+   "id": "setup-4-loa",
+   "icon": "steps",
+   "title": "Setup hệ thống từ 4 loa trở lên",
+   "sub": "9 bước từ treo loa đến bàn giao",
+   "sections": [
+    {
+     "h": "1. Treo loa, đấu nối",
+     "items": [
+      "Đấu nối đầy đủ thiết bị.",
+      "Loa hướng về phía người nghe; xem góc phủ họng kèn, tránh hướng lên trần."
+     ]
+    },
+    {
+     "h": "2. Chỉnh EQ loa full",
+     "items": [
+      "Kiểm tra từng loa có rè không.",
+      "Dùng mic đo RTA cân các dải thừa, thiếu.",
+      "Cắt dải thấp: loa full chạy khoảng 120 Hz – 16 kHz.",
+      "Giới hạn âm lượng loa."
+     ]
+    },
+    {
+     "h": "3. Chỉnh EQ sub",
+     "items": [
+      "Kiểm tra sub có rè không.",
+      "Đo RTA cân các dải thừa, thiếu.",
+      "Cắt dải cao: sub chạy khoảng 40–120 Hz.",
+      "Giới hạn âm lượng sub."
+     ]
+    },
+    {
+     "h": "4–6. Chỉnh pha",
+     "items": [
+      "Pha sub với loa full.",
+      "Pha giữa các loa full với nhau.",
+      "Pha giữa các sub với nhau."
+     ]
+    },
+    {
+     "h": "7. Cân gain",
+     "items": [
+      "Chỉnh gain các loa để mức dB ở các khu vực tương đương nhau."
+     ]
+    },
+    {
+     "h": "8. Chỉnh micro",
+     "items": [
+      "Cắt dải tần gây hú của mic.",
+      "Chỉnh Echo, Reverb (xem ghi chú Echo, Reverb tham khảo)."
+     ]
+    },
+    {
+     "h": "9. Hoàn thiện",
+     "items": [
+      "Gọn dây, đi gen nhựa.",
+      "Nối đất."
+     ]
+    }
+   ],
+   "quiz": []
+  },
+  {
+   "id": "line-array",
+   "icon": "array",
+   "title": "Line array",
+   "sub": "Điều cần nhớ, chia dải 4 way, đồng pha",
+   "sections": [
+    {
+     "h": "Điều cần nhớ",
+     "items": [
+      "Cần không gian rộng và dài; người nghe cách tối thiểu khoảng 8–10 m.",
+      "Treo cách mặt đất tối thiểu 2 m.",
+      "Line array thể hiện nhiều dải mid-high.",
+      "Các thùng cộng hưởng với nhau tốt: 1 thùng array không bằng 1 loa full, nhưng ghép 2 thùng sẽ mạnh hơn 2 loa full.",
+      "Họng kèn kiểu tập trung để âm đi xa hơn.",
+      "Tăng gấp đôi khoảng cách: loa full giảm 6 dB, line array chỉ giảm khoảng 3 dB."
+     ]
+    },
+    {
+     "h": "Chia dải 4 way (tham khảo)",
+     "items": [
+      "Trầm: 35–90 Hz",
+      "Mid-low: 65–200 Hz",
+      "Trung: 90 Hz – 1,4 kHz",
+      "Cao: 1,2–20 kHz"
+     ]
+    },
+    {
+     "h": "Đồng pha bằng mic RTA",
+     "items": [
+      "Trầm với mid-low.",
+      "Mid-low với trung.",
+      "Trung với trép."
+     ]
+    }
+   ],
+   "quiz": []
+  },
+  {
+   "id": "chay-loa",
+   "icon": "fire",
+   "title": "Nguyên nhân cháy loa",
+   "sub": "5 nguyên nhân và cách khắc phục",
+   "sections": [
+    {
+     "h": "1. Hú rít từ micro",
+     "items": [
+      "Cắt dải tần gây hú trên vang số, đặt mic đúng hướng."
+     ]
+    },
+    {
+     "h": "2. Chọn loa và main không phù hợp",
+     "items": [
+      "Main công suất khoảng 1,5 lần công suất loa (xem ghi chú Phối ghép)."
+     ]
+    },
+    {
+     "h": "3. Chơi quá lớn: quá nhiều người, không gian quá rộng",
+     "items": [
+      "Tính lại số lượng loa phù hợp.",
+      "Thêm sub.",
+      "Dùng Compressor để nén tín hiệu đầu vào, chống quá lớn."
+     ]
+    },
+    {
+     "h": "4. Chơi tần số không phù hợp",
+     "items": [
+      "Cắt bớt dải quá trầm và quá cao."
+     ]
+    },
+    {
+     "h": "5. Sử dụng không đúng cách",
+     "items": [
+      "Bật, tắt mà không hạ volume → tiếng bụp.",
+      "Rút micro khi chưa hạ volume → tiếng bụp.",
+      "Rơi mic gây tiếng bụp lớn.",
+      "Tăng âm lượng đột ngột."
+     ]
+    }
+   ],
+   "quiz": []
+  },
+  {
+   "id": "loa-soi",
+   "icon": "noise",
+   "title": "Loa bị sôi",
+   "sub": "Tiếng xì, ù nền khi không có nhạc",
+   "sections": [
+    {
+     "h": "Nguyên nhân và cách xử lý",
+     "items": [
+      "Dây loa, dây canon, dây AV kém → thay dây.",
+      "Thiết bị chạm mát → kiểm tra, nối đất lại.",
+      "Loa có độ nhạy cao dễ nghe tiếng sôi → cân nhắc thay loa.",
+      "Chiết áp ampli hỏng → xoay để kiểm tra, thay chiết áp.",
+      "Mỗi ampli đều có một mức sôi nhất định."
+     ]
+    }
+   ],
+   "quiz": []
+  }
+ ]
+}

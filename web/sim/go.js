@@ -1,0 +1,1 @@
+"caches"in window&&caches.keys().then(e=>e.filter(e=>e.startsWith("sim-")).forEach(e=>caches.delete(e))).catch(()=>{}),"serviceWorker"in navigator&&navigator.serviceWorker.getRegistrations().then(e=>e.filter(e=>new URL(e.scope).pathname.endsWith("/sim/")).forEach(e=>e.unregister())).catch(()=>{});

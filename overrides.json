@@ -1,0 +1,177 @@
+{
+ "new": [],
+  "priceList": ["HK12", "ZL12", "HP15", "HP215", "LSD715", "HM12", "DZ2.15", "DZ4.15", "DZ4.22", "DZ2.27", "QX4.15", "QX2.28", "QX4.16", "FX480", "CX218", "S10", "T8", "HX118", "HX218", "ZK218", "MD12", "MK16", "Z12", "M12", "K12", "S12", "S15", "DG41000 PRO", "DG2900", "X900", "Z1000", "S6", "MX118", "ZX118", "PI118", "FK10", "FP12", "VP12", "FP10", "Y12", "TL320", "K3000 PRO", "X400 GRAND", "X600", "S2000 AF PLATINUM LUXURY", "T4i", "S5", "DK2.9", "DG2600 PRO", "DG2700 PRO", "DP48", "K580", "AF38", "CX115", "VX115", "THS12 PRO", "TLS12 PRO", "CS115", "DS115", "VS115", "C400", "SPACE 10", "LUNO 28", "LUNO LEGACY", "PS15", "PS18", "PS215", "PS218"],
+ "note": "Sửa riêng trong app (web chưa sửa). Khi web đã có dòng/loại thì web được ưu tiên.",
+ "hide": [
+  9661,
+  9663,
+  9673,
+  9694,
+  10641,
+  9547,
+  10154,
+  10139
+ ],
+ "replace": [
+  [
+   "\\bC600\\b",
+   "C300 Pro"
+  ],
+  [
+   "\\bPS(15|18|215|218)(\\s*(PRO|Pro))?\\b",
+   "PL$1"
+  ],
+  [
+   "Dải điện áp rộng: 90–250V",
+   "Điện áp hoạt động: AC 180–260V"
+  ],
+  [
+   "110V – 260V",
+   "AC 180–260V"
+  ],
+  [
+   "(Dải điện áp(?: hoạt động)? )110–260V",
+   "$1AC 180–260V"
+  ],
+  [
+   "treble kèn đường kính 34,5 mm, coil 44 mm",
+   "treble kèn đường kính 34,5 mm"
+  ],
+  [
+   "Treble họng kèn coil 44 mm – chịu tải cao, không chói",
+   "Treble họng kèn 34,5 mm – chịu tải cao, không chói"
+  ],
+  [
+   "họng kèn với cuộn dây 44 mm là yếu tố giúp TP208",
+   "họng kèn đường kính 34,5 mm là yếu tố giúp TP208"
+  ],
+  [
+   "Treble họng kèn coil 44 mm chịu tải cao, không vỡ tiếng khi micro",
+   "Treble họng kèn 34,5 mm chịu tải cao, không vỡ tiếng khi micro"
+  ],
+  [
+   "TL208 dùng treble họng kèn coil 44 mm",
+   "TL208 dùng treble họng kèn 34,5 mm"
+  ],
+  [
+   "(?:^|(?<=>))Thùng MDF 18 mm, sơn tĩnh điện(?=<|$)",
+   "Thùng MDF 18 mm, sơn bóng piano"
+  ],
+  [
+   "Bề mặt hoàn thiện bằng sơn tĩnh điện cao cấp màu trắng",
+   "Bề mặt hoàn thiện bằng sơn bóng piano màu trắng"
+  ],
+  [
+   "RCA Line Input / Output \\(AV\\)",
+   "RCA Line Input (L/R), XLR Audio Input"
+  ],
+  [
+   "Kết nối RCA Line In/Out",
+   "Kết nối RCA Line Input và XLR"
+  ],
+  [
+   "TJ112 nhận tín hiệu qua cổng RCA Line Input từ ngõ Sub Out của vang số, vang cơ hoặc ampli 3 trong 1\\. Cổng Line Output cho phép nối tiếp tín hiệu sang thiết bị khác khi cần\\.",
+   "TJ112 nhận tín hiệu qua cổng RCA Line Input (L/R) hoặc cổng XLR Audio Input từ ngõ Sub Out của vang số, vang cơ hoặc ampli 3 trong 1."
+  ]
+ ],
+ "lines": {
+  "10967": [
+   "hifi"
+  ],
+  "11269": [
+   "event"
+  ],
+  "10069": [
+   "karaoke"
+  ],
+  "10193": [
+   "event"
+  ],
+  "10134": [
+   "karaoke"
+  ],
+  "10056": [
+   "karaoke"
+  ],
+  "10154": [
+   "hifi"
+  ],
+  "10139": [
+   "hifi"
+  ],
+  "11077": [
+   "event"
+  ],
+  "10419": [
+   "event"
+  ],
+  "10214": [
+   "event"
+  ],
+  "10228": [
+   "karaoke"
+  ],
+  "11162": [
+   "karaoke"
+  ],
+  "11164": [
+   "karaoke"
+  ],
+  "8353": [
+   "event"
+  ],
+  "8137": [
+   "karaoke"
+  ],
+  "8135": [
+   "hifi"
+  ],
+  "8115": [
+   "karaoke"
+  ],
+  "6398": [
+   "event"
+  ]
+ },
+ "cats": {
+  "10301": [
+   "Cục Đẩy Karaoke"
+  ],
+  "10970": [
+   "Loa di động Karaoke"
+  ],
+  "10543": [
+   "Hệ thống loa + sub line array"
+  ],
+  "10245": [
+   "Loa Subwoofer"
+  ],
+  "10405": [
+   "Micro Karaoke không dây"
+  ],
+  "10214": [
+   "Loa Subwoofer"
+  ],
+  "9042": [
+   "Sản phẩm Khác"
+  ],
+  "9777": [
+   "Hệ thống loa + sub line array"
+  ],
+  "10957": [
+   "Loa di động Karaoke"
+  ],
+  "10993": [
+   "Loa di động Karaoke"
+  ],
+  "8303": [
+   "Hệ thống loa + sub line array"
+  ],
+  "9008": [
+   "Hệ thống loa + sub line array"
+  ],
+  "9708": [
+   "Loa di động Karaoke"
+  ]
+ }
+}

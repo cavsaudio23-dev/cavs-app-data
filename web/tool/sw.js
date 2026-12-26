@@ -1,0 +1,1 @@
+self.addEventListener("install",()=>self.skipWaiting()),self.addEventListener("activate",t=>t.waitUntil((async()=>{for(const t of await caches.keys())t.startsWith("tool-")&&await caches.delete(t);await self.clients.claim();const t=await self.clients.matchAll({type:"window"});await self.registration.unregister(),await Promise.all(t.map(t=>t.navigate(t.url).catch(()=>{})))})()));
