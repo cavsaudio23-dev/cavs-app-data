@@ -417,6 +417,30 @@ def build_videos(posts, guides, old, title_of, links=None):
     return out, skipped
 
 
+DRIVE_ID = re.compile(r'[\w-]{20,}')
+
+
+def drive_files(d, links=None):
+    """{mã YouTube: mã file Drive} gộp từ video_tai.json và ô "drive" của từng dòng trong video_links.json; dòng sai dạng bị bỏ."""
+    m = dict((d.get('files') if isinstance(d, dict) else None) or {})
+    m.update({x['yt']: x['drive'] for x in (links.get('links') if isinstance(links, dict) else None) or [] if isinstance(x, dict) and x.get('yt') and x.get('drive')})
+    return {k: v for k, v in m.items() if YT_ID.fullmatch(str(k)) and DRIVE_ID.fullmatch(str(v))}
+
+
+def add_downloads(products, files):
+    """files: drive_files(...) → thêm "dl" vào từng video để Connect hiện nút Tải video về máy.
+    Trả về các video chưa có file gốc (chưa tải được) để in ra, không âm thầm bỏ qua."""
+    missing = []
+    for p in products:
+        for v in p['videos']:
+            v.pop('dl', None)
+            if v['yt'] in files:
+                v['dl'] = files[v['yt']]
+            else:
+                missing.append((p['model'], v['yt'], v['title']))
+    return missing
+
+
 def yt_title(yt):
     st, data = get('https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=' + yt)
     try:
@@ -458,6 +482,13 @@ def sync_videos():
     out, skipped = build_videos(posts, guides, old, yt_title, links)
     for x in skipped:
         print('video bỏ qua:', x['name'], x['yt'], '—', x['why'], '|', x.get('title', ''))
+    try:
+        dl = drive_files(json.loads((ROOT / 'video_tai.json').read_text(encoding='utf-8')), json.loads((ROOT / 'video_links.json').read_text(encoding='utf-8')))
+    except Exception as e:   # danh sách hỏng: giữ videos.json cũ, không làm mất nút tải đang có
+        print('video_tai.json lỗi, giữ nguyên videos.json:', e)
+        return None
+    for m, yt, t in add_downloads(out, dl):
+        print('video CHƯA TẢI ĐƯỢC (thêm file Drive vào video_tai.json):', m, yt, '|', t)
     return out
 
 

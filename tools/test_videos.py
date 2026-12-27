@@ -103,6 +103,22 @@ class T(unittest.TestCase):
             v = s.read_links({'links': [{'ids': [1], 'yt': A, 'kind': 'guide', 'code': c}]}, E)['1'][A]
             self.assertTrue(1 <= v['part'] <= v['parts'] <= 9 and v['parts'] > 1, c)
 
+    def test_downloads(self):
+        """Nút tải: chỉ gắn khi mã YouTube và mã file Drive đúng dạng; video thiếu file thì báo ra."""
+        F = '1fYaHfP9LVSBHDCLUA07RnOSzFK6tclLz'
+        ps = lambda: [{'id': '1', 'model': 'X900', 'videos': [{'yt': A, 'title': 'a'}, {'yt': B, 'title': 'b', 'dl': 'cu'}]}]
+        p = ps()
+        self.assertEqual(s.add_downloads(p, s.drive_files({'files': {A: F, 'ngan': F}})), [('X900', B, 'b')])
+        self.assertEqual([v.get('dl') for v in p[0]['videos']], [F, None])
+        for bad in ({}, [], {'files': {A: 'x'}}, {'files': {A: 'https://evil.test/' + F}}):
+            self.assertEqual(len(s.add_downloads(ps(), s.drive_files(bad))), 2)
+        self.assertEqual(s.drive_files({}, {'links': [{'yt': B, 'drive': F}, {'yt': A}, 'x']}), {B: F})
+        d = json.loads((s.ROOT / 'video_tai.json').read_text(encoding='utf-8'))
+        self.assertTrue(all(s.YT_ID.fullmatch(k) and s.DRIVE_ID.fullmatch(v) for k, v in d['files'].items()))
+        # Anh Tung chốt 27/12/2026: video nào lên Connect cũng phải tải được. Thiếu thì thêm "drive": "<mã file Drive>" vào dòng đó.
+        L = json.loads((s.ROOT / 'video_links.json').read_text(encoding='utf-8'))
+        self.assertEqual([x['yt'] for x in L['links'] if x['yt'] not in s.drive_files(d, L)], [], 'dòng trong video_links.json thiếu "drive"')
+
     def test_real_names(self):
         """Mọi sản phẩm trên web đều đọc được model và tự khớp với chính tên mình."""
         gs = {str(g['id']): g['model'] for g in json.loads((s.ROOT / 'guides.json').read_text(encoding='utf-8'))['products']}
