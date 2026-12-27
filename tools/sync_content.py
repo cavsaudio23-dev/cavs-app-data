@@ -373,6 +373,21 @@ def read_links(d, episodes=None):
     return {i: m for i, m in out.items() if m}
 
 
+MIN_KIND = 20   # anh Tung chốt 27/12/2026: video 3D mỗi loại đủ khoảng 20 video mới bắt đầu đưa lên Connect
+
+
+def ready_links(links):
+    """Giữ lại các dòng video_links.json của loại (kind) chưa đủ MIN_KIND video khác nhau. Đủ thì cả loại lên cùng lúc.
+    Trả về (links được lên, {kind: số video đang chờ})."""
+    by = {}
+    for m in links.values():
+        for yt, v in m.items():
+            by.setdefault(v['kind'], set()).add(yt)
+    wait = {k: len(s) for k, s in by.items() if len(s) < MIN_KIND}
+    out = {i: {yt: v for yt, v in m.items() if v['kind'] not in wait} for i, m in links.items()}
+    return {i: m for i, m in out.items() if m}, wait
+
+
 def build_videos(posts, guides, old, title_of, links=None):
     """posts: sản phẩm từ web; guides: {id: model}; old: videos.json đang có; title_of(yt) → (mã HTTP, tên video);
     links: read_links(video_links.json), vẫn phải qua bộ lọc tên có đúng model."""
@@ -479,6 +494,9 @@ def sync_videos():
     except Exception as e:   # danh sách hỏng hoặc thiếu: giữ videos.json cũ, không làm mất video đang có
         print('video_links.json hoặc video_episodes.json lỗi, giữ nguyên videos.json:', e)
         return None
+    links, wait = ready_links(links)
+    for k, n in wait.items():
+        print(f'video loại {k}: mới có {n}/{MIN_KIND}, chưa đưa lên Connect')
     out, skipped = build_videos(posts, guides, old, yt_title, links)
     for x in skipped:
         print('video bỏ qua:', x['name'], x['yt'], '—', x['why'], '|', x.get('title', ''))

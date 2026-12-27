@@ -119,6 +119,15 @@ class T(unittest.TestCase):
         L = json.loads((s.ROOT / 'video_links.json').read_text(encoding='utf-8'))
         self.assertEqual([x['yt'] for x in L['links'] if x['yt'] not in s.drive_files(d, L)], [], 'dòng trong video_links.json thiếu "drive"')
 
+    def test_min_kind(self):
+        """Loại chưa đủ 20 video khác nhau thì chờ; một video gắn 2 sản phẩm chỉ đếm một lần; đủ thì lên cả loại."""
+        y = lambda n: f'{n:011d}'
+        L = lambda n: {'1': {y(i): {'kind': 'guide'} for i in range(n)}, '2': {y(0): {'kind': 'guide'}, A: {'kind': 'intro'}}}
+        self.assertEqual(s.ready_links(L(19)), ({}, {'guide': 19, 'intro': 1}))
+        out, wait = s.ready_links(L(20))
+        self.assertEqual((len(out['1']), list(out['2']), wait), (20, [y(0)], {'intro': 1}))
+        self.assertEqual(s.ready_links({}), ({}, {}))
+
     def test_real_names(self):
         """Mọi sản phẩm trên web đều đọc được model và tự khớp với chính tên mình."""
         gs = {str(g['id']): g['model'] for g in json.loads((s.ROOT / 'guides.json').read_text(encoding='utf-8'))['products']}
