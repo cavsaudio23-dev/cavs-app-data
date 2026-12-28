@@ -35,8 +35,8 @@ let confirmCode = null;
 const err = m => { $('#e').textContent = m; $('#e').hidden = !m; };
 const run = async (b, f) => { b.disabled = true; err(''); try { await f(); } catch (e) { err(e.message || 'Chưa làm được, thử lại.'); } finally { b.disabled = false; } };
 async function send(token) {
-  let base; try { base = (await (await fetch('../../server.json', { cache: 'no-cache' })).json()).api.replace(/\/$/, ''); } catch (_) { throw Error('Không kết nối được máy chủ CAVS. Kiểm tra mạng rồi thử lại.'); }
-  let r; try { r = await fetch(base + '/public/connect/account/handoff', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id_token: token, challenge: ch, trial: q.get('t') === '1' }) }); } catch (_) { throw Error('Không kết nối được máy chủ CAVS. Kiểm tra mạng rồi thử lại.'); }
+  let base; try { base = (await (await fetch('../../server.json', { cache: 'no-cache' })).json()).api.replace(/\/$/, ''); } catch (_) { throw Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); }
+  let r; try { r = await fetch(base + '/public/connect/account/handoff', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id_token: token, challenge: ch, trial: q.get('t') === '1' }) }); } catch (_) { throw Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); }
   if (!r.ok) throw Error((await r.json().catch(() => null))?.error?.message || 'Máy chủ báo lỗi, thử lại.');
   $('#m').innerHTML = '<div class="c"><h1>Đã xác nhận</h1><p class="m">Quay lại app CAVS, app tự nhận kết quả. Đóng được trang này.</p></div>';
 }
