@@ -37,6 +37,8 @@ input,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--
 .pick input{width:auto}
 .done{background:#e6f4ec;border-color:#bfe3cc;color:var(--ok)}
 .load{padding:40px 0;text-align:center;color:var(--mut)}
+img.th{width:64px;height:64px;object-fit:contain;float:left;margin-right:10px;border-radius:8px;background:#fff}
+.sp{white-space:pre-line}.gh td{font-weight:700;color:var(--ok);border-bottom:1px solid var(--ok);padding-top:12px}
 img.dg{width:100%;border-radius:12px;background:#f2f5fa}
 </style>
 </head>
@@ -75,14 +77,16 @@ img.dg{width:100%;border-radius:12px;background:#f2f5fa}
     $('#shop').innerHTML = `<b>${esc(name || '')}</b>${esc(phone || '')}`;
     const exp = new Date(new Date(d.created_at).getTime() + (q.valid_days || 15) * 864e5);
     const optHtml = (o, i) => {
-      const lines = o.lines || [], sub = lines.reduce((s, l) => s + Math.round(l.qty * l.price), 0);
+      const all = o.lines || [], lines = all.filter(l => !l.gift), gifts = all.filter(l => l.gift), gv = gifts.reduce((s, l) => s + Math.round(l.qty * (l.value || 0)), 0);
+      const pic = l => /^https:\/\//.test(l.image || '') ? `<img class="th" src="${esc(l.image)}" alt="" loading="lazy">` : '', spec = l => l.spec ? `<br><span class="tiny mut sp">${esc(l.spec)}</span>` : '';
+      const sub = lines.reduce((s, l) => s + Math.round(l.qty * l.price), 0);
       return `<div class="card opt ${o.id === q.recommended ? 'rec' : ''} ${o.id === acc ? 'picked' : ''}" id="o-${esc(o.id)}">
         <h2>${opts.length > 1 ? esc(o.name) : 'Chi tiết'}${o.id === q.recommended ? '<span class="badge">Khuyên dùng</span>' : ''}${o.id === acc ? '<span class="badge" style="background:#13294b;color:#fff">Đã chọn</span>' : ''}</h2>
-        <table>${lines.map(l => `<tr><td>${esc(l.name)}${l.note ? `<br><span class="tiny mut">${esc(l.note)}</span>` : ''}<br><span class="tiny mut">${qty(l.qty)} ${esc(l.unit || '')} × ${money(l.price)}</span></td><td class="r"><b>${money(l.qty * l.price)}</b></td></tr>`).join('')}</table>
+        <table>${lines.map(l => `<tr><td>${pic(l)}${esc(l.name)}${spec(l)}${l.note ? `<br><span class="tiny mut">${esc(l.note)}</span>` : ''}<br><span class="tiny mut">${qty(l.qty)} ${esc(l.unit || '')} × ${money(l.price)}</span></td><td class="r"><b>${money(l.qty * l.price)}</b></td></tr>`).join('')}${gifts.length ? `<tr class="gh"><td colspan="2">Quà tặng kèm</td></tr>${gifts.map(l => `<tr><td>${pic(l)}${esc(l.name)}${spec(l)}<br><span class="tiny mut">${qty(l.qty)} ${esc(l.unit || '')}${l.value ? ` · trị giá ${money(l.qty * l.value)}` : ''}</span></td><td class="r"><b style="color:var(--ok)">Tặng</b></td></tr>`).join('')}` : ''}</table>
         <div style="margin-top:6px"><div class="tot"><span>Cộng hàng</span><span>${money(sub)}</span></div>
         ${o.discount ? `<div class="tot"><span>Chiết khấu</span><span>-${money(o.discount)}</span></div>` : ''}
         ${o.install ? `<div class="tot"><span>Lắp đặt, chi phí khác</span><span>${money(o.install)}</span></div>` : ''}
-        <div class="tot big"><span>Tổng${opts.length > 1 ? ' ' + esc(o.name) : ''}</span><span>${money(o.total)}</span></div></div></div>`;
+        <div class="tot big"><span>Tổng${opts.length > 1 ? ' ' + esc(o.name) : ''}</span><span>${money(o.total)}</span></div>${gv ? `<div class="tiny mut">Quà tặng trị giá ${money(gv)}, không tính vào tổng.</div>` : ''}</div></div>`;
     };
     main.innerHTML = `<h1>${esc(q.title || 'Báo giá')}</h1>
       <div class="small mut">${q.number ? 'Số ' + esc(q.number) + ' · ' : ''}${esc(q.date || '')} · hiệu lực đến ${exp.toLocaleDateString('vi-VN')}</div>
