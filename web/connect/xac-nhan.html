@@ -34,10 +34,13 @@ history.replaceState(null, '', location.pathname);   // không để mã nằm l
 let confirmCode = null;
 const err = m => { $('#e').textContent = m; $('#e').hidden = !m; };
 const run = async (b, f) => { b.disabled = true; err(''); try { await f(); } catch (e) { err(e.message || 'Chưa làm được, thử lại.'); } finally { b.disabled = false; } };
-async function send(token) {
+async function post(path, body) {
   let base; try { base = (await (await fetch('../../server.json', { cache: 'no-cache' })).json()).api.replace(/\/$/, ''); } catch (_) { throw Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); }
-  let r; try { r = await fetch(base + '/public/connect/account/handoff', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id_token: token, challenge: ch, trial: q.get('t') === '1' }) }); } catch (_) { throw Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); }
-  if (!r.ok) throw Error((await r.json().catch(() => null))?.error?.message || 'Máy chủ báo lỗi, thử lại.');
+  let r; try { r = await fetch(base + '/public/connect/account' + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, trial: q.get('t') === '1' }) }); } catch (_) { throw Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.'); }
+  const j = await r.json().catch(() => null); if (!r.ok) throw Error(j?.error?.message || 'Máy chủ báo lỗi, thử lại.'); return j?.data;
+}
+async function send(token) {
+  await post('/handoff', { id_token: token, challenge: ch });
   $('#m').innerHTML = '<div class="c"><h1>Đã xác nhận</h1><p class="m">Quay lại app CAVS, app tự nhận kết quả. Đóng được trang này.</p></div>';
 }
 if (!okLink) $('#m').innerHTML = '<div class="c"><h1>Mở trang này từ app CAVS</h1><p class="m">Vào CAVS Tool hoặc CAVS All in One, bấm đăng ký hoặc đăng nhập, app sẽ tự mở đúng trang.</p></div>';
@@ -48,8 +51,12 @@ else {
       <div id="k" hidden><label for="o">Mã 6 số trong tin nhắn</label><input id="o" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button class="b" id="v">Xác nhận</button></div>`}<p class="e" id="e" role="alert" hidden></p></div>`;
   if (by === 'google') $('#g').onclick = e => run(e.target, async () => send(await CavsAuth.google()));
   else {
-    $('#s').onclick = e => run(e.target, async () => { const p = $('#p').value.replace(/[^\d+]/g, '').replace(/^\+?84(?=\d{9}$)/, '0'); if (!/^0\d{9}$/.test(p)) throw Error('Số điện thoại gồm 10 số, bắt đầu bằng 0.'); confirmCode = await CavsAuth.sms(p, $('#rc')); $('#k').hidden = false; $('#s').textContent = 'Gửi lại mã'; $('#o').focus(); });
-    $('#v').onclick = e => run(e.target, async () => { const c = $('#o').value.trim(); if (!/^\d{6}$/.test(c)) throw Error('Mã gồm 6 số.'); await send(await confirmCode(c)); });
+    let until = 0, left = 1, timer = 0;
+    const wait = () => { if (!until) return; const s = Math.ceil((until - Date.now()) / 1000), b = $('#s'); if (!b) return clearInterval(timer); b.disabled = s > 0; b.textContent = s > 0 ? `Gửi lại mã sau ${s} giây` : left < 1 ? 'Gửi lại mã' : `Gửi lại mã (còn ${left} lần)`; if (s <= 0) clearInterval(timer); };
+    $('#p').oninput = () => { if (until) { until = 0; clearInterval(timer); $('#s').disabled = false; $('#s').textContent = 'Gửi mã SMS'; } };
+    $('#s').onclick = e => run(e.target, async () => { const p = $('#p').value.replace(/[^\d+]/g, '').replace(/^\+?84(?=\d{9}$)/, '0'); if (!/^0\d{9}$/.test(p)) throw Error('Số điện thoại gồm 10 số, bắt đầu bằng 0.'); const r = await post('/sms', { phone: p }); until = Date.now() + r.wait * 1000; left = r.left; confirmCode = null;   // máy chủ giữ giới hạn số lần gửi
+      try { confirmCode = await CavsAuth.sms(p, $('#rc')); $('#k').hidden = false; $('#o').value = ''; $('#o').focus(); } finally { clearInterval(timer); timer = setInterval(wait, 1000); } }).then(wait);
+    $('#v').onclick = e => run(e.target, async () => { const c = $('#o').value.trim(); if (!/^\d{6}$/.test(c)) throw Error('Mã gồm 6 số.'); if (!confirmCode) throw Error('Mã chưa gửi được. Bấm gửi lại mã.'); await send(await confirmCode(c)); });
   }
 }
 }
